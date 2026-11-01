@@ -1,7 +1,7 @@
 ---
 /**
  * ArchipelagoPromo: Banua Coder's own product, set as a full ultramarine plate.
- * Facts: portfolio/archipelago mdx + Archipelago docs (CLI: create / generate, 39 bricks).
+ * Facts: portfolio/archipelago mdx + Archipelago docs (CLI: create / generate; 76 bricks: 50 Free, 20 Pro, 6 Enterprise, per archipelago.banuacoder.com).
  */
 import Plate from '../layout/Plate.astro'
 
@@ -14,7 +14,7 @@ const copy = {
   id: {
     eyebrow: 'Produk Banua Coder',
     title: 'Archipelago: starter kit monorepo Flutter',
-    body: 'Berbasis Mason bricks dan Melos. Generate fondasi Flutter yang konsisten, lengkap dengan core, UI kit, navigasi, network layer, dan state management, dalam hitungan menit, bukan minggu.',
+    body: 'Berbasis Mason bricks dan Melos. Generate fondasi Flutter yang konsisten, lengkap dengan core, UI kit, navigasi, network layer, dan state management, dalam hitungan menit, bukan minggu. Ada 76 brick: 50 gratis, 20 Pro, dan 6 Enterprise. CLI-nya gratis.',
     points: [
       'Mason bricks untuk package yang seragam',
       'Melos untuk versioning dan workflow lintas package',
@@ -23,13 +23,15 @@ const copy = {
     cta: 'Lihat Archipelago',
     caseStudy: 'Baca studi kasus',
     caseHref: '/portfolio/archipelago/',
+    bricks: 'Katalog 76 brick Archipelago',
+    docs: 'Panduan memulai Archipelago',
     termLabel: 'Contoh alur perintah Archipelago di terminal',
     done: 'Monorepo siap dipakai.',
   },
   en: {
     eyebrow: 'A Banua Coder product',
     title: 'Archipelago: the Flutter monorepo starter kit',
-    body: 'Built on Mason bricks and Melos. Generate a consistent Flutter foundation with core, UI kit, navigation, network layer, and state management in minutes, not weeks.',
+    body: 'Built on Mason bricks and Melos. Generate a consistent Flutter foundation with core, UI kit, navigation, network layer, and state management in minutes, not weeks. There are 76 bricks: 50 Free, 20 Pro, and 6 Enterprise. The CLI is free.',
     points: [
       'Mason bricks for consistent packages',
       'Melos for cross-package versioning and workflows',
@@ -38,6 +40,8 @@ const copy = {
     cta: 'Explore Archipelago',
     caseStudy: 'Read the case study',
     caseHref: '/en/portfolio/archipelago/',
+    bricks: 'Browse the 76 Archipelago bricks',
+    docs: 'Archipelago getting started guide',
     termLabel: 'Example Archipelago command flow in a terminal',
     done: 'Monorepo ready.',
   },
@@ -70,6 +74,10 @@ const copy = {
           {copy.caseStudy} →
         </a>
       </div>
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2" style="font-size: var(--fs-17)">
+        <a href="https://archipelago.banuacoder.com/bricks" target="_blank" rel="noopener" class="underline underline-offset-[6px] decoration-1 hover:decoration-2">{copy.bricks} ↗</a>
+        <a href="https://archipelago.banuacoder.com/docs/guide/getting-started" target="_blank" rel="noopener" class="underline underline-offset-[6px] decoration-1 hover:decoration-2">{copy.docs} ↗</a>
+      </p>
     </div>
 
     <div role="img" aria-label={copy.termLabel} class="lg:col-span-5 border border-[var(--color-bnc-plate-line)] bg-bnc-ink">
