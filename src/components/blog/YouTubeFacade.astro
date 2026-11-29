@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+
+/**
+ * Click-to-load YouTube embed. Nothing from Google loads, and no cookie is set, until the click.
+ * Without JavaScript it stays a plain link to the video.
+ */
+interface Props {
+  id: string
+  title: string
+  thumb: ImageMetadata
+  lang: 'id' | 'en'
+  caption?: string
+}
+const { id, title, thumb, lang, caption } = Astro.props
+const watch = `https://youtu.be/${id}`
+const embed = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
+const label = lang === 'en' ? `Play video: ${title}` : `Putar video: ${title}`
+---
+
+<figure class="ytf" data-embed={embed} data-title={title} data-label={label}>
+  <a class="ytf-box" href={watch} target="_blank" rel="noopener noreferrer" aria-label={label}>
+    <Image src={thumb} alt="" width={1280} height={720} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 800px, 100vw" format="webp" quality={85} loading="lazy" decoding="async" class="ytf-img" />
+    <span class="ytf-play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+    </span>
+  </a>
+  {caption && <figcaption class="ytf-cap">{caption}</figcaption>}
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.ytf').forEach((fig) => {
+    const link = fig.querySelector<HTMLAnchorElement>('.ytf-box')
+    if (!link) return
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = link.className
+    btn.setAttribute('aria-label', fig.dataset.label ?? '')
+    btn.append(...Array.from(link.childNodes))
+    link.replaceWith(btn)
+    btn.addEventListener('click', () => {
+      const frame = document.createElement('iframe')
+      frame.src = fig.dataset.embed ?? ''
+      frame.title = fig.dataset.title ?? ''
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen'
+      frame.allowFullscreen = true
+      frame.className = 'ytf-box ytf-frame'
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin')
+      btn.replaceWith(frame)
+      frame.focus()
+    })
+  })
+</script>
+
+<style>
+  .ytf { margin: 2rem 0; }
+  .ytf :global(.ytf-box) {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 1px solid var(--color-bnc-stone-300);
+    background: var(--color-bnc-ink); overflow: hidden; cursor: pointer; color: #fff;
+  }
+  :global(html.dark) .ytf :global(.ytf-box) { border-color: rgba(255, 255, 255, 0.25); }
+  .ytf :global(.ytf-box:focus-visible) { outline: 3px solid var(--color-bnc-accent); outline-offset: 3px; }
+  .ytf-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ytf-play {
+    position: absolute; left: 16px; bottom: 16px; width: 64px; height: 64px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--color-bnc-plate); color: #fff;
+    box-shadow: 0 0 0 3px #fff; transition: transform 0.15s ease;
+  }
+  .ytf-box:hover .ytf-play, .ytf-box:focus-visible .ytf-play { transform: scale(1.06); }
+  .ytf :global(.ytf-frame) { border: 0; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .ytf-cap { margin-top: 0.6rem; font-size: 0.9rem; color: var(--color-bnc-stone-600); }
+  :global(html.dark) .ytf-cap { color: var(--color-bnc-stone-300); }
+  @media (prefers-reduced-motion: reduce) { .ytf-play { transition: none; } .ytf-box:hover .ytf-play { transform: none; } }
+</style>

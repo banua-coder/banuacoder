@@ -13,6 +13,8 @@ locale: en
 import ArchitectureDiagram from '../../components/blog/lumbung/ArchitectureDiagram.astro'
 import SyncSignalDemo from '../../components/blog/lumbung/SyncSignalDemo.astro'
 import SyncMergeDemo from '../../components/blog/lumbung/SyncMergeDemo.astro'
+import YouTubeFacade from '../../components/blog/YouTubeFacade.astro'
+import pinisiThumb from '../../assets/blog/pinisi-video-thumb.jpg'
 import SizeChart from '../../components/blog/lumbung/SizeChart.astro'
 import ArchipelagoMap from '../../components/blog/lumbung/ArchipelagoMap.astro'
 import OneShotVsEngineered from '../../components/blog/lumbung/OneShotVsEngineered.astro'
@@ -132,6 +134,8 @@ Two more Archipelago tools, and what each one does in Lumbung:
 
 - Blackbox is a recorder we use while developing Lumbung. In a development build, a developer starts a session and it records device metrics (battery, CPU, memory, network, thermal state, FPS and frame jank), file events, and custom events from the app, such as a sync cycle or a quick-add save. It can also record the screen. The session is saved as a bundle that we open in the Blackbox Viewer. Nothing records until a developer starts a session. It is removed from release builds on purpose, because a finance app should not carry a session recorder in production. One swap replaces it with an empty twin, and a check scans the release build for leftovers.
 - Pinisi delivers native features on demand through Play. Archipelago has bricks for it. In Lumbung it is a proof of concept in progress, and nothing is shipped through it. The unbundled receipt reader above is a plain Gradle change, not Pinisi.
+
+<YouTubeFacade id="JrDHxPN0Ov8" title="Pinisi: ship big Flutter features on demand (in development)" thumb={pinisiThumb} lang="en" caption="Video: Pinisi, ship big Flutter features on demand (in development)." />
 
 ## Edge cases are the work
 

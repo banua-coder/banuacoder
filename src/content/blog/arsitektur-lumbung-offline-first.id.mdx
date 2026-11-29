@@ -13,6 +13,8 @@ locale: id
 import ArchitectureDiagram from '../../components/blog/lumbung/ArchitectureDiagram.astro'
 import SyncSignalDemo from '../../components/blog/lumbung/SyncSignalDemo.astro'
 import SyncMergeDemo from '../../components/blog/lumbung/SyncMergeDemo.astro'
+import YouTubeFacade from '../../components/blog/YouTubeFacade.astro'
+import pinisiThumb from '../../assets/blog/pinisi-video-thumb.jpg'
 import SizeChart from '../../components/blog/lumbung/SizeChart.astro'
 import ArchipelagoMap from '../../components/blog/lumbung/ArchipelagoMap.astro'
 import OneShotVsEngineered from '../../components/blog/lumbung/OneShotVsEngineered.astro'
@@ -132,6 +134,8 @@ Dua alat Archipelago lain, dan peran masing-masing di Lumbung:
 
 - Blackbox adalah perekam yang kami pakai saat mengembangkan Lumbung. Di build development, developer memulai sesi dan ia merekam metrik perangkat (baterai, CPU, memori, jaringan, kondisi termal, FPS, dan frame jank), peristiwa berkas, serta peristiwa khusus dari aplikasi, misalnya satu siklus sinkronisasi atau satu simpan cepat. Ia juga bisa merekam layar. Sesinya disimpan sebagai bundel yang kami buka di Blackbox Viewer. Tidak ada yang direkam sebelum developer memulai sesi. Ia dibuang dari build rilis dengan sengaja, karena aplikasi keuangan tidak perlu membawa perekam sesi di produksi. Satu penggantian menukarnya dengan versi kosong, dan satu pemeriksaan memindai build rilis untuk mencari sisanya.
 - Pinisi mengirim fitur native sesuai permintaan lewat Play. Archipelago punya brick-nya. Di Lumbung ia masih bukti konsep yang sedang dikerjakan, dan belum ada yang dikirim lewat Pinisi. Pembaca struk tanpa bundel di atas hanyalah perubahan Gradle biasa, bukan Pinisi.
+
+<YouTubeFacade id="JrDHxPN0Ov8" title="Pinisi: ship big Flutter features on demand (in development)" thumb={pinisiThumb} lang="id" caption="Video: Pinisi, kirim fitur Flutter besar sesuai kebutuhan (dalam pengembangan)." />
 
 ## Edge case adalah pekerjaannya
 
