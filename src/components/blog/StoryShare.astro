@@ -9,18 +9,20 @@ interface Props {
   title: string
   url: string
   locale: 'id' | 'en'
+  /** Smaller variant for the article header. */
+  compact?: boolean
 }
-const { href, slug, title, url, locale } = Astro.props
+const { href, slug, title, url, locale, compact = false } = Astro.props
 const en = locale === 'en'
 const label = en ? 'Share as story' : 'Bagikan sebagai story'
 const busy = en ? 'Preparing image…' : 'Menyiapkan gambar…'
 const failed = en ? 'Could not prepare the image. Opening it instead.' : 'Gagal menyiapkan gambar. Membuka gambarnya.'
 ---
 
-<div class="story-share mt-10 border-t border-current/25 pt-6">
+<div class:list={['story-share', compact ? 'story-share-compact mt-6' : 'mt-10 border-t border-current/25 pt-6']}>
   <a
     href={href}
-    class="story-share-btn inline-flex items-center gap-2 min-h-11 px-5 py-2.5 text-sm font-semibold tracking-tight border border-current"
+    class:list={['story-share-btn inline-flex items-center gap-2 min-h-11 py-2.5 text-sm font-semibold tracking-tight border border-current whitespace-nowrap', compact ? 'px-4' : 'px-5']}
     data-story-share
     data-slug={slug}
     data-title={title}
@@ -43,35 +45,40 @@ const failed = en ? 'Could not prepare the image. Opening it instead.' : 'Gagal 
   .story-share-btn:hover { background: var(--color-bnc-ink); color: var(--color-bnc-paper); }
   .story-share-btn[aria-busy='true'] { opacity: 0.6; pointer-events: none; }
   :global(html.dark) .story-share-btn:hover { background: var(--color-bnc-paper); color: var(--color-bnc-ink); }
+  /* Header variant sits on the blue plate: invert to white on hover in both themes. */
+  .story-share-compact .story-share-btn:hover,
+  :global(html.dark) .story-share-compact .story-share-btn:hover { background: #fff; color: var(--color-bnc-plate); }
+  .story-share-btn:focus-visible { outline: 2px solid var(--color-bnc-accent); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { .story-share-btn { transition: none; } }
 </style>
 
 <script>
-  const link = document.querySelector<HTMLAnchorElement>('[data-story-share]')
-  const status = document.querySelector<HTMLElement>('[data-story-status]')
-  link?.addEventListener('click', async (e) => {
-    const d = link.dataset
-    e.preventDefault()
-    link.setAttribute('aria-busy', 'true')
-    if (status) status.textContent = d.busy ?? ''
-    const done = () => { link.removeAttribute('aria-busy'); if (status) status.textContent = '' }
-    try {
-      const blob = await (await fetch(link.href)).blob()
-      const name = `${d.slug}-story.png`
-      const file = new File([blob], name, { type: 'image/png' })
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: d.title, url: d.url })
-      } else {
-        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name })
-        a.click()
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+  document.querySelectorAll<HTMLAnchorElement>('[data-story-share]').forEach((link) => {
+    const status = link.closest('.story-share')?.querySelector<HTMLElement>('[data-story-status]') ?? null
+    link.addEventListener('click', async (e) => {
+      const d = link.dataset
+      e.preventDefault()
+      link.setAttribute('aria-busy', 'true')
+      if (status) status.textContent = d.busy ?? ''
+      const done = () => { link.removeAttribute('aria-busy'); if (status) status.textContent = '' }
+      try {
+        const blob = await (await fetch(link.href)).blob()
+        const name = `${d.slug}-story.png`
+        const file = new File([blob], name, { type: 'image/png' })
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ files: [file], title: d.title, url: d.url })
+        } else {
+          const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name })
+          a.click()
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+        }
+      } catch (err) {
+        if ((err as Error).name === 'AbortError') return
+        if (status) status.textContent = d.failed ?? ''
+        window.open(link.href, '_blank', 'noopener')
+      } finally {
+        done()
       }
-    } catch (err) {
-      if ((err as Error).name === 'AbortError') return
-      if (status) status.textContent = d.failed ?? ''
-      window.open(link.href, '_blank', 'noopener')
-    } finally {
-      done()
-    }
+    })
   })
 </script>

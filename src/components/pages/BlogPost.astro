@@ -106,6 +106,7 @@ const hreflang = en
         <span>{authorName}</span>
         <span>{minutes} {t.min}</span>
       </p>
+      <StoryShare compact href={blogStoryUrl(data.slug, locale)} slug={data.slug} title={data.title} url={`https://banuacoder.com${prefix}/blog/${currentSlug}/`} locale={locale} />
     </PlateHead>
 
     <section aria-label={t.body} class="plate-chalk" style="padding-block: var(--spacing-section-y)">
