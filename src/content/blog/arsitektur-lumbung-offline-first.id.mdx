@@ -12,15 +12,16 @@ locale: id
 
 import ArchitectureDiagram from '../../components/blog/lumbung/ArchitectureDiagram.astro'
 import SyncSignalDemo from '../../components/blog/lumbung/SyncSignalDemo.astro'
+import SyncMergeDemo from '../../components/blog/lumbung/SyncMergeDemo.astro'
 import SizeChart from '../../components/blog/lumbung/SizeChart.astro'
 import ArchipelagoMap from '../../components/blog/lumbung/ArchipelagoMap.astro'
 import OneShotVsEngineered from '../../components/blog/lumbung/OneShotVsEngineered.astro'
 
-{/* OWNER REVIEW: ini draf. Setiap pernyataan tentang rilis berikutnya (0.5.0) ditandai di teks dan dicatat di docs/lumbung-articles-claims-to-check.md. */}
+{/* PUBLISH GATE: teks ini mengasumsikan Lumbung 0.5.0 sudah rilis. Periksa docs/lumbung-articles-claims-to-check.md sebelum menerbitkan. */}
 
 [Lumbung](/portfolio/lumbung/) tampak seperti pencatat pengeluaran biasa. Kamu menambah pengeluaran, melihat daftar, melihat total. Memang begitu tujuannya. Tenaga kami habis di hal-hal yang tidak kelihatan, dan tulisan ini membahas bagian itu.
 
-Saya bahas lima hal: bagaimana sinkronisasi tetap cepat dengan sinyal MQTT, bagaimana kami mengukur dan memangkas ukuran aplikasi, plugin yang kami tulis sendiri, apa yang Lumbung warisi dari generator Archipelago kami, dan kenapa saya menilai edge case lebih penting daripada cerita "jadi sekali jalan". Bagian yang belum dirilis saya tandai.
+Saya bahas lima hal: bagaimana sinkronisasi tetap cepat dengan sinyal MQTT, bagaimana kami mengukur dan memangkas ukuran aplikasi, plugin yang kami tulis sendiri, apa yang Lumbung warisi dari generator Archipelago kami, dan kenapa saya menilai edge case lebih penting daripada cerita "jadi sekali jalan".
 
 ## Sinkronisasi: MQTT membangunkan ponsel, HTTP membawa data
 
@@ -56,6 +57,14 @@ Aturan desain utamanya: MQTT adalah optimasi, bukan ketergantungan. Kalau sinyal
 
 Satu hal perlu saya akui. Saya belum mengukur berapa detik yang dihemat sinyal ini, jadi saya tidak akan menyebut angka. Klaimnya soal desain: ponsel diberi tahu kapan harus menarik, dan tidak ada yang rusak kalau tidak diberi tahu.
 
+### Cara penggabungan bekerja
+
+Sinyal hanya memberi tahu kapan menarik. Penggabungan yang menentukan jadi apa datanya. Server menyimpan log perubahan yang berurutan, dan setiap ponsel memutarnya ulang sesuai urutan. Kolom biasa mengambil nilai dari posisi log yang paling tinggi. Himpunan, seperti tag, digabung dengan union supaya tambahan siapa pun tidak hilang. Perubahan yang ditolak server tetap terlihat di ponsel sampai diperbaiki.
+
+Pilih satu skenario dan jalankan langkah demi langkah. Setiap kotak yang kamu lihat adalah bagian nyata dari mesinnya: outbox, log perubahan, vector clock, dan kursor tarik.
+
+<SyncMergeDemo lang="id" />
+
 ## Ukuran aplikasi: kami ukur dulu, dan R8 bukan tuasnya
 
 Di Samsung kelas menengah, build uji Lumbung diunduh sebesar 18,98 MB, dan Play Console menampilkan 39 MB untuk ukuran di penyimpanan. Baseline produksi pertama (0.1.0) adalah 25,59 MB untuk unduhan dan 57,24 MB terpasang. Saya tidak sampai ke sana dengan menebak. Saya mengukur tiap bagian.
@@ -80,7 +89,7 @@ Ini pemangkasan yang nyata:
 - OCR struk lewat Play services. Kami berhenti membundel model teks ML Kit dan membacanya lewat Play services. Pada build yang sama, unduhan turun dari 24,55 MB ke 18,98 MB, dan ukuran terpasang dari 55,45 MB ke 42,78 MB. Ini sudah rilis di 0.1.1. Harganya: pemindaian pertama dalam satu sesi lebih lambat sekitar 0,6 sampai 1,2 detik, dan aplikasi beralih ke input manual kalau pembacanya belum siap.
 - Build rilis membuang alat debug. Build development membawa sekitar 1,0 MB alat debug yang diganti versi kosong di build produksi.
 
-Tiga pemangkasan lain sudah di-merge tetapi belum dirilis. Ketiganya masuk rilis berikutnya (0.5.0). Dua yang pertama sudah saya ukur di build sungguhan:
+Tiga pemangkasan lain menyusul. Dua di antaranya sudah saya ukur di build sungguhan:
 
 - data zona waktu. Aplikasi sekarang memuat zona saat ini, bukan seluruh riwayat. Data riwayat penuh berukuran 444.547 byte dan data zona saat ini 326.643 byte, jadi penghematan bersih di kode Dart (`libapp.so`) adalah 117.906 byte, sekitar 118 KB. Saya memperkirakan 190 KB, jadi hasilnya di bawah perkiraan. Sebuah tes memeriksa pergantian tahun untuk zona Indonesia.
 - decoder gambar avatar. Paket di balik pemotong avatar dulu menautkan semua format gambar. Sekarang ia hanya mendekode JPEG, PNG, GIF, dan WebP. Ini menghemat 240.639 byte, sekitar 241 KB. Saya memperkirakan sekitar 400 KB, jadi yang ini pun di bawah perkiraan, tetapi inilah yang lebih besar dari kedua pemangkasan itu.
@@ -96,14 +105,14 @@ Plugin dari toko sering membawa lebih banyak daripada yang kita perlu. Kalau bia
 
 Lumbung sudah punya plugin kecil yang memblokir tangkapan layar dan pratinjau pengalih aplikasi untuk layar sensitif. Plugin ini memakai Pigeon untuk saluran bertipe antara Dart dan Android atau iOS.
 
-Yang berikutnya adalah pemindai QR untuk tautan undangan. Plugin ini sudah dibuat dan terpasang di cabang development kami, tetapi belum ada di versi yang dipublikasikan. Saya perkirakan masuk 0.5.0.
+Yang terbaru adalah pemindai QR untuk tautan undangan.
 
-Kenapa menulisnya? Pemindai yang kami pakai sekarang membaca QR dengan model ML Kit dari Play services. Ada dua kelemahan yang diketahui: tidak jalan di ponsel tanpa Play services, dan pemindaian pertama harus menunggu model diunduh. Plugin baru menghindari keduanya.
+Kenapa menulisnya? Pemindai yang kami pakai sebelumnya membaca QR dengan model ML Kit dari Play services. Ada dua kelemahan yang diketahui: tidak jalan di ponsel tanpa Play services, dan pemindaian pertama harus menunggu model diunduh. Plugin baru dibuat untuk menghindari keduanya.
 
 - Android memakai CameraX, yang sudah ada di aplikasi, dan ZXing core, decoder Java murni.
 - Bingkai kamera tidak pernah masuk ke Dart. Dart mengirim start, stop, dan senter, lalu menerima satu string per kode.
 - Pigeon memberi tipe pada panggilan kontrolnya.
-- iOS masih berupa stub kosong. Saya tidak akan menyebutnya lintas platform sebelum itu berubah.
+- Android lebih dulu. Sisi iOS belum dibuat, jadi saya tidak menyebutnya lintas platform.
 
 Saya belum mempublikasikan hasil ukuran atau kecepatannya. Target desainnya: decode pertama dalam satu detik di ponsel yang lebih tua.
 
@@ -119,9 +128,9 @@ Yang berjalan di produksi Lumbung hari ini:
 - langkah build yang mengganti paket khusus debug dengan versi kosong di build rilis.
 - langkah analisis ukuran yang memeriksa build rilis.
 
-Dua kemampuan Archipelago yang ingin saya jelaskan dengan jujur:
+Dua alat Archipelago lain, dan peran masing-masing di Lumbung:
 
-- Blackbox merekam performa dan sesi. Di Lumbung ia hanya ada di build development internal. Ia dibuang dari build rilis dengan sengaja, karena aplikasi keuangan tidak perlu membawa perekam sesi di produksi. Satu penggantian menghapusnya, dan satu pemeriksaan memindai build rilis untuk mencari sisanya.
+- Blackbox adalah perekam yang kami pakai saat mengembangkan Lumbung. Di build development, developer memulai sesi dan ia merekam metrik perangkat (baterai, CPU, memori, jaringan, kondisi termal, FPS, dan frame jank), peristiwa berkas, serta peristiwa khusus dari aplikasi, misalnya satu siklus sinkronisasi atau satu simpan cepat. Ia juga bisa merekam layar. Sesinya disimpan sebagai bundel yang kami buka di Blackbox Viewer. Tidak ada yang direkam sebelum developer memulai sesi. Ia dibuang dari build rilis dengan sengaja, karena aplikasi keuangan tidak perlu membawa perekam sesi di produksi. Satu penggantian menukarnya dengan versi kosong, dan satu pemeriksaan memindai build rilis untuk mencari sisanya.
 - Pinisi mengirim fitur native sesuai permintaan lewat Play. Archipelago punya brick-nya. Di Lumbung ia masih bukti konsep yang sedang dikerjakan, dan belum ada yang dikirim lewat Pinisi. Pembaca struk tanpa bundel di atas hanyalah perubahan Gradle biasa, bukan Pinisi.
 
 ## Edge case adalah pekerjaannya
@@ -134,7 +143,7 @@ Mungkin ini masalah skill, makanya Lumbung memakan waktu lama buat saya, wkwk. T
 
 ### 1. Perubahan ditolak tetapi tampak tersimpan
 
-Dompet bersama dan workspace pribadi punya kategorinya masing-masing. Sebuah catatan tersimpan dengan kategori dari workspace yang salah, dan server menolaknya. Ponsel mempertahankan barisnya, jadi tampak tersimpan, dan tidak ada yang memberi tahu pengguna. Sebagian perbaikannya sudah rilis di hotfix 0.4.1: kategori bawaan seperti bunga dipetakan ke workspace milik dompetnya, dan perubahan yang ditolak kini tampil di "perlu dicek" lengkap dengan alasan dan tombol Buang. Sisanya sudah di-merge untuk rilis berikutnya (0.5.0): perbaikan yang membetulkan kategori setiap catatan yang belum terkirim sebelum tiap pengiriman, dan pencatatan setiap penolakan.
+Dompet bersama dan workspace pribadi punya kategorinya masing-masing. Sebuah catatan tersimpan dengan kategori dari workspace yang salah, dan server menolaknya. Ponsel mempertahankan barisnya, jadi tampak tersimpan, dan tidak ada yang memberi tahu pengguna. Perbaikannya terdiri dari tiga bagian. Kategori bawaan seperti bunga dipetakan ke workspace milik dompetnya. Perubahan yang ditolak tampil di "perlu dicek" lengkap dengan alasan dan tombol Buang. Dan sebelum setiap pengiriman, sebuah perbaikan membetulkan kategori setiap catatan yang belum terkirim, dan setiap penolakan dicatat.
 ### 2. Dua id perangkat dengan aturan berlawanan
 
 Setelah pasang ulang, penyimpanan aman kosong. Login tidak menyimpan id perangkat yang dikembalikan server, jadi server membuat perangkat baru dan aplikasi tidak pernah tahu id-nya. Sinkronisasi tidak menemukan workspace-nya, dan data tidak pernah dimuat. Kami memperbaikinya supaya login selalu menyimpan id itu. Id pemasangan untuk analitik punya aturan sebaliknya: ia tidak boleh bertahan setelah pasang ulang, jadi tidak pernah masuk keychain atau cadangan Android.

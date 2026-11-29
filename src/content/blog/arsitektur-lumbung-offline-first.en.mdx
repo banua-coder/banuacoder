@@ -12,15 +12,16 @@ locale: en
 
 import ArchitectureDiagram from '../../components/blog/lumbung/ArchitectureDiagram.astro'
 import SyncSignalDemo from '../../components/blog/lumbung/SyncSignalDemo.astro'
+import SyncMergeDemo from '../../components/blog/lumbung/SyncMergeDemo.astro'
 import SizeChart from '../../components/blog/lumbung/SizeChart.astro'
 import ArchipelagoMap from '../../components/blog/lumbung/ArchipelagoMap.astro'
 import OneShotVsEngineered from '../../components/blog/lumbung/OneShotVsEngineered.astro'
 
-{/* OWNER REVIEW: this is a draft. Every statement about the next release (0.5.0) is marked in the text and listed in docs/lumbung-articles-claims-to-check.md. */}
+{/* PUBLISH GATE: this text assumes Lumbung 0.5.0 is live. Check docs/lumbung-articles-claims-to-check.md before publishing. */}
 
 [Lumbung](/en/portfolio/lumbung/) looks like a simple expense tracker. You add an expense, you see a list, you see a total. That is the point. The effort went into everything you do not see, and this post is about that part.
 
-I will cover five things: how sync stays fast with an MQTT signal, how we measured and cut the app size, the plugins we wrote ourselves, what Lumbung inherits from our Archipelago generator, and why I think edge cases matter more than any "built in one shot" story. Where something is not released yet, I say so.
+I will cover five things: how sync stays fast with an MQTT signal, how we measured and cut the app size, the plugins we wrote ourselves, what Lumbung inherits from our Archipelago generator, and why I think edge cases matter more than any "built in one shot" story.
 
 ## Sync: MQTT wakes the phone, HTTP carries the data
 
@@ -56,6 +57,14 @@ The key design rule is that MQTT is an optimization and not a dependency. If a s
 
 I should be honest about one thing. I have not measured how many seconds the signal saves, so I will not give a number. The claim here is about design: the phone is told when to pull, and nothing breaks when it is not told.
 
+### How the merge works
+
+The signal only says when to pull. The merge decides what the data becomes. The server keeps an ordered change log, and each phone replays it in order. A plain field takes the value from the highest log position. Sets, such as tags, are merged by union so that nobody's addition is lost. A change the server refuses stays visible on the phone until it is repaired.
+
+Pick a scenario and step through it. Every box you see is a real part of the engine: the outbox, the change log, the vector clocks and the pull cursor.
+
+<SyncMergeDemo lang="en" />
+
 ## App size: we measured first, and R8 was not the lever
 
 On a mid-range Samsung, a test build of Lumbung downloads at 18.98 MB, and Play Console lists 39 MB for the on-disk size. The first production baseline (0.1.0) was 25.59 MB to download and 57.24 MB installed. I did not get there by guessing. I got there by measuring each part.
@@ -80,7 +89,7 @@ These are the cuts that were real:
 - Receipt OCR from Play services. We stopped bundling the ML Kit text model and read it through Play services instead. On the same build, the download went from 24.55 MB to 18.98 MB, and the install from 55.45 MB to 42.78 MB. This shipped in 0.1.1. The cost is that the first scan of a session is about 0.6 to 1.2 seconds slower, and the app falls back to manual entry if the reader is not ready.
 - Release builds swap debug tools out. The development build carries about 1.0 MB of debug tooling that the production build replaces with empty twins.
 
-Three more cuts are merged but not released yet. They ship in the next release (0.5.0). I measured the first two on a real build:
+Three more cuts came later. I measured two of them on a real build:
 
 - Timezone data. The app now loads the current zones, not the full history. The full-history data was 444,547 bytes and the current-zones data is 326,643 bytes, so the net saving in the Dart code (`libapp.so`) is 117,906 bytes, about 118 KB. I had estimated 190 KB, so this landed below my estimate. A test covers the year boundary for the Indonesian zones.
 - Avatar image decoders. The package behind our avatar crop linked every image format. It now decodes only JPEG, PNG, GIF and WebP. This saved 240,639 bytes, about 241 KB. I had estimated about 400 KB, so this one also landed below my estimate, but it is the larger of the two cuts.
@@ -96,14 +105,14 @@ A plugin from the store often brings more than you need. When the cost matters, 
 
 Lumbung already has a small plugin that blocks screenshots and app-switcher previews of sensitive screens. It uses Pigeon for the typed channel between Dart and Android or iOS.
 
-The next one is a QR scanner for invite links. It is built and wired on our development branch, but it is not in a published version. I expect it in 0.5.0.
+The newest one is a QR scanner for invite links.
 
-Why write it? The scanner we use today reads QR codes with an ML Kit model from Play services. It has two known weak spots: it does not work on phones without Play services, and the first scan needs the model to download first. The new plugin avoids both.
+Why write it? The scanner we used before reads QR codes with an ML Kit model from Play services. It has two known weak spots: it does not work on phones without Play services, and the first scan needs the model to download first. The new plugin is built to avoid both.
 
 - Android uses CameraX, which the app already ships, and ZXing core, a pure Java decoder.
 - Camera frames never go to Dart. Dart sends start, stop and torch, and gets back one string per code.
 - Pigeon types the control calls.
-- iOS is still an empty stub. I will not call this cross-platform until it is not.
+- Android comes first. The iOS side is not built yet, so I do not call this cross-platform.
 
 I have not yet published a size or speed result for it. The design target is a first decode within one second on an older phone.
 
@@ -119,9 +128,9 @@ What runs in Lumbung production today:
 - A build step that swaps debug-only packages for empty versions in release builds.
 - A size analysis step that checks the release build.
 
-Two Archipelago capabilities I want to be clear about:
+Two more Archipelago tools, and what each one does in Lumbung:
 
-- Blackbox records performance and sessions. In Lumbung it exists only in internal development builds. It is removed from release builds by design, because a finance app should not carry a session recorder in production. One swap removes it, and a check scans the release build for leftovers.
+- Blackbox is a recorder we use while developing Lumbung. In a development build, a developer starts a session and it records device metrics (battery, CPU, memory, network, thermal state, FPS and frame jank), file events, and custom events from the app, such as a sync cycle or a quick-add save. It can also record the screen. The session is saved as a bundle that we open in the Blackbox Viewer. Nothing records until a developer starts a session. It is removed from release builds on purpose, because a finance app should not carry a session recorder in production. One swap replaces it with an empty twin, and a check scans the release build for leftovers.
 - Pinisi delivers native features on demand through Play. Archipelago has bricks for it. In Lumbung it is a proof of concept in progress, and nothing is shipped through it. The unbundled receipt reader above is a plain Gradle change, not Pinisi.
 
 ## Edge cases are the work
@@ -134,7 +143,7 @@ Maybe it is a skill issue that Lumbung took me so long, wkwk. But here is what t
 
 ### 1. A refused change that looked saved
 
-A shared wallet and a personal workspace each have their own categories. An entry was saved with a category from the wrong workspace, and the server refused it. The phone kept the row, so it looked saved, and nothing told the user. Part of the fix shipped in the 0.4.1 hotfix: seeded categories such as interest are mapped to the wallet's own workspace, and refused changes now show under "needs attention" with a reason and a Discard button. The rest is merged for the next release (0.5.0): a repair that fixes the category of every unsent entry before each push, and a log of every refusal.
+A shared wallet and a personal workspace each have their own categories. An entry was saved with a category from the wrong workspace, and the server refused it. The phone kept the row, so it looked saved, and nothing told the user. The fix has three parts. Seeded categories such as interest are mapped to the wallet's own workspace. Refused changes show under "needs attention" with a reason and a Discard button. And before each push, a repair fixes the category of every unsent entry, and every refusal is logged.
 ### 2. Two device ids with opposite rules
 
 After a reinstall, secure storage is empty. Login did not save the device id the server gave back, so the server created a new device and the app never learned its id. Sync could not find its workspace, and data never loaded. We fixed it so login always saves the id. The analytics install id has the opposite rule: it must not survive a reinstall, so it never goes into the keychain or the Android backup.
