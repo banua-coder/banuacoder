@@ -5,42 +5,48 @@ const { lang } = Astro.props
 
 const D = {
   en: {
-    label: 'Map: the Archipelago template generator produces the Lumbung monorepo. Four capabilities run in Lumbung production today; two Archipelago capabilities do not.',
+    label: 'Map: the Archipelago template generator produces the Lumbung monorepo. Four capabilities run in Lumbung production today; blackbox is used in development builds only; pinisi is not in Lumbung production.',
     gen: 'Archipelago template generator', url: 'archipelago.banuacoder.com', repo: 'Lumbung monorepo',
     repoSub: ['app, features, shared packages,', 'infrastructure'], repoSubN: ['app, features, shared', 'packages, infrastructure'],
     gives: 'generates',
     live: 'Runs in Lumbung production today', off: 'Archipelago capability, not in Lumbung production',
+    dev: 'Used in Lumbung development builds, removed from release builds on purpose', devTag: 'dev only',
     liveItems: [
       { t: 'Clean Architecture layout and Melos monorepo', n: ['Clean Architecture layout', 'and Melos monorepo'] },
       { t: 'Per-feature packages with DI registration', n: ['Per-feature packages with', 'DI registration'] },
       { t: 'build_prepare', s: ['swaps debug-only packages for', 'no-op twins in release'], n: ['build_prepare', 'swaps debug-only packages for', 'no-op twins in release'] },
       { t: 'Size analysis gate in CI', n: ['Size analysis gate in CI'] },
     ],
+    devItems: [
+      { t: 'blackbox', n: ['blackbox', 'records device metrics, filesystem', 'events and app events; screen optional'] },
+    ],
     offItems: [
-      { t: 'blackbox', s: ['performance and session recording.', 'Internal development builds only;', 'stripped from release builds by design'], n: ['blackbox', 'performance and session', 'recording. Internal development', 'builds only; stripped from', 'release builds by design'] },
       { t: 'pinisi', s: ['on-demand feature delivery of', 'native islands. Being proven in', 'Lumbung, nothing shipped'], n: ['pinisi', 'on-demand feature delivery of', 'native islands. Being proven in', 'Lumbung, nothing shipped'] },
     ],
-    legend: ['Solid border: in production today.', 'Dashed border: exists in Archipelago, not in production.'],
-    cap: 'Archipelago holds more than Lumbung uses. The dashed side is what exists but is not shipped in the app today.',
+    legend: ['Solid border: in production today.', 'Dev only tag: used in development builds, removed from release.', 'Dashed border: exists in Archipelago, not in production.'],
+    cap: 'Archipelago holds more than Lumbung ships. Blackbox is a development tool, removed from release builds on purpose. It records a session: device metrics (battery, CPU, memory, network, thermal, FPS and frame jank), filesystem events, custom events from the app (for example a sync cycle, a quick-add save, or an app-lock unlock with the method only) and, optionally, the screen. The session is saved as a bundle you open in the Blackbox Viewer. Nothing records until a developer starts a session. In release builds, build_prepare swaps it for an empty no-op twin, and a check scans the release build for leftovers. The dashed side holds only pinisi.',
   },
   id: {
-    label: 'Peta: generator template Archipelago menghasilkan monorepo Lumbung. Empat kemampuan berjalan di produksi Lumbung hari ini; dua kemampuan Archipelago belum.',
+    label: 'Peta: generator template Archipelago menghasilkan monorepo Lumbung. Empat kemampuan berjalan di produksi Lumbung hari ini; blackbox dipakai hanya di build pengembangan; pinisi belum di produksi Lumbung.',
     gen: 'Generator template Archipelago', url: 'archipelago.banuacoder.com', repo: 'Monorepo Lumbung',
     repoSub: ['app, fitur, paket bersama,', 'infrastruktur'], repoSubN: ['app, fitur, paket bersama,', 'infrastruktur'],
     gives: 'menghasilkan',
     live: 'Berjalan di produksi Lumbung hari ini', off: 'Kemampuan Archipelago, belum di produksi Lumbung',
+    dev: 'Dipakai di build pengembangan Lumbung, sengaja dibuang dari build rilis', devTag: 'hanya dev',
     liveItems: [
       { t: 'Layout Clean Architecture dan monorepo Melos', n: ['Layout Clean Architecture', 'dan monorepo Melos'] },
       { t: 'Paket per fitur dengan registrasi DI', n: ['Paket per fitur dengan', 'registrasi DI'] },
       { t: 'build_prepare', s: ['menukar paket khusus debug dengan', 'pengganti no-op di rilis'], n: ['build_prepare', 'menukar paket khusus debug', 'dengan pengganti no-op di rilis'] },
       { t: 'Gerbang analisis ukuran di CI', n: ['Gerbang analisis ukuran di CI'] },
     ],
+    devItems: [
+      { t: 'blackbox', n: ['blackbox', 'merekam metrik perangkat, event', 'filesystem dan aplikasi; layar opsional'] },
+    ],
     offItems: [
-      { t: 'blackbox', s: ['perekaman performa dan sesi.', 'Hanya untuk build pengembangan', 'internal; sengaja dibuang dari build rilis'], n: ['blackbox', 'perekaman performa dan sesi.', 'Hanya untuk build pengembangan', 'internal; sengaja dibuang dari', 'build rilis'] },
       { t: 'pinisi', s: ['pengiriman fitur sesuai kebutuhan untuk', 'pulau native. Sedang dibuktikan di', 'Lumbung, belum ada yang rilis'], n: ['pinisi', 'pengiriman fitur sesuai kebutuhan', 'untuk pulau native. Sedang dibuktikan', 'di Lumbung, belum ada yang rilis'] },
     ],
-    legend: ['Garis solid: berjalan di produksi hari ini.', 'Garis putus-putus: ada di Archipelago, belum di produksi.'],
-    cap: 'Archipelago menyimpan lebih banyak daripada yang dipakai Lumbung. Sisi putus-putus adalah yang sudah ada tetapi belum dirilis di aplikasi.',
+    legend: ['Garis solid: berjalan di produksi hari ini.', 'Tag hanya dev: dipakai di build pengembangan, dibuang dari rilis.', 'Garis putus-putus: ada di Archipelago, belum di produksi.'],
+    cap: 'Archipelago menyimpan lebih banyak daripada yang dirilis Lumbung. Blackbox adalah alat pengembangan yang sengaja dibuang dari build rilis. Ia merekam sebuah sesi: metrik perangkat (baterai, CPU, memori, jaringan, suhu, FPS dan frame jank), event filesystem, event kustom dari aplikasi (misalnya siklus sinkron, simpan quick-add, atau buka kunci app-lock dengan metodenya saja) dan, opsional, layar. Sesi disimpan sebagai bundel yang dibuka di Blackbox Viewer. Tidak ada yang direkam sampai developer memulai sesi. Di build rilis, build_prepare menukarnya dengan pengganti no-op yang kosong, dan sebuah pemeriksaan memindai build rilis untuk mencari sisa. Sisi putus-putus hanya berisi pinisi.',
   },
 }[lang]
 
@@ -50,24 +56,33 @@ const stack = (items: any[], start: number) => {
   return items.map((it) => { const h = 18 + it.n.length * 17; const r = { ...it, y, h }; y += h + 8; return r })
 }
 const wLive = stack(D.liveItems, 380)
-const wOff = stack(D.offItems, 380)
-const wEnd = Math.max(wLive.at(-1)!.y + wLive.at(-1)!.h, wOff.at(-1)!.y + wOff.at(-1)!.h) + 12
+const wDev = stack(D.devItems, 380)
+const wDevEnd = wDev.at(-1)!.y + wDev.at(-1)!.h + 12
+const wOffTop = wDevEnd + 12
+const wOff = stack(D.offItems, wOffTop + 58)
+const wLiveEnd = wLive.at(-1)!.y + wLive.at(-1)!.h + 12
+const wEnd = Math.max(wLiveEnd, wOff.at(-1)!.y + wOff.at(-1)!.h + 12)
 const offHead = D.off.split(', ')
+const devHead = D.dev.split(', ')
 // narrow layout
 let ny = 0
 const nStack = stack
 const nLive = nStack(D.liveItems, 246)
 const nLiveEnd = nLive[nLive.length - 1].y + nLive[nLive.length - 1].h + 12
-const nOffHead = nLiveEnd + 22
+const nDevHead = nLiveEnd + 22
+const nDev = nStack(D.devItems, nDevHead + 52)
+const nDevEnd = nDev[nDev.length - 1].y + nDev[nDev.length - 1].h + 12
+const nOffHead = nDevEnd + 22
 const nOff = nStack(D.offItems, nOffHead + 52)
 const nEnd = nOff[nOff.length - 1].y + nOff[nOff.length - 1].h + 12
 const nLegY = nEnd + 28
 ---
 
 <Figure caption={D.cap} label={D.label}>
-  <svg class="lv-wide amap" viewBox={`0 0 800 ${wEnd + 12}`} role="img" aria-label={D.label} xmlns="http://www.w3.org/2000/svg">
+  <svg class="lv-wide amap" viewBox={`0 0 830 ${wEnd + 12}`} role="img" aria-label={D.label} xmlns="http://www.w3.org/2000/svg">
     <defs>
       <marker id={`m-s-w-${lang}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9Z" class="mk-solid" /></marker>
+      <marker id={`m-v-w-${lang}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9Z" class="mk-dev" /></marker>
       <marker id={`m-d-w-${lang}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9Z" class="mk-dash" /></marker>
     </defs>
     <rect x="250" y="16" width="300" height="76" class="gen" />
@@ -80,9 +95,10 @@ const nLegY = nEnd + 28
     {D.repoSub.map((s, i) => <text x="400" y={Number(i) * 18 + 214} text-anchor="middle" class="sub">{s}</text>)}
 
     <path d="M300 252V300H200V316" class="ln-solid" marker-end={`url(#m-s-w-${lang})`} />
-    <path d="M550 54H700V316" class="ln-dash" marker-end={`url(#m-d-w-${lang})`} />
+    <path d="M550 64H600V316" class="ln-dev" marker-end={`url(#m-v-w-${lang})`} />
+    <path d={`M550 44H810V${(wOffTop + wEnd) / 2}H792`} class="ln-dash" marker-end={`url(#m-d-w-${lang})`} />
 
-    <rect x="10" y="322" width="380" height={wEnd - 322} class="grp-live" />
+    <rect x="10" y="322" width="380" height={wLiveEnd - 322} class="grp-live" />
     <rect x="22" y="334" width="14" height="14" class="sw-live" />
     <text x="46" y="347" class="grp">{D.live}</text>
     {wLive.map((it) => (
@@ -92,10 +108,23 @@ const nLegY = nEnd + 28
       </>
     ))}
 
-    <rect x="410" y="322" width="380" height={wEnd - 322} class="grp-off" />
-    <rect x="422" y="334" width="14" height="14" class="sw-off" />
-    <text x="446" y="347" class="grp">{offHead[0] + ','}</text>
-    <text x="446" y="365" class="grp">{offHead[1]}</text>
+    <rect x="410" y="322" width="380" height={wDevEnd - 322} class="grp-dev" />
+    <rect x="422" y="334" width="14" height="14" class="sw-dev" />
+    <text x="446" y="347" class="grp">{devHead[0] + ','}</text>
+    <text x="446" y="365" class="grp">{devHead[1]}</text>
+    {wDev.map((it) => (
+      <>
+        <rect x="422" y={it.y} width="356" height={it.h} class="item dev" />
+        <rect x="694" y={it.y + 8} width="72" height="20" class="tag" />
+        <text x="730" y={it.y + 23} text-anchor="middle" class="tagt">{D.devTag}</text>
+        {it.n.map((l: string, i: number) => <text x="434" y={it.y + 22 + i * 17} class={i === 0 ? 'strong mono' : 'sub'}>{l}</text>)}
+      </>
+    ))}
+
+    <rect x="410" y={wOffTop} width="380" height={wEnd - wOffTop} class="grp-off" />
+    <rect x="422" y={wOffTop + 12} width="14" height="14" class="sw-off" />
+    <text x="446" y={wOffTop + 25} class="grp">{offHead[0] + ','}</text>
+    <text x="446" y={wOffTop + 43} class="grp">{offHead[1]}</text>
     {wOff.map((it) => (
       <>
         <rect x="422" y={it.y} width="356" height={it.h} class="item dashed" />
@@ -104,9 +133,10 @@ const nLegY = nEnd + 28
     ))}
   </svg>
 
-  <svg class="lv-narrow amap" viewBox={`0 0 344 ${nLegY + 4 * 17 + 4}`} role="img" aria-label={D.label} xmlns="http://www.w3.org/2000/svg">
+  <svg class="lv-narrow amap" viewBox={`0 0 352 ${nLegY + 6 * 17 + 4}`} role="img" aria-label={D.label} xmlns="http://www.w3.org/2000/svg">
     <defs>
       <marker id={`m-s-n-${lang}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9Z" class="mk-solid" /></marker>
+      <marker id={`m-v-n-${lang}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9Z" class="mk-dev" /></marker>
       <marker id={`m-d-n-${lang}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9Z" class="mk-dash" /></marker>
     </defs>
     <rect x="6" y="6" width="320" height="58" class="gen" />
@@ -117,7 +147,8 @@ const nLegY = nEnd + 28
     <text x="166" y="126" text-anchor="middle" class="title">{D.repo}</text>
     {D.repoSubN.map((s, i) => <text x="166" y={i * 17 + 148} text-anchor="middle" class="sub">{s}</text>)}
     <path d="M166 180V206" class="ln-solid" marker-end={`url(#m-s-n-${lang})`} />
-    <path d={`M326 35H336V${nOffHead - 14}H326`} class="ln-dash" marker-end={`url(#m-d-n-${lang})`} />
+    <path d={`M326 41H335V${nDevHead + 6}H326`} class="ln-dev" marker-end={`url(#m-v-n-${lang})`} />
+    <path d={`M326 29H345V${nOffHead + 6}H326`} class="ln-dash" marker-end={`url(#m-d-n-${lang})`} />
 
     <rect x="6" y="212" width="320" height={nLiveEnd - 212} class="grp-live" />
     <rect x="16" y="222" width="12" height="12" class="sw-live" />
@@ -129,10 +160,23 @@ const nLegY = nEnd + 28
       </>
     ))}
 
+    <rect x="6" y={nDevHead - 10} width="320" height={nDevEnd - nDevHead + 10} class="grp-dev" />
+    <rect x="16" y={nDevHead} width="12" height="12" class="sw-dev" />
+    <text x="36" y={nDevHead + 11} class="grp">{devHead[0] + ','}</text>
+    <text x="36" y={nDevHead + 28} class="grp">{devHead[1]}</text>
+    {nDev.map((it) => (
+      <>
+        <rect x="16" y={it.y} width="300" height={it.h} class="item dev" />
+        <rect x="236" y={it.y + 7} width="72" height="20" class="tag" />
+        <text x="272" y={it.y + 22} text-anchor="middle" class="tagt">{D.devTag}</text>
+        {it.n.map((l: string, i: number) => <text x="26" y={it.y + 20 + i * 17} class={i === 0 ? 'strong mono' : 'sub'}>{l}</text>)}
+      </>
+    ))}
+
     <rect x="6" y={nOffHead - 10} width="320" height={nEnd - nOffHead + 10} class="grp-off" />
     <rect x="16" y={nOffHead} width="12" height="12" class="sw-off" />
-    <text x="36" y={nOffHead + 11} class="grp">{D.off.split(', ')[0] + ','}</text>
-    <text x="36" y={nOffHead + 28} class="grp">{D.off.split(', ')[1]}</text>
+    <text x="36" y={nOffHead + 11} class="grp">{offHead[0] + ','}</text>
+    <text x="36" y={nOffHead + 28} class="grp">{offHead[1]}</text>
     {nOff.map((it) => (
       <>
         <rect x="16" y={it.y} width="300" height={it.h} class="item dashed" />
@@ -148,6 +192,13 @@ const nLegY = nEnd + 28
   .lv-fig svg.amap .repo { fill: var(--lv-parch); stroke: var(--lv-teal); stroke-width: 2.5; }
   .lv-fig svg.amap .grp-live { fill: none; stroke: var(--lv-teal); stroke-width: 2.5; }
   .lv-fig svg.amap .grp-off { fill: none; stroke: var(--lv-line); stroke-width: 2; stroke-dasharray: 8 6; }
+  .lv-fig svg.amap .grp-dev { fill: none; stroke: var(--lv-signal); stroke-width: 2.5; }
+  .lv-fig svg.amap .sw-dev { fill: var(--lv-signal); }
+  .lv-fig svg.amap .item.dev { stroke: var(--lv-signal); stroke-width: 2; }
+  .lv-fig svg.amap .tag { fill: var(--lv-signal); }
+  .lv-fig svg.amap .tagt { font-size: 12px; font-weight: 700; fill: var(--lv-bg); }
+  .lv-fig svg.amap .ln-dev { stroke: var(--lv-signal); stroke-width: 2.5; fill: none; }
+  .lv-fig svg.amap .mk-dev { fill: var(--lv-signal); }
   .lv-fig svg.amap .sw-live { fill: var(--lv-teal); }
   .lv-fig svg.amap .sw-off { fill: none; stroke: var(--lv-line); stroke-width: 2; stroke-dasharray: 3 2; }
   .lv-fig svg.amap .item { fill: var(--lv-bg); stroke: var(--lv-hair); stroke-width: 1.5; }

@@ -1,0 +1,280 @@
+---
+import Figure from './Figure.astro'
+import { render, fmt } from './syncMerge'
+interface Props { lang: 'id' | 'en' }
+const { lang } = Astro.props
+
+const T = {
+  en: {
+    label: 'Interactive step-through: two phones and the server merge edits to one expense, in five scenarios.',
+    foot: 'Change ids are shortened here; real ones are ULIDs. Each change carries only the fields that changed. Step through each scenario with the buttons.',
+    tabs: ['Different fields', 'Same field', 'Both add a tag', 'Refused change', 'Delete and edit'],
+    tablist: 'Scenarios', listHead: 'Scenario "Different fields" in words',
+    L: { exp: 'expense', set: 'set', none: 'empty', phA: 'Phone A', phB: 'Phone B', server: 'Server', on: 'online', off: 'offline', push: 'pushing', pull: 'pulling',
+      q: 'queued', shipped: 'shipped', quarantined: 'quarantined', row: 'Local row', outbox: 'Outbox', cursor: 'Pull cursor', log: 'Change log', cursors: 'Device cursors',
+      gap: '... other changes ...', append: 'append-only', next: 'Next step', back: 'Back', reset: 'Reset', step: 'Step', of: 'of' },
+    all: '(all fields)', del: '{deleted_at: set}', catOther: 'Makanan (other workspace)',
+    a: ['Both phones are offline and hold the same expense, `e1`.',
+      'Phone A edits `note`. The local row changes at once, and an outbox row (`c1`) is written in the same transaction.',
+      'Phone B edits `amount_minor`. Its outbox gets `c2`. Only the changed field is in `field_deltas`.',
+      'Phone A comes online and pushes `c1`. The server appends it to the change log as `server_seq` 2 and acks it. The pull cursor on phone A stays at 1: only a pull moves it.',
+      'Phone B pushes `c2`. The server compares its clock with the folded state of `amount_minor`. `c2` dominates, so there is no conflict. It is logged as `server_seq` 3.',
+      'Both phones pull by cursor and replay in `server_seq` order. Both now show "Kopi susu" and Rp30.000. Field-level deltas mean both edits win.'],
+    an: '`amount_minor`: folded clock {A:1}, `c2` clock {A:1,B:1}. `c2` dominates: no conflict.',
+    b: ['Both phones are offline and hold `e1` with `amount_minor` 25000.',
+      'Phone A sets `amount_minor` to 40000 offline. Outbox `c1`, `vclock` {A:2}.',
+      'Later, phone B sets `amount_minor` to 35000 offline. Outbox `c2`, `vclock` {A:1,B:1}.',
+      'Phone A pushes. The server logs `c1` as `server_seq` 2.',
+      'Phone B pushes. Neither clock dominates, so the writes are concurrent. The later `updated_at` wins (B). `amount_minor` is a material field, so a conflict record is written. `c2` is still stored as sent: `server_seq` 3.',
+      'Both phones pull and replay in `server_seq` order. The highest `server_seq` wins: 35000 (Rp35.000). If `updated_at` were equal, the larger device id would win the conflict.'],
+    bn: '`amount_minor`: folded clock {A:2} vs `c2` clock {A:1,B:1}. Neither dominates: concurrent. Later `updated_at` wins: B. Conflict record: winner `c2`, loser `c1`.',
+    c: ['Both phones are offline and hold `e1` with tags {makan}.',
+      'Phone A adds "kantor". The delta carries the full set state: {makan,kantor}.',
+      'Phone B adds "teman" offline. Its delta carries {makan,teman}.',
+      'Phone A pushes: `server_seq` 2.',
+      'Phone B pushes: `server_seq` 3.',
+      'Phone B pulls `server_seq` 2 and merges by union: {makan,kantor,teman}. That is larger than the pulled state, so B queues a follow-up change (`c3`) with the union.',
+      'Phone A pulls `server_seq` 3 and does the same. It queues `c4` with the union.',
+      'Both push their follow-up: `server_seq` 4 and 5, both with the same union. All three tags everywhere, nothing lost.'],
+    d: ['A shared wallet. Phone B is online and holds `e1`.',
+      'Phone B saves a new entry, `e2`, whose category belongs to another workspace. The local row and outbox row `c3` are written together.',
+      'Phone B pushes. The server answers HTTP 200 but refuses `c3`. There is no ack. The phone keeps the local row and marks `c3` shipped with the reason: quarantined.',
+      'The sync status counts it. The Needs attention sheet lists it with the reason and a Discard button.',
+      'Before the next push, a category repair finds the entry whose category is not in its home workspace, swaps in the home\'s matching category (creating it if needed) and puts `c3` back in the queue.',
+      'The next push is accepted: `server_seq` 4, ack.'],
+    dn3: 'HTTP 200. `rejections`: [{change_id: c3, reason: category_not_in_home}]. No ack, nothing appended.',
+    dn4: 'Needs attention: `c3`, `category_not_in_home`. [Discard]',
+    e: ['Both phones are offline and hold `e1`.',
+      'Phone A deletes `e1`. The local row gets `deleted_at`, and outbox row `c1` has op delete.',
+      'Phone B edits `note` offline. Outbox `c2`.',
+      'Phone A pushes the delete: `server_seq` 2.',
+      'Phone B pushes the edit: `server_seq` 3. In the other order only the numbers swap.',
+      'Both replay in `server_seq` order. A delete sets `deleted_at`; an update applies its fields but never clears it. Only a create does. `e1` stays deleted everywhere, and the edit stays in the log.'],
+  },
+  id: {
+    label: 'Simulasi langkah demi langkah: dua ponsel dan server menggabungkan edit pada satu pengeluaran, dalam lima skenario.',
+    foot: 'Id perubahan disingkat di sini; yang asli berupa ULID. Setiap perubahan hanya membawa field yang berubah. Jalankan tiap skenario dengan tombol.',
+    tabs: ['Field berbeda', 'Field sama', 'Sama-sama tambah tag', 'Perubahan ditolak', 'Hapus dan edit'],
+    tablist: 'Skenario', listHead: 'Skenario "Field berbeda" dalam kata-kata',
+    L: { exp: 'pengeluaran', set: 'terisi', none: 'kosong', phA: 'Ponsel A', phB: 'Ponsel B', server: 'Server', on: 'online', off: 'offline', push: 'mengirim', pull: 'menarik',
+      q: 'antre', shipped: 'terkirim', quarantined: 'dikarantina', row: 'Baris lokal', outbox: 'Outbox', cursor: 'Kursor tarik', log: 'Log perubahan', cursors: 'Kursor per perangkat',
+      gap: '... perubahan lain ...', append: 'hanya menambah', next: 'Langkah berikut', back: 'Kembali', reset: 'Ulang', step: 'Langkah', of: 'dari' },
+    all: '(semua field)', del: '{deleted_at: terisi}', catOther: 'Makanan (workspace lain)',
+    a: ['Kedua ponsel offline dan memegang pengeluaran yang sama, `e1`.',
+      'Ponsel A mengedit `note`. Baris lokal langsung berubah, dan baris outbox (`c1`) ditulis dalam transaksi yang sama.',
+      'Ponsel B mengedit `amount_minor`. Outbox-nya mendapat `c2`. Hanya field yang berubah ada di `field_deltas`.',
+      'Ponsel A online dan mengirim `c1`. Server menambahkannya ke log perubahan sebagai `server_seq` 2 dan mengirim ack. Kursor tarik milik ponsel A tetap 1: hanya penarikan yang menggesernya.',
+      'Ponsel B mengirim `c2`. Server membandingkan clock-nya dengan state `amount_minor` yang sudah terlipat. `c2` mendominasi, jadi tidak ada konflik. Tercatat sebagai `server_seq` 3.',
+      'Kedua ponsel menarik lewat kursor dan memutar ulang berurutan `server_seq`. Keduanya kini menampilkan "Kopi susu" dan Rp30.000. Delta per field membuat kedua edit menang.'],
+    an: '`amount_minor`: clock terlipat {A:1}, clock `c2` {A:1,B:1}. `c2` mendominasi: tidak ada konflik.',
+    b: ['Kedua ponsel offline dan memegang `e1` dengan `amount_minor` 25000.',
+      'Ponsel A mengubah `amount_minor` jadi 40000 saat offline. Outbox `c1`, `vclock` {A:2}.',
+      'Lalu ponsel B mengubah `amount_minor` jadi 35000 saat offline. Outbox `c2`, `vclock` {A:1,B:1}.',
+      'Ponsel A mengirim. Server mencatat `c1` sebagai `server_seq` 2.',
+      'Ponsel B mengirim. Tidak ada clock yang mendominasi, jadi tulisannya konkuren. `updated_at` yang lebih baru menang (B). `amount_minor` adalah field material, jadi catatan konflik dibuat. `c2` tetap disimpan apa adanya: `server_seq` 3.',
+      'Kedua ponsel menarik dan memutar ulang berurutan `server_seq`. `server_seq` tertinggi menang: 35000 (Rp35.000). Jika `updated_at` sama, id perangkat yang lebih besar menang dalam konflik.'],
+    bn: '`amount_minor`: clock terlipat {A:2} vs clock `c2` {A:1,B:1}. Tidak ada yang mendominasi: konkuren. `updated_at` lebih baru menang: B. Catatan konflik: pemenang `c2`, kalah `c1`.',
+    c: ['Kedua ponsel offline dan memegang `e1` dengan tag {makan}.',
+      'Ponsel A menambah "kantor". Delta membawa state set penuh: {makan,kantor}.',
+      'Ponsel B menambah "teman" saat offline. Deltanya membawa {makan,teman}.',
+      'Ponsel A mengirim: `server_seq` 2.',
+      'Ponsel B mengirim: `server_seq` 3.',
+      'Ponsel B menarik `server_seq` 2 dan menggabungkan dengan union: {makan,kantor,teman}. Ini lebih besar dari state yang ditarik, jadi B mengantrekan perubahan lanjutan (`c3`) berisi union.',
+      'Ponsel A menarik `server_seq` 3 dan melakukan hal yang sama. Ia mengantrekan `c4` berisi union.',
+      'Keduanya mengirim perubahan lanjutan: `server_seq` 4 dan 5, dengan union yang sama. Ketiga tag ada di mana-mana, tidak ada yang hilang.'],
+    d: ['Dompet bersama. Ponsel B online dan memegang `e1`.',
+      'Ponsel B menyimpan entri baru, `e2`, yang kategorinya milik workspace lain. Baris lokal dan baris outbox `c3` ditulis bersamaan.',
+      'Ponsel B mengirim. Server menjawab HTTP 200 tetapi menolak `c3`. Tidak ada ack. Ponsel menyimpan baris lokal dan menandai `c3` terkirim beserta alasannya: dikarantina.',
+      'Status sinkron menghitungnya. Lembar Perlu perhatian menampilkannya dengan alasan dan tombol Buang.',
+      'Sebelum pengiriman berikutnya, perbaikan kategori menemukan entri yang kategorinya bukan di workspace asalnya, menggantinya dengan kategori yang cocok di workspace asal (dibuat jika perlu) dan mengembalikan `c3` ke antrean.',
+      'Pengiriman berikutnya diterima: `server_seq` 4, ack.'],
+    dn3: 'HTTP 200. `rejections`: [{change_id: c3, reason: category_not_in_home}]. Tanpa ack, tidak ada yang ditambahkan.',
+    dn4: 'Perlu perhatian: `c3`, `category_not_in_home`. [Buang]',
+    e: ['Kedua ponsel offline dan memegang `e1`.',
+      'Ponsel A menghapus `e1`. Baris lokal mendapat `deleted_at`, dan baris outbox `c1` ber-op delete.',
+      'Ponsel B mengedit `note` saat offline. Outbox `c2`.',
+      'Ponsel A mengirim penghapusan: `server_seq` 2.',
+      'Ponsel B mengirim edit: `server_seq` 3. Jika urutannya terbalik, hanya nomornya yang bertukar.',
+      'Keduanya memutar ulang berurutan `server_seq`. Delete mengisi `deleted_at`; update menerapkan field-nya tetapi tidak pernah menghapusnya. Hanya create yang bisa. `e1` tetap terhapus di semua ponsel, dan edit tetap ada di log.'],
+  },
+}[lang]
+
+const L = T.L
+const e1 = () => ({ id: 'e1', amt: 'Rp25.000', note: 'Kopi', cat: 'Makanan', tags: '{makan}' })
+const ph = (on = 0) => ({ on, act: '', rows: [e1()], out: [] as any[], cur: 1 })
+const base = (): any => ({ A: ph(), B: ph(), S: { log: [{ seq: 1, dev: 'A', op: 'create', d: T.all, vc: '{A:1}' }], cA: 1, cB: 1 }, cap: '', hl: [] })
+const o = (id: string, op: string, b: number, d: string, vc: string, f = ''): any => ({ id, op, base: b, d, vc, f })
+const lg = (seq: number, dev: string, op: string, d: string, vc: string) => ({ seq, dev, op, d, vc })
+
+// each step mutates a copy of the previous state; the output keeps only the parts that changed
+const build = (steps: [string, (s: any) => void][]) => {
+  let s = base(), prev: any = null
+  return steps.map(([cap, f]) => {
+    s = structuredClone(s); s.hl = []; s.A.act = ''; s.B.act = ''; delete s.S.n
+    f(s)
+    const out: any = { cap, hl: s.hl }
+    for (const k of ['A', 'B', 'S']) if (!prev || JSON.stringify(prev[k]) !== JSON.stringify(s[k])) out[k] = s[k]
+    prev = structuredClone(s)
+    return out
+  })
+}
+const off = (s: any) => { s.A.on = 0; s.B.on = 0 }
+
+const A = build([
+  [T.a[0], (s) => { off(s); s.hl.push('A.e1', 'B.e1') }],
+  [T.a[1], (s) => { s.A.rows[0].note = 'Kopi susu'; s.A.out = [o('c1', 'update', 1, '{note: "Kopi susu"}', '{A:2}')]; s.hl.push('A.e1.note', 'A.out.c1') }],
+  [T.a[2], (s) => { s.B.rows[0].amt = 'Rp30.000'; s.B.out = [o('c2', 'update', 1, '{amount_minor: 30000}', '{A:1,B:1}')]; s.hl.push('B.e1.amt', 'B.out.c2') }],
+  [T.a[3], (s) => { s.A.on = 1; s.A.act = 'push'; s.A.out[0].f = 'shipped'; s.S.log.push(lg(2, 'A', 'update', '{note: "Kopi susu"}', '{A:2}')); s.hl.push('S.log.2', 'A.out.c1') }],
+  [T.a[4], (s) => { s.B.on = 1; s.B.act = 'push'; s.B.out[0].f = 'shipped'; s.S.log.push(lg(3, 'B', 'update', '{amount_minor: 30000}', '{A:1,B:1}')); s.S.n = T.an; s.hl.push('S.log.3', 'B.out.c2', 'S.n') }],
+  [T.a[5], (s) => { s.A.rows[0].amt = 'Rp30.000'; s.B.rows[0].note = 'Kopi susu'; s.A.act = 'pull'; s.B.act = 'pull'; s.A.cur = 3; s.B.cur = 3; s.S.cA = 3; s.S.cB = 3; s.hl.push('A.e1.amt', 'B.e1.note', 'A.cur', 'B.cur', 'S.cur') }],
+])
+const B = build([
+  [T.b[0], (s) => { off(s) }],
+  [T.b[1], (s) => { s.A.rows[0].amt = 'Rp40.000'; s.A.out = [o('c1', 'update', 1, '{amount_minor: 40000}', '{A:2}')]; s.hl.push('A.e1.amt', 'A.out.c1') }],
+  [T.b[2], (s) => { s.B.rows[0].amt = 'Rp35.000'; s.B.out = [o('c2', 'update', 1, '{amount_minor: 35000}', '{A:1,B:1}')]; s.hl.push('B.e1.amt', 'B.out.c2') }],
+  [T.b[3], (s) => { s.A.on = 1; s.A.act = 'push'; s.A.out[0].f = 'shipped'; s.S.log.push(lg(2, 'A', 'update', '{amount_minor: 40000}', '{A:2}')); s.hl.push('S.log.2', 'A.out.c1') }],
+  [T.b[4], (s) => { s.B.on = 1; s.B.act = 'push'; s.B.out[0].f = 'shipped'; s.S.log.push(lg(3, 'B', 'update', '{amount_minor: 35000}', '{A:1,B:1}')); s.S.n = T.bn; s.hl.push('S.log.3', 'B.out.c2', 'S.n') }],
+  [T.b[5], (s) => { s.A.rows[0].amt = 'Rp35.000'; s.A.act = 'pull'; s.B.act = 'pull'; s.A.cur = 3; s.B.cur = 3; s.S.cA = 3; s.S.cB = 3; s.hl.push('A.e1.amt', 'B.e1.amt', 'A.cur', 'B.cur', 'S.cur') }],
+])
+const U = '{makan,kantor,teman}'
+const C = build([
+  [T.c[0], (s) => { off(s) }],
+  [T.c[1], (s) => { s.A.rows[0].tags = '{makan,kantor}'; s.A.out = [o('c1', 'update', 1, '{tags: {makan,kantor}}', '{A:2}')]; s.hl.push('A.e1.tags', 'A.out.c1') }],
+  [T.c[2], (s) => { s.B.rows[0].tags = '{makan,teman}'; s.B.out = [o('c2', 'update', 1, '{tags: {makan,teman}}', '{A:1,B:1}')]; s.hl.push('B.e1.tags', 'B.out.c2') }],
+  [T.c[3], (s) => { s.A.on = 1; s.A.act = 'push'; s.A.out[0].f = 'shipped'; s.S.log.push(lg(2, 'A', 'update', '{tags: {makan,kantor}}', '{A:2}')); s.hl.push('S.log.2', 'A.out.c1') }],
+  [T.c[4], (s) => { s.B.on = 1; s.B.act = 'push'; s.B.out[0].f = 'shipped'; s.S.log.push(lg(3, 'B', 'update', '{tags: {makan,teman}}', '{A:1,B:1}')); s.hl.push('S.log.3', 'B.out.c2') }],
+  [T.c[5], (s) => { s.B.rows[0].tags = U; s.B.out.push(o('c3', 'update', 2, `{tags: ${U}}`, '{A:2,B:2}')); s.B.act = 'pull'; s.B.cur = 3; s.S.cB = 3; s.hl.push('B.e1.tags', 'B.out.c3', 'B.cur', 'S.cur') }],
+  [T.c[6], (s) => { s.A.rows[0].tags = U; s.A.out.push(o('c4', 'update', 3, `{tags: ${U}}`, '{A:3,B:1}')); s.A.act = 'pull'; s.A.cur = 3; s.S.cA = 3; s.hl.push('A.e1.tags', 'A.out.c4', 'A.cur', 'S.cur') }],
+  [T.c[7], (s) => { s.A.act = 'push'; s.B.act = 'push'; s.B.out[1].f = 'shipped'; s.A.out[1].f = 'shipped'; s.S.log.push(lg(4, 'B', 'update', `{tags: ${U}}`, '{A:2,B:2}'), lg(5, 'A', 'update', `{tags: ${U}}`, '{A:3,B:1}')); s.hl.push('S.log.4', 'S.log.5', 'A.out.c4', 'B.out.c3') }],
+])
+const D = build([
+  [T.d[0], (s) => { s.A.on = 1; s.B.on = 1 }],
+  [T.d[1], (s) => { s.A.on = 1; s.B.on = 1; s.B.rows.push({ id: 'e2', amt: 'Rp25.000', note: 'Kopi', cat: T.catOther, tags: '{}' }); s.B.out = [o('c3', 'create', 0, T.all, '{B:1}')]; s.hl.push('B.e2', 'B.out.c3') }],
+  [T.d[2], (s) => { s.B.act = 'push'; s.B.out[0].f = 'quarantined'; s.B.out[0].why = 'category_not_in_home'; s.S.n = T.dn3; s.hl.push('B.out.c3', 'S.n') }],
+  [T.d[3], (s) => { s.B.n = T.dn4; s.hl.push('B.n') }],
+  [T.d[4], (s) => { s.B.rows[1].cat = 'Makanan'; s.B.out[0].f = ''; delete s.B.out[0].why; delete s.B.n; s.hl.push('B.e2.cat', 'B.out.c3') }],
+  [T.d[5], (s) => { s.B.act = 'push'; s.B.out[0].f = 'shipped'; s.S.log.push({ gap: 1 }, lg(4, 'B', 'create', T.all, '{B:1}')); s.hl.push('S.log.4', 'B.out.c3') }],
+])
+const E = build([
+  [T.e[0], (s) => { off(s) }],
+  [T.e[1], (s) => { s.A.rows[0].del = 1; s.A.out = [o('c1', 'delete', 1, T.del, '{A:2}')]; s.hl.push('A.e1', 'A.out.c1') }],
+  [T.e[2], (s) => { s.B.rows[0].note = 'Kopi susu'; s.B.out = [o('c2', 'update', 1, '{note: "Kopi susu"}', '{A:1,B:1}')]; s.hl.push('B.e1.note', 'B.out.c2') }],
+  [T.e[3], (s) => { s.A.on = 1; s.A.act = 'push'; s.A.out[0].f = 'shipped'; s.S.log.push(lg(2, 'A', 'delete', T.del, '{A:2}')); s.hl.push('S.log.2', 'A.out.c1') }],
+  [T.e[4], (s) => { s.B.on = 1; s.B.act = 'push'; s.B.out[0].f = 'shipped'; s.S.log.push(lg(3, 'B', 'update', '{note: "Kopi susu"}', '{A:1,B:1}')); s.hl.push('S.log.3', 'B.out.c2') }],
+  [T.e[5], (s) => { s.A.rows[0].note = 'Kopi susu'; s.B.rows[0].del = 1; s.A.act = 'pull'; s.B.act = 'pull'; s.A.cur = 3; s.B.cur = 3; s.S.cA = 3; s.S.cB = 3; s.hl.push('A.e1', 'B.e1', 'A.cur', 'B.cur', 'S.cur') }],
+])
+const sc = [A, B, C, D, E].map((steps, i) => ({ name: T.tabs[i], steps }))
+const full = (steps: any[]) => steps.reduce((a, b) => ({ ...a, ...b }))
+const cfg = { L, sc }
+---
+
+<Figure caption={T.foot} label={T.label} class="merge">
+  <div class="sm-root" data-lv-merge>
+    <div class="sm-ui" hidden>
+      <div class="sm-tabs" role="tablist" aria-label={T.tablist}>
+        {sc.map((x, i) => <button type="button" role="tab" class="lv-btn" id={`sm-${lang}-${i}`} aria-selected={i === 0 ? 'true' : 'false'}>{x.name}</button>)}
+      </div>
+      <div class="sm-btns">
+        <button type="button" class="lv-btn" data-back>{L.back}</button>
+        <button type="button" class="lv-btn primary" data-next>{L.next}</button>
+        <button type="button" class="lv-btn" data-reset>{L.reset}</button>
+      </div>
+      <p class="sm-cap" role="status" aria-live="polite" data-cap></p>
+    </div>
+    <div class="sm-stage" role="tabpanel" set:html={render(L, full(A))} />
+    <div class="sm-list">
+      <p class="sm-lh">{T.listHead}</p>
+      <ol>{T.a.map((c) => <li set:html={fmt(c)} />)}</ol>
+    </div>
+    <script type="application/json" is:inline set:html={JSON.stringify(cfg)} />
+  </div>
+</Figure>
+
+<style is:global>
+  .merge .sm-ui[hidden] { display: none; }
+  .merge .sm-ui { display: grid; gap: 0.6rem; margin-bottom: 0.9rem; }
+  .merge .sm-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .merge .sm-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .merge .sm-cap { margin: 0; min-height: 7.5em; font-size: 0.95rem; line-height: 1.5; }
+  .merge .sm-cap b { display: block; font: 700 0.78rem var(--font-mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lv-teal-ink); }
+  .merge .sm-cap code, .merge .sm-list code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.85em; }
+  @container (min-width: 640px) { .merge .sm-cap { min-height: 4.8em; } }
+  .merge .sm-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+  @container (min-width: 640px) { .merge .sm-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; } }
+  .merge .col { background: var(--lv-parch); border: 2px solid var(--lv-teal); padding: 0.6rem; min-width: 0; }
+  .merge .col.sv { background: var(--lv-bg2); border-color: var(--lv-line); }
+  .merge h4 { margin: 0; font: 700 1rem var(--font-display, system-ui, sans-serif); }
+  .merge h5 { margin: 0.7rem 0 0.3rem; font: 700 0.72rem var(--font-mono, ui-monospace, monospace); letter-spacing: 0.06em; text-transform: uppercase; color: var(--lv-mute); }
+  .merge .st { margin: 0.3rem 0 0; }
+  .merge .card { background: var(--lv-bg); border: 1.5px solid var(--lv-hair); padding: 0.4rem 0.5rem; margin-bottom: 0.4rem; font-size: 0.8rem; }
+  html.dark .merge .card { border-color: var(--lv-line); }
+  .merge .card.del { border-style: dashed; border-color: var(--lv-warn); }
+  .merge .card .t { margin: 0 0 0.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; font-weight: 600; }
+  .merge dl { margin: 0; display: grid; gap: 0.15rem; }
+  .merge .kv { display: flex; flex-wrap: wrap; gap: 0 0.5rem; }
+  .merge dt, .merge dd { margin: 0; overflow-wrap: anywhere; }
+  .merge dt code { color: var(--lv-mute); }
+  .merge .kv.m dd { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.78rem; }
+  .merge code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.78rem; }
+  .merge .chip { display: inline-block; border: 1px solid var(--lv-line); padding: 0 0.35rem; font-size: 0.72rem; font-weight: 600; line-height: 1.5; }
+  .merge .chip.on, .merge .chip.f-shipped { border-color: var(--lv-teal-ink); color: var(--lv-teal-ink); }
+  .merge .chip.off, .merge .chip.bad, .merge .chip.f-quarantined { border-color: var(--lv-warn); color: var(--lv-warn); }
+  .merge .chip.act { background: var(--lv-link); border-color: var(--lv-link); color: #fff; }
+  html.dark .merge .chip.act { color: #060B2E; }
+  .merge .none, .merge .gap { margin: 0 0 0.4rem; font-size: 0.8rem; color: var(--lv-mute); }
+  .merge .cur { margin: 0; font-size: 0.8rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .merge .note { margin: 0.6rem 0 0; padding: 0.4rem 0.5rem; border-left: 4px solid var(--lv-warn); background: var(--lv-bg); font-size: 0.8rem; line-height: 1.45; }
+  .merge .hl { outline: 2px solid var(--lv-link); outline-offset: 1px; background: var(--lv-gold-soft); color: var(--lv-ink); }
+  .merge .card.hl, .merge .note.hl { background: var(--lv-gold-soft); }
+  @media (prefers-reduced-motion: no-preference) {
+    .merge .hl { animation: sm-in 0.7s ease-out; }
+    @keyframes sm-in { from { background: var(--lv-teal-soft); outline-offset: 5px; } }
+  }
+  .merge .sm-list { margin-top: 1rem; font-size: 0.95rem; color: var(--lv-mute); }
+  .merge .sm-lh { margin: 0 0 0.4rem; font-weight: 600; color: var(--lv-ink); }
+  .merge .sm-list ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.3rem; }
+  .merge [data-enhanced] .sm-list { display: none; }
+</style>
+
+<script>
+  import { render, fmt } from './syncMerge'
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  function upgrade(root: HTMLElement) {
+    const { L, sc } = JSON.parse(root.querySelector('script')!.textContent!)
+    const $ = (s: string) => root.querySelector<any>(s)
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')]
+    const [back, next, reset] = [$('[data-back]'), $('[data-next]'), $('[data-reset]')]
+    let si = 0, i = 0
+    const show = () => {
+      const steps = sc[si].steps
+      const s = steps.slice(0, i + 1).reduce((a: any, b: any) => ({ ...a, ...b }))
+      $('.sm-stage').innerHTML = render(L, s)
+      $('[data-cap]').innerHTML = `<b>${L.step} ${i + 1} ${L.of} ${steps.length}</b>${fmt(s.cap)}`
+      back.disabled = !i
+      next.disabled = i === steps.length - 1
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === si)); t.tabIndex = k === si ? 0 : -1 })
+      $('.sm-stage').setAttribute('aria-labelledby', tabs[si].id)
+    }
+    const pick = (k: number) => { si = k; i = reduced() ? sc[k].steps.length - 1 : 0; show() }
+    const go = (d: number, el?: HTMLElement) => { i += d; show(); if (el && document.activeElement !== el && (back.disabled || next.disabled)) (back.disabled ? next : reset).focus() }
+    tabs.forEach((t, k) => {
+      t.onclick = () => pick(k)
+      t.onkeydown = (e) => {
+        const n = e.key === 'ArrowRight' ? k + 1 : e.key === 'ArrowLeft' ? k - 1 : -1
+        if (n >= 0) { e.preventDefault(); const m = (n + tabs.length) % tabs.length; pick(m); tabs[m].focus() }
+      }
+    })
+    back.onclick = () => go(-1, back)
+    next.onclick = () => go(1, next)
+    reset.onclick = () => { i = 0; show() }
+    $('.sm-ui').hidden = false
+    root.dataset.enhanced = ''
+    pick(0)
+  }
+
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); upgrade(e.target as HTMLElement) }
+  }, { threshold: 0.2 })
+  document.querySelectorAll<HTMLElement>('[data-lv-merge]').forEach((el) => io.observe(el))
+</script>

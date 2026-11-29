@@ -17,7 +17,7 @@ const T = en
       axis: 'Bar length is the size saved, on one MB axis. Each row says whether the figure is download or on disk.',
       foot: 'The R8 figure is an estimate. Measured sizes are APK entry sizes of a development-flavor release build, not the Play download.',
       measured: 'measured', estimate: 'estimate', notApplied: 'not applied',
-      rel: { r011: 'released in 0.1.1', next: 'merged, next release', none: 'none' },
+      rel: { r011: 'released in 0.1.1', next: 'released in 0.5.0', none: 'none' },
       kbU: 'KB', cap: 'Where the bytes are, and what moved the number.', ph: ['Where the bytes are', 'What moved the number'],
       scale: 'MB',
     }
@@ -32,7 +32,7 @@ const T = en
       axis: 'Panjang batang adalah ukuran yang dihemat, pada satu sumbu MB. Tiap baris menyebut angkanya unduhan atau di disk.',
       foot: 'Angka R8 adalah estimasi. Ukuran terukur adalah ukuran entri APK dari build rilis flavor development, bukan unduhan Play.',
       measured: 'terukur', estimate: 'estimasi', notApplied: 'belum diterapkan',
-      rel: { r011: 'dirilis di 0.1.1', next: 'sudah di-merge, rilis berikutnya', none: 'tidak ada' },
+      rel: { r011: 'dirilis di 0.1.1', next: 'dirilis di 0.5.0', none: 'tidak ada' },
       kbU: 'KB', cap: 'Di mana ukurannya, dan apa yang menggeser angkanya.', ph: ['Di mana ukurannya', 'Apa yang menggeser angkanya'],
       scale: 'MB',
     }
@@ -62,9 +62,9 @@ const rows = en
       { k: 'm2', n: 'R8 keep-rule tuning', val: 0.3, st: 'estimate', rl: 'none', na: true, fig: 'At most about 0.3 MB, compressed.',
         r: 'R8 keep-rule tuning: at most about 0.3 MB compressed. Estimate, not applied. R8 was not the main lever: the whole Java/Kotlin side is 2.9 MB compressed, and R8 keeps 10.71% of it.' },
       { k: 'm3', n: 'Timezone data: full history to current zones', val: 0.118, st: 'measured', rl: 'next', fig: '117,906 bytes less in libapp.so, net.',
-        r: 'Timezone data, full history to current zones: Net 117,906 bytes less in libapp.so: the full-history data (444,547 bytes) was replaced by current-zones data (326,643 bytes). APK entry size, development-flavor release build. Measured. Below the 190 KB estimate. Merged, next release.' },
+        r: 'Timezone data, full history to current zones: Net 117,906 bytes less in libapp.so: the full-history data (444,547 bytes) was replaced by current-zones data (326,643 bytes). APK entry size, development-flavor release build. Measured. Below the 190 KB estimate.' },
       { k: 'm4', n: 'Avatar image decoders: only JPEG, PNG, GIF, WebP', val: 0.241, st: 'measured', rl: 'next', fig: '240,639 bytes less (about 241 KB).',
-        r: 'Avatar image decoders, only JPEG, PNG, GIF and WebP: 240,639 bytes less, about 241 KB (APK entry size, development-flavor release build). Measured. Below the 400 KB estimate. Merged, next release.' },
+        r: 'Avatar image decoders, only JPEG, PNG, GIF and WebP: 240,639 bytes less, about 241 KB (APK entry size, development-flavor release build). Measured. Below the 400 KB estimate.' },
     ]
   : [
       { k: 'm1', n: 'Keluarkan OCR struk ML Kit dari paket', val: 5.57, st: 'measured', rl: 'r011', fig: 'Unduhan turun 5,57 MB. Instalasi turun 12,66 MB.',
@@ -72,9 +72,9 @@ const rows = en
       { k: 'm2', n: 'Penyetelan keep-rule R8', val: 0.3, st: 'estimate', rl: 'none', na: true, fig: 'Paling banyak sekitar 0,3 MB, terkompresi.',
         r: 'Penyetelan keep-rule R8: paling banyak sekitar 0,3 MB terkompresi. Estimasi, belum diterapkan. R8 bukan tuas utamanya: seluruh sisi Java/Kotlin hanya 2,9 MB terkompresi, dan R8 mempertahankan 10,71% darinya.' },
       { k: 'm3', n: 'Data zona waktu: dari riwayat penuh ke zona saat ini', val: 0.118, st: 'measured', rl: 'next', fig: '117.906 byte lebih kecil di libapp.so, bersih.',
-        r: 'Data zona waktu, dari riwayat penuh ke zona saat ini: libapp.so lebih kecil bersih 117.906 byte: data riwayat penuh (444.547 byte) diganti data zona saat ini (326.643 byte). Ukuran entri APK, build rilis flavor development. Terukur. Di bawah estimasi 190 KB. Sudah di-merge, rilis berikutnya.' },
+        r: 'Data zona waktu, dari riwayat penuh ke zona saat ini: libapp.so lebih kecil bersih 117.906 byte: data riwayat penuh (444.547 byte) diganti data zona saat ini (326.643 byte). Ukuran entri APK, build rilis flavor development. Terukur. Di bawah estimasi 190 KB.' },
       { k: 'm4', n: 'Dekoder gambar avatar: hanya JPEG, PNG, GIF, WebP', val: 0.241, st: 'measured', rl: 'next', fig: '240.639 byte lebih kecil (sekitar 241 KB).',
-        r: 'Dekoder gambar avatar, hanya JPEG, PNG, GIF, dan WebP: 240.639 byte lebih kecil, sekitar 241 KB (ukuran entri APK, build rilis flavor development). Terukur. Di bawah estimasi 400 KB. Sudah di-merge, rilis berikutnya.' },
+        r: 'Dekoder gambar avatar, hanya JPEG, PNG, GIF, dan WebP: 240.639 byte lebih kecil, sekitar 241 KB (ukuran entri APK, build rilis flavor development). Terukur. Di bawah estimasi 400 KB.' },
     ]
 const stLabel = (s: string, na?: boolean) => (na ? T.estimate : s === 'measured' ? T.measured : T.estimate)
 const readA = (n: string, v: number, ctx = '') => `${n}: ${kb(v)} ${T.kbU}${ctx}`
