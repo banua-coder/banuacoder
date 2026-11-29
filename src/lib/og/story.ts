@@ -60,7 +60,7 @@ export async function generateStoryImage(o: StoryOptions): Promise<Buffer> {
   const size = titleSize(title.length)
   const [host, ...rest] = o.url.replace(/\/$/, '').split('/')
   const path = rest.length ? `/${rest.join('/')}` : ''
-  const meta = `${o.author}  ·  ${o.date}  ·  ${o.minutes} ${c.min}`
+  const metaLines = [o.author, `${o.date}  ·  ${o.minutes} ${c.min}`]
 
   const svg = await satori(
     box(
@@ -86,10 +86,12 @@ export async function generateStoryImage(o: StoryOptions): Promise<Buffer> {
         ]),
         // meta
         box({ position: 'absolute', left: SAFE_X, right: SAFE_X, top: 1170, height: 2, background: 'rgba(255,255,255,0.3)' }),
-        box({ position: 'absolute', left: SAFE_X, right: SAFE_X, top: 1200, fontSize: 34, letterSpacing: '1px', color: '#C9D2FF' }, meta),
+        // two fixed lines (author, then date and reading time) so the meta never wraps into the call
+        box({ position: 'absolute', left: SAFE_X, right: SAFE_X, top: 1192, flexDirection: 'column', fontSize: 34, letterSpacing: '1px', lineHeight: 1.3, color: '#C9D2FF' },
+          metaLines.map((line) => box({}, line))),
         // call + url, inside the bottom safe zone
-        box({ position: 'absolute', left: SAFE_X, right: SAFE_X, top: 1300, fontSize: 52, fontWeight: 700, color: CYAN }, c.cta),
-        box({ position: 'absolute', left: SAFE_X, right: SAFE_X, top: 1385, flexDirection: 'column' }, [
+        box({ position: 'absolute', left: SAFE_X, right: SAFE_X, top: 1315, fontSize: 52, fontWeight: 700, color: CYAN }, c.cta),
+        box({ position: 'absolute', left: SAFE_X, right: SAFE_X, top: 1395, flexDirection: 'column' }, [
           box({ fontSize: 52, fontWeight: 700, color: '#FFFFFF' }, host),
           ...wrapPath(path).map((line, i) => box({ marginTop: i ? 0 : 6, fontSize: 38, color: '#FFFFFF', lineHeight: 1.25 }, line)),
         ]),
