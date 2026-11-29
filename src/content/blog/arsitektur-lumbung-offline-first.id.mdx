@@ -58,7 +58,7 @@ Satu hal perlu saya akui. Saya belum mengukur berapa detik yang dihemat sinyal i
 
 ## Ukuran aplikasi: kami ukur dulu, dan R8 bukan tuasnya
 
-Di Samsung SM-A336E, build uji Lumbung diunduh sebesar 18,98 MB, dan Play Console menampilkan 39 MB untuk ukuran di penyimpanan. Baseline produksi pertama (0.1.0) adalah 25,59 MB untuk unduhan dan 57,24 MB terpasang. Saya tidak sampai ke sana dengan menebak. Saya mengukur tiap bagian.
+Di Samsung kelas menengah, build uji Lumbung diunduh sebesar 18,98 MB, dan Play Console menampilkan 39 MB untuk ukuran di penyimpanan. Baseline produksi pertama (0.1.0) adalah 25,59 MB untuk unduhan dan 57,24 MB terpasang. Saya tidak sampai ke sana dengan menebak. Saya mengukur tiap bagian.
 
 Mulai dari lokasi byte-nya. Ini APK arm64 dari build development, total 43,3 MB.
 
@@ -80,11 +80,13 @@ Ini pemangkasan yang nyata:
 - OCR struk lewat Play services. Kami berhenti membundel model teks ML Kit dan membacanya lewat Play services. Pada build yang sama, unduhan turun dari 24,55 MB ke 18,98 MB, dan ukuran terpasang dari 55,45 MB ke 42,78 MB. Ini sudah rilis di 0.1.1. Harganya: pemindaian pertama dalam satu sesi lebih lambat sekitar 0,6 sampai 1,2 detik, dan aplikasi beralih ke input manual kalau pembacanya belum siap.
 - Build rilis membuang alat debug. Build development membawa sekitar 1,0 MB alat debug yang diganti versi kosong di build produksi.
 
-Tiga pemangkasan lain sudah di-merge tetapi belum dirilis. Ketiganya masuk rilis berikutnya (0.5.0), dan belum saya ukur ulang di build produksi:
+Tiga pemangkasan lain sudah di-merge tetapi belum dirilis. Ketiganya masuk rilis berikutnya (0.5.0). Dua yang pertama sudah saya ukur di build sungguhan:
 
-- data zona waktu. Aplikasi sekarang memuat zona saat ini, bukan seluruh riwayat. Berkas datanya turun dari 441 KB ke 258 KB, jadi saya perkirakan sekitar 190 KB lebih kecil di penyimpanan. Sebuah tes memeriksa pergantian tahun untuk zona Indonesia.
-- decoder gambar avatar. Paket di balik pemotong avatar dulu menautkan semua format gambar. Sekarang ia hanya mendekode JPEG, PNG, GIF, dan WebP. Perkiraannya sekitar 400 KB di penyimpanan.
-- paket tak terpakai. Audit menemukan dependensi dan berkas mati yang tidak diimpor siapa pun, dan kami menghapusnya.
+- data zona waktu. Aplikasi sekarang memuat zona saat ini, bukan seluruh riwayat. Ini mengurangi kode Dart (`libapp.so`) sebesar 444.547 byte. Saya memperkirakan 190 KB, jadi hasilnya lebih besar dari dugaan. Sebuah tes memeriksa pergantian tahun untuk zona Indonesia.
+- decoder gambar avatar. Paket di balik pemotong avatar dulu menautkan semua format gambar. Sekarang ia hanya mendekode JPEG, PNG, GIF, dan WebP. Saya memperkirakan sekitar 400 KB, tetapi build hanya menunjukkan sekitar 45 KB. Pemangkasan ini jauh lebih kecil dari dugaan saya.
+- paket tak terpakai. Audit menemukan dependensi dan berkas mati yang tidak diimpor siapa pun, dan kami menghapusnya. Saya belum punya angka ukurannya.
+
+Bersama-sama, dua pemangkasan yang terukur itu menurunkan APK rilis arm64 flavor development dari 43.297.687 menjadi 42.915.039 byte, atau 383 KB lebih kecil. Ini ukuran entri APK, yaitu tanpa kompresi. Angka ini berasal dari build rilis flavor development, bukan dari unduhan Play.
 
 Satu catatan soal membaca angka ini. Memotong 1 KB kode Dart menghemat sekitar 1 KB di penyimpanan, tetapi hanya sekitar 0,4 KB di unduhan, karena kodenya terkompresi. Jadi angka di penyimpanan bergerak lebih banyak daripada unduhan yang sebenarnya.
 
@@ -132,7 +134,7 @@ Mungkin ini masalah skill, makanya Lumbung memakan waktu lama buat saya, wkwk. T
 
 ### 1. Perubahan ditolak tetapi tampak tersimpan
 
-Dompet bersama dan workspace pribadi punya kategorinya masing-masing. Sebuah catatan tersimpan dengan kategori dari workspace yang salah, dan server menolaknya. Ponsel mempertahankan barisnya, jadi tampak tersimpan, dan tidak ada yang memberi tahu pengguna. Perbaikannya, sudah di-merge untuk rilis berikutnya, mencatat setiap penolakan, menampilkannya di "perlu dicek", dan memperbaiki kategori sebelum setiap pengiriman.
+Dompet bersama dan workspace pribadi punya kategorinya masing-masing. Sebuah catatan tersimpan dengan kategori dari workspace yang salah, dan server menolaknya. Ponsel mempertahankan barisnya, jadi tampak tersimpan, dan tidak ada yang memberi tahu pengguna. Sebagian perbaikannya sudah rilis di hotfix 0.4.1: kategori bawaan seperti bunga dipetakan ke workspace milik dompetnya, dan perubahan yang ditolak kini tampil di "perlu dicek" lengkap dengan alasan dan tombol Buang. Sisanya sudah di-merge untuk rilis berikutnya (0.5.0): perbaikan yang membetulkan kategori setiap catatan yang belum terkirim sebelum tiap pengiriman, dan pencatatan setiap penolakan.
 ### 2. Dua id perangkat dengan aturan berlawanan
 
 Setelah pasang ulang, penyimpanan aman kosong. Login tidak menyimpan id perangkat yang dikembalikan server, jadi server membuat perangkat baru dan aplikasi tidak pernah tahu id-nya. Sinkronisasi tidak menemukan workspace-nya, dan data tidak pernah dimuat. Kami memperbaikinya supaya login selalu menyimpan id itu. Id pemasangan untuk analitik punya aturan sebaliknya: ia tidak boleh bertahan setelah pasang ulang, jadi tidak pernah masuk keychain atau cadangan Android.

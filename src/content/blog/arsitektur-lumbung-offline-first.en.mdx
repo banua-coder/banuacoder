@@ -58,7 +58,7 @@ I should be honest about one thing. I have not measured how many seconds the sig
 
 ## App size: we measured first, and R8 was not the lever
 
-On a Samsung SM-A336E, a test build of Lumbung downloads at 18.98 MB, and Play Console lists 39 MB for the on-disk size. The first production baseline (0.1.0) was 25.59 MB to download and 57.24 MB installed. I did not get there by guessing. I got there by measuring each part.
+On a mid-range Samsung, a test build of Lumbung downloads at 18.98 MB, and Play Console lists 39 MB for the on-disk size. The first production baseline (0.1.0) was 25.59 MB to download and 57.24 MB installed. I did not get there by guessing. I got there by measuring each part.
 
 Start with where the bytes are. This is the arm64 APK of a development build, 43.3 MB in total.
 
@@ -80,11 +80,13 @@ These are the cuts that were real:
 - Receipt OCR from Play services. We stopped bundling the ML Kit text model and read it through Play services instead. On the same build, the download went from 24.55 MB to 18.98 MB, and the install from 55.45 MB to 42.78 MB. This shipped in 0.1.1. The cost is that the first scan of a session is about 0.6 to 1.2 seconds slower, and the app falls back to manual entry if the reader is not ready.
 - Release builds swap debug tools out. The development build carries about 1.0 MB of debug tooling that the production build replaces with empty twins.
 
-Three more cuts are merged but not released yet. They ship in the next release (0.5.0), and I have not re-measured them on a production build:
+Three more cuts are merged but not released yet. They ship in the next release (0.5.0). I measured the first two on a real build:
 
-- Timezone data. The app now loads the current zones, not the full history. The data file goes from 441 KB to 258 KB, so I expect about 190 KB less on disk. A test covers the year boundary for the Indonesian zones.
-- Avatar image decoders. The package behind our avatar crop linked every image format. It now decodes only JPEG, PNG, GIF and WebP. The estimate is about 400 KB on disk.
-- Unused packages. An audit found dependencies and dead files that nothing imported, and we removed them.
+- Timezone data. The app now loads the current zones, not the full history. This removed 444,547 bytes from the Dart code (`libapp.so`). I had estimated 190 KB, so it saved more than I expected. A test covers the year boundary for the Indonesian zones.
+- Avatar image decoders. The package behind our avatar crop linked every image format. It now decodes only JPEG, PNG, GIF and WebP. I estimated about 400 KB, but the build shows only about 45 KB. The cut was much smaller than I expected.
+- Unused packages. An audit found dependencies and dead files that nothing imported, and we removed them. I have no size number for this one.
+
+Together, the two measured cuts took the arm64 development-flavor release APK from 43,297,687 to 42,915,039 bytes, which is 383 KB less. These are APK entry sizes, which are uncompressed. They come from a development-flavor release build, not from the Play download.
 
 One note on reading these numbers. Cutting 1 KB of Dart code saves about 1 KB on disk but only about 0.4 KB of download, because the code compresses. So the on-disk number moves more than the real download.
 
@@ -132,7 +134,7 @@ Maybe it is a skill issue that Lumbung took me so long, wkwk. But here is what t
 
 ### 1. A refused change that looked saved
 
-A shared wallet and a personal workspace each have their own categories. An entry was saved with a category from the wrong workspace, and the server refused it. The phone kept the row, so it looked saved, and nothing told the user. The fix, merged for the next release, logs every refusal, lists it under "needs attention", and repairs the category before each push.
+A shared wallet and a personal workspace each have their own categories. An entry was saved with a category from the wrong workspace, and the server refused it. The phone kept the row, so it looked saved, and nothing told the user. Part of the fix shipped in the 0.4.1 hotfix: seeded categories such as interest are mapped to the wallet's own workspace, and refused changes now show under "needs attention" with a reason and a Discard button. The rest is merged for the next release (0.5.0): a repair that fixes the category of every unsent entry before each push, and a log of every refusal.
 ### 2. Two device ids with opposite rules
 
 After a reinstall, secure storage is empty. Login did not save the device id the server gave back, so the server created a new device and the app never learned its id. Sync could not find its workspace, and data never loaded. We fixed it so login always saves the id. The analytics install id has the opposite rule: it must not survive a reinstall, so it never goes into the keychain or the Android backup.
