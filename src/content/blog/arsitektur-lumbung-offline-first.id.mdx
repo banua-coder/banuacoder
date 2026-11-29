@@ -82,11 +82,11 @@ Ini pemangkasan yang nyata:
 
 Tiga pemangkasan lain sudah di-merge tetapi belum dirilis. Ketiganya masuk rilis berikutnya (0.5.0). Dua yang pertama sudah saya ukur di build sungguhan:
 
-- data zona waktu. Aplikasi sekarang memuat zona saat ini, bukan seluruh riwayat. Ini mengurangi kode Dart (`libapp.so`) sebesar 444.547 byte. Saya memperkirakan 190 KB, jadi hasilnya lebih besar dari dugaan. Sebuah tes memeriksa pergantian tahun untuk zona Indonesia.
-- decoder gambar avatar. Paket di balik pemotong avatar dulu menautkan semua format gambar. Sekarang ia hanya mendekode JPEG, PNG, GIF, dan WebP. Saya memperkirakan sekitar 400 KB, tetapi build hanya menunjukkan sekitar 45 KB. Pemangkasan ini jauh lebih kecil dari dugaan saya.
+- data zona waktu. Aplikasi sekarang memuat zona saat ini, bukan seluruh riwayat. Data riwayat penuh berukuran 444.547 byte dan data zona saat ini 326.643 byte, jadi penghematan bersih di kode Dart (`libapp.so`) adalah 117.906 byte, sekitar 118 KB. Saya memperkirakan 190 KB, jadi hasilnya di bawah perkiraan. Sebuah tes memeriksa pergantian tahun untuk zona Indonesia.
+- decoder gambar avatar. Paket di balik pemotong avatar dulu menautkan semua format gambar. Sekarang ia hanya mendekode JPEG, PNG, GIF, dan WebP. Ini menghemat 240.639 byte, sekitar 241 KB. Saya memperkirakan sekitar 400 KB, jadi yang ini pun di bawah perkiraan, tetapi inilah yang lebih besar dari kedua pemangkasan itu.
 - paket tak terpakai. Audit menemukan dependensi dan berkas mati yang tidak diimpor siapa pun, dan kami menghapusnya. Saya belum punya angka ukurannya.
 
-Bersama-sama, dua pemangkasan yang terukur itu menurunkan APK rilis arm64 flavor development dari 43.297.687 menjadi 42.915.039 byte, atau 383 KB lebih kecil. Ini ukuran entri APK, yaitu tanpa kompresi. Angka ini berasal dari build rilis flavor development, bukan dari unduhan Play.
+Bersama sekitar 38 KB penghapusan kecil lainnya, pemangkasan itu menurunkan APK rilis arm64 flavor development dari 43.297.687 menjadi 42.915.039 byte, atau 383 KB lebih kecil. Ini ukuran entri APK, yaitu tanpa kompresi. Angka ini berasal dari build rilis flavor development, bukan dari unduhan Play.
 
 Satu catatan soal membaca angka ini. Memotong 1 KB kode Dart menghemat sekitar 1 KB di penyimpanan, tetapi hanya sekitar 0,4 KB di unduhan, karena kodenya terkompresi. Jadi angka di penyimpanan bergerak lebih banyak daripada unduhan yang sebenarnya.
 

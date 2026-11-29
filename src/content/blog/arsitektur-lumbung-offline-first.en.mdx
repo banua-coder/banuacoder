@@ -82,11 +82,11 @@ These are the cuts that were real:
 
 Three more cuts are merged but not released yet. They ship in the next release (0.5.0). I measured the first two on a real build:
 
-- Timezone data. The app now loads the current zones, not the full history. This removed 444,547 bytes from the Dart code (`libapp.so`). I had estimated 190 KB, so it saved more than I expected. A test covers the year boundary for the Indonesian zones.
-- Avatar image decoders. The package behind our avatar crop linked every image format. It now decodes only JPEG, PNG, GIF and WebP. I estimated about 400 KB, but the build shows only about 45 KB. The cut was much smaller than I expected.
+- Timezone data. The app now loads the current zones, not the full history. The full-history data was 444,547 bytes and the current-zones data is 326,643 bytes, so the net saving in the Dart code (`libapp.so`) is 117,906 bytes, about 118 KB. I had estimated 190 KB, so this landed below my estimate. A test covers the year boundary for the Indonesian zones.
+- Avatar image decoders. The package behind our avatar crop linked every image format. It now decodes only JPEG, PNG, GIF and WebP. This saved 240,639 bytes, about 241 KB. I had estimated about 400 KB, so this one also landed below my estimate, but it is the larger of the two cuts.
 - Unused packages. An audit found dependencies and dead files that nothing imported, and we removed them. I have no size number for this one.
 
-Together, the two measured cuts took the arm64 development-flavor release APK from 43,297,687 to 42,915,039 bytes, which is 383 KB less. These are APK entry sizes, which are uncompressed. They come from a development-flavor release build, not from the Play download.
+Together with about 38 KB of other small removals, the cuts took the arm64 development-flavor release APK from 43,297,687 to 42,915,039 bytes, which is 383 KB less. These are APK entry sizes, which are uncompressed. They come from a development-flavor release build, not from the Play download.
 
 One note on reading these numbers. Cutting 1 KB of Dart code saves about 1 KB on disk but only about 0.4 KB of download, because the code compresses. So the on-disk number moves more than the real download.
 
