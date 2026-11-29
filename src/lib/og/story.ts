@@ -22,8 +22,8 @@ const H = 1920
 const SAFE_X = 80
 
 const copy = {
-  id: { eyebrow: 'BLOG', cta: 'Baca artikel lengkap', min: 'menit baca' },
-  en: { eyebrow: 'BLOG', cta: 'Read the full article', min: 'min read' },
+  id: { eyebrow: 'ARTIKEL', cta: 'Baca artikel lengkap', min: 'menit baca' },
+  en: { eyebrow: 'ARTICLE', cta: 'Read the full article', min: 'min read' },
 }
 
 /** Pick a title size so long titles shrink first, then clamp with an ellipsis. */
@@ -51,6 +51,12 @@ function wrapPath(path: string, limit = 34): string[] {
   return lines
 }
 
+/** The left arc of the BC monogram, tonal on the plate. */
+function arcDataUrl(): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="224 762 32 126"><path d="M246.91,763.974l6.66,6.661c-10.99,8.825 -18.115,22.954 -18.115,38.867c0,15.912 7.125,30.042 18.115,38.867l-6.66,6.66c-12.681,-10.582 -20.835,-27.047 -20.835,-45.527c-0,-18.48 8.154,-34.946 20.835,-45.528Z" fill="${PLATE_LIFT}"/></svg>`
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
+}
+
 type Node = { type: string; props: Record<string, unknown> }
 const box = (style: Record<string, unknown>, children?: unknown): Node => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } })
 
@@ -66,12 +72,12 @@ export async function generateStoryImage(o: StoryOptions): Promise<Buffer> {
     box(
       { width: W, height: H, position: 'relative', overflow: 'hidden', backgroundColor: PLATE, fontFamily: '"Geist Variable", sans-serif' },
       [
-        // giant tonal numeral, decorative
-        box({ position: 'absolute', right: -60, bottom: -420, fontSize: 1300, fontWeight: 800, letterSpacing: '-80px', lineHeight: 1, color: PLATE_LIFT }, '04'),
+        // giant tonal brand arc (the bracket from the BC monogram), decorative
+        { type: 'img', props: { src: arcDataUrl(), width: 560, height: 2200, style: { position: 'absolute', right: -120, bottom: -420 } } },
         // logo row
         box({ position: 'absolute', left: SAFE_X, right: SAFE_X, top: 270, alignItems: 'center', justifyContent: 'space-between' }, [
           { type: 'img', props: { src: logoDataUrl(), width: 130, height: 103 } },
-          box({ fontSize: 30, letterSpacing: '5px', color: CYAN }, `№ 04 / ${c.eyebrow}`),
+          box({ fontSize: 30, letterSpacing: '5px', color: CYAN }, c.eyebrow),
         ]),
         box({ position: 'absolute', left: SAFE_X, right: SAFE_X, top: 430, height: 2, background: 'rgba(255,255,255,0.3)' }),
         // title
