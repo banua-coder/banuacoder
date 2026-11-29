@@ -1,0 +1,158 @@
+---
+title: "It looks like a simple expense tracker. Here is what is under Lumbung"
+slug: "arsitektur-lumbung-offline-first"
+description: "How Lumbung syncs with an MQTT signal and an HTTP data path, how we measured and cut app size, which plugins we wrote ourselves, what it inherits from Archipelago, and why edge cases beat one-shot AI claims."
+publishedAt: 2026-11-30
+author: fajrian
+tags: ["flutter", "engineering", "offline-first", "mqtt", "app-size", "archipelago"]
+cover: "../../assets/blog/lumbung-technical-cover.svg"
+draft: true
+locale: en
+---
+
+import ArchitectureDiagram from '../../components/blog/lumbung/ArchitectureDiagram.astro'
+import SyncSignalDemo from '../../components/blog/lumbung/SyncSignalDemo.astro'
+import SizeChart from '../../components/blog/lumbung/SizeChart.astro'
+import ArchipelagoMap from '../../components/blog/lumbung/ArchipelagoMap.astro'
+import OneShotVsEngineered from '../../components/blog/lumbung/OneShotVsEngineered.astro'
+
+{/* OWNER REVIEW: this is a draft. Every statement about the next release (0.5.0) is marked in the text and listed in docs/lumbung-articles-claims-to-check.md. */}
+
+[Lumbung](/en/portfolio/lumbung/) looks like a simple expense tracker. You add an expense, you see a list, you see a total. That is the point. The effort went into everything you do not see, and this post is about that part.
+
+I will cover five things: how sync stays fast with an MQTT signal, how we measured and cut the app size, the plugins we wrote ourselves, what Lumbung inherits from our Archipelago generator, and why I think edge cases matter more than any "built in one shot" story. Where something is not released yet, I say so.
+
+## Sync: MQTT wakes the phone, HTTP carries the data
+
+Lumbung is offline-first. Every write goes to an encrypted local database first, so the app works with no signal. Later, each change syncs per entity, not as a whole-file backup.
+
+When two devices edit the same entry, the merge is deterministic. Changes carry field-level values and vector clocks, so two people editing different fields of one expense both win. Last writer wins for most fields. A few fields where people often collide, such as tags and split members, use CRDT merge (sets and counters) so that nobody's addition is lost.
+
+That is the data path. It is plain HTTPS: the phone pushes its outbox and pulls what changed on the server.
+
+The open question is when to pull. A phone that is not looking cannot know that another phone just added an expense. Polling is cheap to build, but on Android the background schedule has a floor of about 15 minutes. That is too slow for a couple who share a wallet.
+
+So the server also sends a signal over MQTT. I know MQTT from my years at Stockbit, and it fits this job well. The design document says it directly: use a broker, not a bespoke socket. The backend is only a publisher. It does not hold open connections to every phone.
+
+<ArchitectureDiagram lang="en" />
+
+The signal is tiny. The server publishes to the topic `ws/<workspace>/changed`, and the payload holds only the entity type and a server sequence number. It never carries financial data. A phone that receives it runs a normal sync cycle, and that cycle does a pull over HTTP. The pull is the part that checks access and returns the data.
+
+A few details of how this is built:
+
+- The server writes the signal in the same database transaction as the change, then relays it. A change cannot be committed without its signal being queued.
+- If the broker is down, the publish fails, the failure is logged, and sync carries on. The server never blocks on it.
+- The app connects over MQTT on a secure WebSocket on port 443. This works on networks that allow nothing else.
+- Each workspace has its own broker account, and it can only read its own topic.
+- The app listens only while it is open, signed in and unlocked. It waits a short grace period after you leave the app.
+- If signals arrive in a burst, the app runs one extra sync cycle, not one per signal.
+- If the connection drops, the app retries with growing, randomized delays. A broker restart disconnects every phone at once, and the randomness stops them all returning in the same second.
+
+Try it yourself. The demo follows the real sequence, including what happens when phone B is offline or the broker is down.
+
+<SyncSignalDemo lang="en" />
+
+The key design rule is that MQTT is an optimization and not a dependency. If a signal is lost, the phone still converges: when it reconnects, when you open the app, or on the next background run. The app also does not rely on the broker to remember missed signals. I chose this on purpose. A correct app that is sometimes a bit slow is better than a fast app that is sometimes wrong.
+
+I should be honest about one thing. I have not measured how many seconds the signal saves, so I will not give a number. The claim here is about design: the phone is told when to pull, and nothing breaks when it is not told.
+
+## App size: we measured first, and R8 was not the lever
+
+On a Samsung SM-A336E, a test build of Lumbung downloads at 18.98 MB, and Play Console lists 39 MB for the on-disk size. The first production baseline (0.1.0) was 25.59 MB to download and 57.24 MB installed. I did not get there by guessing. I got there by measuring each part.
+
+Start with where the bytes are. This is the arm64 APK of a development build, 43.3 MB in total.
+
+| Part | Size |
+|---|---|
+| Dart code (`libapp.so`) | 24,158 KB |
+| Flutter engine (`libflutter.so`) | 11,080 KB |
+| Java and Kotlin code (`classes.dex`) | 2,839 KB |
+| Database library (`libsqlite3mc.so`) | 1,954 KB |
+
+Inside the Dart code, a production-equivalent view shows 8,567 KB from our own packages and 4,762 KB from third-party packages. Flutter itself is 4,470 KB. This view, by package, told me where to look.
+
+<SizeChart lang="en" />
+
+I also ran the Google R8 analyzer, because everyone says to start with R8. The result surprised me. R8 was not the main lever. The whole Java and Kotlin side is 2.9 MB compressed, and R8 keeps about 10.7% of it. A perfect score would save at most about 0.3 MB. The largest keep rules come from libraries I do not own. So I did not change any keep rule. A wrong removal can crash a release build, and the gain is a few hundred KB at best.
+
+These are the cuts that were real:
+
+- Receipt OCR from Play services. We stopped bundling the ML Kit text model and read it through Play services instead. On the same build, the download went from 24.55 MB to 18.98 MB, and the install from 55.45 MB to 42.78 MB. This shipped in 0.1.1. The cost is that the first scan of a session is about 0.6 to 1.2 seconds slower, and the app falls back to manual entry if the reader is not ready.
+- Release builds swap debug tools out. The development build carries about 1.0 MB of debug tooling that the production build replaces with empty twins.
+
+Three more cuts are merged but not released yet. They ship in the next release (0.5.0), and I have not re-measured them on a production build:
+
+- Timezone data. The app now loads the current zones, not the full history. The data file goes from 441 KB to 258 KB, so I expect about 190 KB less on disk. A test covers the year boundary for the Indonesian zones.
+- Avatar image decoders. The package behind our avatar crop linked every image format. It now decodes only JPEG, PNG, GIF and WebP. The estimate is about 400 KB on disk.
+- Unused packages. An audit found dependencies and dead files that nothing imported, and we removed them.
+
+One note on reading these numbers. Cutting 1 KB of Dart code saves about 1 KB on disk but only about 0.4 KB of download, because the code compresses. So the on-disk number moves more than the real download.
+
+## Our own plugins keep the app small
+
+A plugin from the store often brings more than you need. When the cost matters, we write a small one.
+
+Lumbung already has a small plugin that blocks screenshots and app-switcher previews of sensitive screens. It uses Pigeon for the typed channel between Dart and Android or iOS.
+
+The next one is a QR scanner for invite links. It is built and wired on our development branch, but it is not in a published version. I expect it in 0.5.0.
+
+Why write it? The scanner we use today reads QR codes with an ML Kit model from Play services. It has two known weak spots: it does not work on phones without Play services, and the first scan needs the model to download first. The new plugin avoids both.
+
+- Android uses CameraX, which the app already ships, and ZXing core, a pure Java decoder.
+- Camera frames never go to Dart. Dart sends start, stop and torch, and gets back one string per code.
+- Pigeon types the control calls.
+- iOS is still an empty stub. I will not call this cross-platform until it is not.
+
+I have not yet published a size or speed result for it. The design target is a first decode within one second on an older phone.
+
+## What Lumbung inherits from Archipelago
+
+Lumbung is built on Archipelago, the Flutter project generator we make at Banua Coder. Every project we generate this way is also a test of the generator. When something feels wrong in Lumbung, I ask whether the app is wrong or the generator is. The gaps I found in the generator are written up so that every future project benefits.
+
+<ArchipelagoMap lang="en" />
+
+What runs in Lumbung production today:
+
+- The monorepo layout, with one package per feature and registration of each package at startup.
+- A build step that swaps debug-only packages for empty versions in release builds.
+- A size analysis step that checks the release build.
+
+Two Archipelago capabilities I want to be clear about:
+
+- Blackbox records performance and sessions. In Lumbung it exists only in internal development builds. It is removed from release builds by design, because a finance app should not carry a session recorder in production. One swap removes it, and a check scans the release build for leftovers.
+- Pinisi delivers native features on demand through Play. Archipelago has bricks for it. In Lumbung it is a proof of concept in progress, and nothing is shipped through it. The unbundled receipt reader above is a plain Gradle change, not Pinisi.
+
+## Edge cases are the work
+
+Some people say they built a whole app in one shot with AI. I do not agree. I use AI in this project, and it helps. But with AI you can create something. An engineer thinks of the many edge cases the AI does not consider.
+
+Maybe it is a skill issue that Lumbung took me so long, wkwk. But here is what the long road looked like. These are real, and I describe them without any user data.
+
+<OneShotVsEngineered lang="en" />
+
+### 1. A refused change that looked saved
+
+A shared wallet and a personal workspace each have their own categories. An entry was saved with a category from the wrong workspace, and the server refused it. The phone kept the row, so it looked saved, and nothing told the user. The fix, merged for the next release, logs every refusal, lists it under "needs attention", and repairs the category before each push.
+### 2. Two device ids with opposite rules
+
+After a reinstall, secure storage is empty. Login did not save the device id the server gave back, so the server created a new device and the app never learned its id. Sync could not find its workspace, and data never loaded. We fixed it so login always saves the id. The analytics install id has the opposite rule: it must not survive a reinstall, so it never goes into the keychain or the Android backup.
+### 3. A split receipt that lost fields
+
+The per-item receipt split shipped in 0.2.3 with every saved expense named after the store and without its category. My tests checked sums and ids but never the name or category of each row. I found it on my own phone. The new rule: a test for a write path must check every field a user can see on every saved row.
+### 4. A scan with no Play services
+
+This is the QR plugin story above.
+### 5. Time zones
+
+Indonesia has three. A recurring expense must post at midnight in its own zone, not at midnight UTC. And when a notification setting has an unknown zone, the fallback is Asia/Jakarta, not UTC.
+### 6. Money
+
+Amounts are never floats. We store minor units, a currency code and a scale, so yen has no decimals, rupiah has two, and Kuwaiti dinar has three. Rupiah prints as `Rp1.800.000,50`, with no space after Rp.
+
+None of these is hard alone. The work is that there are hundreds of them, and a prompt does not list them for you.
+
+## What I would like you to take from this
+
+If you build a finance app, the part users see is a small part of the job. The rest is what happens with no signal, with two devices, with a reinstall, with a refused change, and with a currency you did not plan for.
+
+If you want to try the result, [Lumbung is on Google Play](https://play.google.com/store/apps/details?id=com.banuacoder.lumbung). You can read the [short announcement](/en/blog/lumbung-hadir-di-google-play/) and the [project page](/en/portfolio/lumbung/). If you want the generator behind it, see [Archipelago](https://archipelago.banuacoder.com).

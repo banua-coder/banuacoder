@@ -1,0 +1,41 @@
+---
+title: "Lumbung is now on Google Play"
+slug: "lumbung-hadir-di-google-play"
+description: "Lumbung is an offline-first app for personal and shared money, made for Indonesian families and small groups. Android is live on Google Play. iOS comes later."
+publishedAt: 2026-11-30
+author: fajrian
+tags: ["lumbung", "flutter", "launch", "product"]
+cover: "../../assets/blog/lumbung-announcement-cover.svg"
+draft: true
+locale: en
+---
+
+Lumbung is live on Google Play. It is an app for your own money and for money you share with other people. It works with no signal, and it is built for Indonesian families, couples, housemates and small groups.
+
+[Get Lumbung on Google Play](https://play.google.com/store/apps/details?id=com.banuacoder.lumbung). It is Android only for now. An iOS version comes later.
+
+## What it does
+
+You write down what comes in and what goes out. Then you see where the month went.
+
+- Record an expense, an income or a transfer in a few taps, with a note, a date and the transfer fee. Made a mistake? Undo it.
+- Share a wallet with your family or partner. Everyone sees the same categories, notes and budgets, and the activity feed shows who changed what.
+- Set budgets and savings goals. Track subscriptions with their renewal dates, and debts you owe or are owed.
+- Work out an installment or a mortgage with the built-in calculator, and see the schedule month by month.
+- Scan a receipt on your phone. The photo is not uploaded. You can also say an expense out loud on Android, import a CSV file, or add a home screen widget.
+
+## It works without a signal
+
+Everything you write is saved on your phone first. When you are back online, it syncs to your account. The phone database is encrypted. You sign in with a passkey, and you can lock the app with a PIN or fingerprint.
+
+Lumbung records money. It does not move money, lend money or give financial advice. It is free while it is in early access, and it has no ads.
+
+## Why we built it
+
+Money is rarely handled by one person alone. Most trackers are made for one person, or need the internet before you can share. We wanted one that a household can actually use, in a place where the signal comes and goes.
+
+Lumbung is our own product, made by [Banua Coder](/en/) in Palu. You can read more on the [Lumbung project page](/en/portfolio/lumbung/).
+
+## For engineers
+
+It looks like a simple expense tracker, but I put most of the effort into what you do not see: real-time sync signalling over MQTT, a small app size, our own plugins and many edge cases. I wrote it all down in [what is under Lumbung](/en/blog/arsitektur-lumbung-offline-first/).
