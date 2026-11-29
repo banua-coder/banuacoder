@@ -1,0 +1,97 @@
+---
+/**
+ * Figure — shared frame for the Lumbung article visuals.
+ * Owns the theme variables (html.dark), the border, the figcaption and the container-query context.
+ */
+interface Props {
+  caption: string
+  label: string
+  class?: string
+}
+const { caption, label, class: cls = '' } = Astro.props
+---
+
+<figure class:list={['lv-fig', cls]} aria-label={label}>
+  <div class="lv-stage"><slot /></div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style is:global>
+  .lv-fig {
+    --lv-ink: #060B2E;
+    --lv-mute: #454D6E;
+    --lv-bg: #FFFFFF;
+    --lv-bg2: #ECEFF8;
+    --lv-line: #5E6788;
+    --lv-hair: #D9DEEE;
+    --lv-teal: #146B5C;
+    --lv-teal-ink: #0F5446;
+    --lv-teal-soft: #DCEEE9;
+    --lv-gold: #E9A93B;
+    --lv-gold-soft: #FBEFD2;
+    --lv-parch: #F4EFE3;
+    --lv-link: #0B1FD0;
+    --lv-signal: #0A5C8A;
+    --lv-warn: #9A3412;
+    --lv-focus: #0B1FD0;
+    container-type: inline-size;
+    margin: 2.4rem 0;
+    max-width: 100%;
+    color: var(--lv-ink);
+    border: 1px solid var(--lv-hair);
+    background: var(--lv-bg);
+    font-family: var(--font-body, system-ui, sans-serif);
+  }
+  html.dark .lv-fig {
+    --lv-ink: #F1F3F9;
+    --lv-mute: #B9C1DB;
+    --lv-bg: #0E1330;
+    --lv-bg2: #1A2040;
+    --lv-line: #8A93B5;
+    --lv-hair: rgba(255, 255, 255, 0.2);
+    --lv-teal: #6FD8C4;
+    --lv-teal-ink: #6FD8C4;
+    --lv-teal-soft: #0F2F2B;
+    --lv-gold: #F2C14E;
+    --lv-gold-soft: #3A2E10;
+    --lv-parch: #1B2A27;
+    --lv-link: #3DE0F2;
+    --lv-signal: #3DE0F2;
+    --lv-warn: #FDBA74;
+    --lv-focus: #3DE0F2;
+  }
+  .lv-fig .lv-stage { padding: 1rem; }
+  .lv-fig figcaption {
+    border-top: 1px solid var(--lv-hair);
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--lv-mute);
+  }
+  .lv-fig svg { display: block; width: 100%; height: auto; }
+  .lv-fig svg text { font-family: var(--font-body, system-ui, sans-serif); fill: var(--lv-ink); }
+  .lv-fig svg .mono { font-family: var(--font-mono, ui-monospace, monospace); }
+  .lv-fig .lv-narrow { display: block; max-width: 460px; margin-inline: auto; }
+  .lv-fig .lv-wide { display: none; }
+  @container (min-width: 640px) {
+    .lv-fig .lv-narrow { display: none; }
+    .lv-fig .lv-wide { display: block; }
+  }
+  .lv-fig :focus-visible { outline: 2px solid var(--lv-focus); outline-offset: 2px; }
+  .lv-fig .lv-sr {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; margin: -1px; padding: 0; border: 0;
+  }
+  .lv-fig .lv-btn {
+    min-height: 44px; min-width: 44px; padding: 0 1rem;
+    font: 600 0.9rem var(--font-body, system-ui, sans-serif);
+    color: var(--lv-ink); background: var(--lv-bg); border: 1.5px solid var(--lv-line);
+    border-radius: 0; cursor: pointer;
+  }
+  .lv-fig .lv-btn[aria-pressed='true'], .lv-fig .lv-btn[aria-selected='true'] {
+    background: var(--lv-ink); color: var(--lv-bg); border-color: var(--lv-ink);
+  }
+  .lv-fig .lv-btn.primary { background: var(--lv-link); color: #fff; border-color: var(--lv-link); }
+  html.dark .lv-fig .lv-btn.primary { color: #060B2E; }
+  .lv-fig .lv-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+</style>

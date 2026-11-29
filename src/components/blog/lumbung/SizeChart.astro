@@ -1,0 +1,240 @@
+---
+import Figure from './Figure.astro'
+interface Props { lang: 'id' | 'en' }
+const { lang } = Astro.props
+const en = lang === 'en'
+const kb = (n: number) => n.toLocaleString(en ? 'en-US' : 'id-ID')
+
+const T = en
+  ? {
+      label: 'Chart of the Lumbung Android APK size: where the bytes are, and what moved the number.',
+      tabs: ['Where the bytes are', 'What moved the number'], tablist: 'Chart view',
+      t1: 'Android arm64 APK parts, development build, release mode, unobfuscated, total 43.3 MB',
+      n1: 'Bar shows the parts listed here; small items omitted.',
+      t2: 'Inside libapp.so, production-equivalent, 23,155 KB',
+      note: 'The development build also holds about 1.0 MB of debug tooling that release production builds swap out.',
+      hint: 'Select or hover a row or bar segment to read its size.',
+      axis: 'Bar length is the size saved, on one MB axis. Each row says whether the figure is download or on disk.',
+      foot: 'Estimates need a re-measure on the next production build.',
+      measured: 'measured', estimate: 'estimate', notApplied: 'not applied',
+      rel: { r011: 'released in 0.1.1', next: 'merged, next release', none: 'none' },
+      kbU: 'KB', cap: 'Where the bytes are, and what moved the number.', ph: ['Where the bytes are', 'What moved the number'],
+      scale: 'MB',
+    }
+  : {
+      label: 'Grafik ukuran APK Android Lumbung: di mana ukurannya, dan apa yang menggeser angkanya.',
+      tabs: ['Di mana ukurannya', 'Apa yang menggeser angkanya'], tablist: 'Tampilan grafik',
+      t1: 'Bagian APK Android arm64, build pengembangan, mode rilis, tanpa obfuscation, total 43,3 MB',
+      n1: 'Batang menampilkan bagian yang tercantum; item kecil tidak ditampilkan.',
+      t2: 'Di dalam libapp.so, setara produksi, 23.155 KB',
+      note: 'Build pengembangan juga memuat sekitar 1,0 MB alat debug yang diganti pada build produksi rilis.',
+      hint: 'Pilih atau arahkan kursor ke baris atau segmen batang untuk melihat ukurannya.',
+      axis: 'Panjang batang adalah ukuran yang dihemat, pada satu sumbu MB. Tiap baris menyebut angkanya unduhan atau di disk.',
+      foot: 'Estimasi perlu diukur ulang pada build produksi berikutnya.',
+      measured: 'terukur', estimate: 'estimasi', notApplied: 'belum diterapkan',
+      rel: { r011: 'dirilis di 0.1.1', next: 'sudah di-merge, rilis berikutnya', none: 'tidak ada' },
+      kbU: 'KB', cap: 'Di mana ukurannya, dan apa yang menggeser angkanya.', ph: ['Di mana ukurannya', 'Apa yang menggeser angkanya'],
+      scale: 'MB',
+    }
+
+const parts = [
+  { k: 'p1', v: 24158, n: en ? 'libapp.so, Dart code' : 'libapp.so, kode Dart' },
+  { k: 'p2', v: 11080, n: en ? 'libflutter.so, engine' : 'libflutter.so, engine' },
+  { k: 'p3', v: 2839, n: en ? 'classes.dex, Java/Kotlin' : 'classes.dex, Java/Kotlin' },
+  { k: 'p4', v: 1954, n: en ? 'libsqlite3mc.so, database' : 'libsqlite3mc.so, database' },
+  { k: 'p5', v: 952, n: en ? 'resources' : 'resources' },
+  { k: 'p6', v: 806, n: 'flutter_assets' },
+]
+const mlkit = { k: 'p7', n: 'ML Kit', r: en ? '0 KB (not bundled)' : '0 KB (tidak dibundel)' }
+const inner = [
+  { k: 'q1', v: 8567, n: en ? 'Our own packages' : 'Paket buatan kita' },
+  { k: 'q2', v: 4762, n: en ? 'Third-party packages' : 'Paket pihak ketiga' },
+  { k: 'q3', v: 4470, n: en ? 'Flutter framework' : 'Framework Flutter' },
+  { k: 'q4', v: 2868, n: en ? 'Snapshot data' : 'Data snapshot' },
+  { k: 'q5', v: 2488, n: 'Dart SDK' },
+]
+
+const MAX = 6 // MB axis
+const rows = en
+  ? [
+      { k: 'm1', n: 'Unbundle ML Kit receipt OCR', val: 5.57, st: 'measured', rl: 'r011', fig: 'Download minus 5.57 MB. Install minus 12.66 MB.',
+        r: 'Unbundle ML Kit receipt OCR: download 24.55 to 18.98 MB (minus 5.57 MB), install minus 12.66 MB. Measured on a Samsung SM-A336E, development flavor, obfuscated. Released in 0.1.1.' },
+      { k: 'm2', n: 'R8 keep-rule tuning', val: 0.3, st: 'estimate', rl: 'none', na: true, fig: 'At most about 0.3 MB, compressed.',
+        r: 'R8 keep-rule tuning: at most about 0.3 MB compressed. Estimate, not applied. R8 was not the main lever: the whole Java/Kotlin side is 2.9 MB compressed, and R8 keeps 10.71% of it.' },
+      { k: 'm3', n: 'Timezone data: full history to current zones', val: 0.19, st: 'estimate', rl: 'next', fig: 'About 190 KB on disk.',
+        r: 'Timezone data, full history to current zones: data file 441 KB to 258 KB, about 190 KB on disk. Estimate. Merged, next release.' },
+      { k: 'm4', n: 'Avatar image decoders: only JPEG, PNG, GIF, WebP', val: 0.4, st: 'estimate', rl: 'next', fig: 'About 400 KB on disk.',
+        r: 'Avatar image decoders, only JPEG, PNG, GIF and WebP: about 400 KB on disk. Estimate, not re-measured. Merged, next release.' },
+    ]
+  : [
+      { k: 'm1', n: 'Keluarkan OCR struk ML Kit dari paket', val: 5.57, st: 'measured', rl: 'r011', fig: 'Unduhan turun 5,57 MB. Instalasi turun 12,66 MB.',
+        r: 'Keluarkan OCR struk ML Kit dari paket: unduhan 24,55 menjadi 18,98 MB (turun 5,57 MB), instalasi turun 12,66 MB. Terukur di Samsung SM-A336E, flavor pengembangan, obfuscated. Dirilis di 0.1.1.' },
+      { k: 'm2', n: 'Penyetelan keep-rule R8', val: 0.3, st: 'estimate', rl: 'none', na: true, fig: 'Paling banyak sekitar 0,3 MB, terkompresi.',
+        r: 'Penyetelan keep-rule R8: paling banyak sekitar 0,3 MB terkompresi. Estimasi, belum diterapkan. R8 bukan tuas utamanya: seluruh sisi Java/Kotlin hanya 2,9 MB terkompresi, dan R8 mempertahankan 10,71% darinya.' },
+      { k: 'm3', n: 'Data zona waktu: dari riwayat penuh ke zona saat ini', val: 0.19, st: 'estimate', rl: 'next', fig: 'Sekitar 190 KB di disk.',
+        r: 'Data zona waktu, dari riwayat penuh ke zona saat ini: file data 441 KB menjadi 258 KB, sekitar 190 KB di disk. Estimasi. Sudah di-merge, rilis berikutnya.' },
+      { k: 'm4', n: 'Dekoder gambar avatar: hanya JPEG, PNG, GIF, WebP', val: 0.4, st: 'estimate', rl: 'next', fig: 'Sekitar 400 KB di disk.',
+        r: 'Dekoder gambar avatar, hanya JPEG, PNG, GIF, dan WebP: sekitar 400 KB di disk. Estimasi, belum diukur ulang. Sudah di-merge, rilis berikutnya.' },
+    ]
+const stLabel = (s: string, na?: boolean) => (na ? T.estimate : s === 'measured' ? T.measured : T.estimate)
+const readA = (n: string, v: number, ctx = '') => `${n}: ${kb(v)} ${T.kbU}${ctx}`
+const tabId = `lv-tab-${lang}`
+---
+
+<Figure caption={T.cap} label={T.label} class="szc">
+  <div class="szc-root" data-lv-size>
+    <div class="szc-tabs" role="tablist" aria-label={T.tablist} hidden>
+      <button type="button" class="lv-btn" role="tab" id={`${tabId}-a`} aria-controls={`${tabId}-pa`} aria-selected="true" data-tab="a">{T.tabs[0]}</button>
+      <button type="button" class="lv-btn" role="tab" id={`${tabId}-b`} aria-controls={`${tabId}-pb`} aria-selected="false" tabindex="-1" data-tab="b">{T.tabs[1]}</button>
+    </div>
+
+    <div class="szc-panel" role="tabpanel" id={`${tabId}-pa`} aria-labelledby={`${tabId}-a`} data-panel="a">
+      <p class="szc-ph">{T.ph[0]}</p>
+      <p class="szc-t">{T.t1}</p>
+      <div class="szc-stack" aria-hidden="true">
+        {parts.map((p, i) => <span class={`seg c${i}`} style={`flex-grow:${p.v}`} data-k={p.k} data-r={readA(p.n, p.v)}></span>)}
+      </div>
+      <p class="szc-n">{T.n1}</p>
+      <ul class="szc-legend">
+        {parts.map((p, i) => (
+          <li><button type="button" class="szc-row" data-k={p.k} data-r={readA(p.n, p.v)}><i class={`sw c${i}`}></i><span class="nm">{p.n}</span><span class="vl">{kb(p.v)} {T.kbU}</span></button></li>
+        ))}
+        <li><button type="button" class="szc-row" data-k={mlkit.k} data-r={`${mlkit.n}: ${mlkit.r}`}><i class="sw sw0"></i><span class="nm">{mlkit.n}</span><span class="vl">{mlkit.r}</span></button></li>
+      </ul>
+
+      <p class="szc-t">{T.t2}</p>
+      <div class="szc-stack" aria-hidden="true">
+        {inner.map((p, i) => <span class={`seg d${i}`} style={`flex-grow:${p.v}`} data-k={p.k} data-r={readA(p.n, p.v, ' (libapp.so)')}></span>)}
+      </div>
+      <ul class="szc-legend">
+        {inner.map((p, i) => (
+          <li><button type="button" class="szc-row" data-k={p.k} data-r={readA(p.n, p.v, ' (libapp.so)')}><i class={`sw d${i}`}></i><span class="nm">{p.n}</span><span class="vl">{kb(p.v)} {T.kbU}</span></button></li>
+        ))}
+      </ul>
+      <p class="szc-n">{T.note}</p>
+    </div>
+
+    <div class="szc-panel" role="tabpanel" id={`${tabId}-pb`} aria-labelledby={`${tabId}-b`} data-panel="b">
+      <p class="szc-ph">{T.ph[1]}</p>
+      <ul class="szc-rows">
+        {rows.map((r) => (
+          <li>
+            <button type="button" class="szc-row mv" data-k={r.k} data-r={r.r}>
+              <span class="top"><span class="nm">{r.n}</span></span>
+              <span class="chips">
+                <span class={`chip st-${r.na ? 'na' : r.st}`}>{stLabel(r.st, r.na)}</span>
+                <span class={`chip rl-${r.rl}`}>{r.na ? `${T.rel.none}: ${T.notApplied}` : T.rel[r.rl as 'r011' | 'next' | 'none']}</span>
+              </span>
+              <span class="track"><span class={`fill f-${r.na ? 'na' : r.st}`} style={`width:${Math.max((r.val / MAX) * 100, 1.2)}%`}></span></span>
+              <span class="fig">{r.fig}</span>
+              <span class="detail">{r.r}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div class="szc-axis" aria-hidden="true"><span>0</span><span>{MAX / 2}</span><span>{MAX} {T.scale}</span></div>
+      <p class="szc-n">{T.axis}</p>
+      <p class="szc-n szc-foot">{T.foot}</p>
+    </div>
+
+    <p class="szc-readout" role="status" aria-live="polite" data-readout hidden>{T.hint}</p>
+  </div>
+</Figure>
+
+<style is:global>
+  .szc .szc-root { --c0: #0F5446; --c1: #1F7A68; --c2: #3F9482; --c3: #6DB1A2; --c4: #9CCABF; --c5: #C4E0D9;
+    --d0: #E9A93B; --d1: #5E6788; --d2: #8A93B5; --d3: #B9C1DB; --d4: #D9DEEE; }
+  html.dark .szc .szc-root { --c0: #6FD8C4; --c1: #52B9A5; --c2: #3E9686; --c3: #2F7468; --c4: #35806F; --c5: #2C6B5E;
+    --d0: #F2C14E; --d1: #B9C1DB; --d2: #8A93B5; --d3: #5E6788; --d4: #454D6E; }
+  .szc .szc-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+  .szc .szc-tabs[hidden], .szc .szc-readout[hidden], .szc .szc-panel[hidden] { display: none; }
+  .szc .szc-tabs .lv-btn { flex: 1 1 0; }
+  .szc .szc-panel + .szc-panel { margin-top: 1.5rem; }
+  .szc [data-enhanced] .szc-ph { display: none; }
+  .szc .szc-ph { margin: 0 0 0.6rem; font: 700 0.75rem var(--font-mono, ui-monospace, monospace); letter-spacing: 0.12em; text-transform: uppercase; color: var(--lv-teal-ink); }
+  .szc .szc-t { margin: 1.1rem 0 0.6rem; font-weight: 600; font-size: 0.95rem; line-height: 1.4; }
+  .szc .szc-n { margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.45; color: var(--lv-mute); }
+  .szc .szc-foot { font-weight: 600; color: var(--lv-ink); }
+  .szc .szc-stack { display: flex; height: 40px; gap: 2px; background: var(--lv-bg); }
+  .szc .seg { flex-basis: 0; min-width: 2px; cursor: pointer; transition: opacity 0.2s, outline-color 0.2s; outline: 2px solid transparent; outline-offset: 1px; }
+  .szc .c0, .szc .sw.c0 { background: var(--c0); } .szc .c1 { background: var(--c1); } .szc .c2 { background: var(--c2); }
+  .szc .c3 { background: var(--c3); } .szc .c4 { background: var(--c4); } .szc .c5 { background: var(--c5); }
+  .szc .d0 { background: var(--d0); } .szc .d1 { background: var(--d1); } .szc .d2 { background: var(--d2); } .szc .d3 { background: var(--d3); } .szc .d4 { background: var(--d4); }
+  .szc .sw { flex: none; width: 14px; height: 14px; border: 1px solid var(--lv-line); }
+  .szc .sw0 { background: transparent; border-style: dashed; }
+  .szc ul { list-style: none; margin: 0; padding: 0; }
+  .szc .szc-legend { margin-top: 0.4rem; }
+  .szc .szc-row {
+    display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 44px; padding: 0.4rem 0.5rem; text-align: left;
+    font: 500 0.9rem/1.3 var(--font-body, system-ui, sans-serif); color: var(--lv-ink); background: transparent;
+    border: 0; border-bottom: 1px solid var(--lv-hair); border-radius: 0; cursor: pointer;
+  }
+  .szc .szc-row .nm { flex: 1; }
+  .szc .szc-row .vl { font: 600 0.85rem var(--font-mono, ui-monospace, monospace); white-space: nowrap; text-align: right; }
+  .szc .szc-row.is-sel, .szc .szc-row:hover { background: var(--lv-bg2); }
+  .szc .seg.is-sel { outline-color: var(--lv-ink); }
+  .szc .szc-stack:has(.is-sel) .seg:not(.is-sel) { opacity: 0.55; }
+  .szc .mv { display: grid; grid-template-columns: 1fr; gap: 0.35rem; padding: 0.7rem 0.5rem; align-items: start; }
+  .szc .mv .nm { font-weight: 600; }
+  .szc .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .szc .chip { font: 600 0.72rem var(--font-mono, ui-monospace, monospace); letter-spacing: 0.03em; padding: 0.15rem 0.5rem; border: 1px solid var(--lv-line); white-space: nowrap; }
+  .szc .chip.st-measured { background: var(--lv-ink); color: var(--lv-bg); border-color: var(--lv-ink); }
+  .szc .chip.st-estimate, .szc .chip.st-na { border-style: dashed; }
+  .szc .chip.rl-r011 { background: var(--lv-teal-soft); border-color: var(--lv-teal); color: var(--lv-teal-ink); }
+  .szc .chip.rl-next { background: var(--lv-bg2); }
+  .szc .track { display: block; height: 14px; background: var(--lv-bg2); }
+  .szc .fill { display: block; height: 100%; background: var(--c1); }
+  html.dark .szc .fill { background: var(--c0); }
+  .szc .fill.f-estimate { background: repeating-linear-gradient(135deg, var(--c1) 0 4px, transparent 4px 8px); outline: 1.5px solid var(--c1); outline-offset: -1.5px; }
+  html.dark .szc .fill.f-estimate { background: repeating-linear-gradient(135deg, var(--c0) 0 4px, transparent 4px 8px); outline-color: var(--c0); }
+  .szc .fill.f-na, html.dark .szc .fill.f-na { background: transparent; outline: 1.5px dashed var(--lv-line); outline-offset: -1.5px; }
+  .szc .szc-axis { display: flex; justify-content: space-between; margin: 0.3rem 0.5rem 0; font: 500 0.72rem var(--font-mono, ui-monospace, monospace); color: var(--lv-mute); border-top: 1px solid var(--lv-line); padding-top: 0.2rem; }
+  .szc .fig { font-size: 0.85rem; color: var(--lv-mute); }
+  .szc .detail { font-size: 0.85rem; color: var(--lv-mute); }
+  .szc [data-enhanced] .detail { display: none; }
+  .szc .mv.is-sel .fig { color: var(--lv-ink); }
+  .szc .szc-readout { margin: 1rem 0 0; padding: 0.7rem 0.8rem; min-height: 5.2em; border-left: 4px solid var(--lv-teal); background: var(--lv-teal-soft); font-size: 0.92rem; line-height: 1.5; }
+  @media (prefers-reduced-motion: reduce) { .szc .seg { transition: none; } }
+</style>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-lv-size]')
+  const upgrade = (root: HTMLElement) => {
+    const readout = root.querySelector<HTMLElement>('[data-readout]')!
+    const tabs = [...root.querySelectorAll<HTMLElement>('[role=tab]')]
+    const panels = [...root.querySelectorAll<HTMLElement>('[role=tabpanel]')]
+    const sel = (el: HTMLElement) => {
+      const k = el.dataset.k
+      root.querySelectorAll<HTMLElement>('[data-k]').forEach((n) => {
+        n.classList.toggle('is-sel', n.dataset.k === k)
+        if (n.tagName === 'BUTTON') n.setAttribute('aria-pressed', String(n.dataset.k === k))
+      })
+      readout.textContent = el.dataset.r!
+    }
+    const show = (i: number, focus = false) => {
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1 })
+      panels.forEach((p, j) => (p.hidden = i !== j))
+      if (focus) tabs[i].focus()
+      const first = panels[i].querySelector<HTMLElement>('[data-r]')!
+      sel(first)
+    }
+    root.querySelectorAll<HTMLElement>('[data-r]').forEach((el) => {
+      ;['mouseenter', 'focus', 'click'].forEach((ev) => el.addEventListener(ev, () => sel(el)))
+    })
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i))
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+        if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true) }
+      })
+    })
+    root.querySelector<HTMLElement>('[role=tablist]')!.hidden = false
+    readout.hidden = false
+    root.dataset.enhanced = ''
+    show(0)
+  }
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); upgrade(e.target as HTMLElement) }
+  }, { threshold: 0.15 })
+  els.forEach((el) => io.observe(el))
+</script>
