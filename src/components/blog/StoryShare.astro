@@ -1,0 +1,77 @@
+---
+/**
+ * "Share as story" action. Without JS it is a plain link to the story PNG.
+ * With JS: phones open the native share sheet with the image, desktop downloads it.
+ */
+interface Props {
+  href: string
+  slug: string
+  title: string
+  url: string
+  locale: 'id' | 'en'
+}
+const { href, slug, title, url, locale } = Astro.props
+const en = locale === 'en'
+const label = en ? 'Share as story' : 'Bagikan sebagai story'
+const busy = en ? 'Preparing image…' : 'Menyiapkan gambar…'
+const failed = en ? 'Could not prepare the image. Opening it instead.' : 'Gagal menyiapkan gambar. Membuka gambarnya.'
+---
+
+<div class="story-share mt-10 border-t border-current/25 pt-6">
+  <a
+    href={href}
+    class="story-share-btn inline-flex items-center gap-2 min-h-11 px-5 py-2.5 text-sm font-semibold tracking-tight border border-current"
+    data-story-share
+    data-slug={slug}
+    data-title={title}
+    data-url={url}
+    data-busy={busy}
+    data-failed={failed}
+    aria-label={`${label} (PNG)`}
+  >
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21" />
+      <path d="m14 19 3 3v-5.5" /><path d="m17 22 3-3" /><circle cx="9" cy="9" r="2" />
+    </svg>
+    <span data-label>{label}</span>
+  </a>
+  <p class="sr-only" role="status" aria-live="polite" data-story-status></p>
+</div>
+
+<style>
+  .story-share-btn { transition: background-color 180ms, color 180ms; }
+  .story-share-btn:hover { background: var(--color-bnc-ink); color: var(--color-bnc-paper); }
+  .story-share-btn[aria-busy='true'] { opacity: 0.6; pointer-events: none; }
+  :global(html.dark) .story-share-btn:hover { background: var(--color-bnc-paper); color: var(--color-bnc-ink); }
+  @media (prefers-reduced-motion: reduce) { .story-share-btn { transition: none; } }
+</style>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('[data-story-share]')
+  const status = document.querySelector<HTMLElement>('[data-story-status]')
+  link?.addEventListener('click', async (e) => {
+    const d = link.dataset
+    e.preventDefault()
+    link.setAttribute('aria-busy', 'true')
+    if (status) status.textContent = d.busy ?? ''
+    const done = () => { link.removeAttribute('aria-busy'); if (status) status.textContent = '' }
+    try {
+      const blob = await (await fetch(link.href)).blob()
+      const name = `${d.slug}-story.png`
+      const file = new File([blob], name, { type: 'image/png' })
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title: d.title, url: d.url })
+      } else {
+        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name })
+        a.click()
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+      }
+    } catch (err) {
+      if ((err as Error).name === 'AbortError') return
+      if (status) status.textContent = d.failed ?? ''
+      window.open(link.href, '_blank', 'noopener')
+    } finally {
+      done()
+    }
+  })
+</script>
