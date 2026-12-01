@@ -5,11 +5,11 @@ const { lang } = Astro.props
 
 const D = {
   en: {
-    label: 'Map: the Archipelago template generator produces the Lumbung monorepo. Four capabilities run in Lumbung production today; blackbox is used in development builds only; pinisi is not in Lumbung production.',
+    label: 'Map: the Archipelago template generator produces the Lumbung monorepo. Four capabilities run in Lumbung production today; blackbox is used in development builds only; pinisi is in the 0.5.0 build only, which is still in Google production review.',
     gen: 'Archipelago template generator', url: 'archipelago.banuacoder.com', repo: 'Lumbung monorepo',
     repoSub: ['app, features, shared packages,', 'infrastructure'], repoSubN: ['app, features, shared', 'packages, infrastructure'],
     gives: 'generates',
-    live: 'Runs in Lumbung production today', off: 'Archipelago capability, not in Lumbung production',
+    live: 'Runs in Lumbung production today', off: 'In the 0.5.0 build, still in Google review',
     dev: 'Used in Lumbung development builds, removed from release builds on purpose', devTag: 'dev only',
     liveItems: [
       { t: 'Clean Architecture layout and Melos monorepo', n: ['Clean Architecture layout', 'and Melos monorepo'] },
@@ -21,17 +21,17 @@ const D = {
       { t: 'blackbox', n: ['blackbox', 'records device metrics, filesystem', 'events and app events; screen optional'] },
     ],
     offItems: [
-      { t: 'pinisi', s: ['on-demand feature delivery of', 'native islands. Being proven in', 'Lumbung, nothing shipped'], n: ['pinisi', 'on-demand feature delivery of', 'native islands. Being proven in', 'Lumbung, nothing shipped'] },
+      { t: 'pinisi', n: ['pinisi', 'on-demand delivery of the', 'receipt reader module (ocr)'] },
     ],
-    legend: ['Solid border: in production today.', 'Dev only tag: used in development builds, removed from release.', 'Dashed border: exists in Archipelago, not in production.'],
-    cap: 'Archipelago holds more than Lumbung ships. Blackbox is a development tool, removed from release builds on purpose. It records a session: device metrics (battery, CPU, memory, network, thermal, FPS and frame jank), filesystem events, custom events from the app (for example a sync cycle, a quick-add save, or an app-lock unlock with the method only) and, optionally, the screen. The session is saved as a bundle you open in the Blackbox Viewer. Nothing records until a developer starts a session. In release builds, build_prepare swaps it for an empty no-op twin, and a check scans the release build for leftovers. The dashed side holds only pinisi.',
+    legend: ['Solid border: in production today.', 'Dev only tag: used in development builds, removed from release.', 'Dashed border: in the 0.5.0 build, still in Google review.'],
+    cap: 'Archipelago holds more than Lumbung ships. Blackbox is a development tool, removed from release builds on purpose. It records a session: device metrics (battery, CPU, memory, network, thermal, FPS and frame jank), filesystem events, custom events from the app (for example a sync cycle, a quick-add save, or an app-lock unlock with the method only) and, optionally, the screen. The session is saved as a bundle you open in the Blackbox Viewer. Nothing records until a developer starts a session. In release builds, build_prepare swaps it for an empty no-op twin, and a check scans the release build for leftovers. The dashed side holds only pinisi, used for the receipt reader in 0.5.0.',
   },
   id: {
-    label: 'Peta: generator template Archipelago menghasilkan monorepo Lumbung. Empat kemampuan berjalan di produksi Lumbung hari ini; blackbox dipakai hanya di build pengembangan; pinisi belum di produksi Lumbung.',
+    label: 'Peta: generator template Archipelago menghasilkan monorepo Lumbung. Empat kemampuan berjalan di produksi Lumbung hari ini; blackbox dipakai hanya di build pengembangan; pinisi hanya ada di build 0.5.0, yang masih ditinjau Google untuk produksi.',
     gen: 'Generator template Archipelago', url: 'archipelago.banuacoder.com', repo: 'Monorepo Lumbung',
     repoSub: ['app, fitur, paket bersama,', 'infrastruktur'], repoSubN: ['app, fitur, paket bersama,', 'infrastruktur'],
     gives: 'menghasilkan',
-    live: 'Berjalan di produksi Lumbung hari ini', off: 'Kemampuan Archipelago, belum di produksi Lumbung',
+    live: 'Berjalan di produksi Lumbung hari ini', off: 'Ada di build 0.5.0, masih ditinjau Google',
     dev: 'Dipakai di build pengembangan Lumbung, sengaja dibuang dari build rilis', devTag: 'hanya dev',
     liveItems: [
       { t: 'Layout Clean Architecture dan monorepo Melos', n: ['Layout Clean Architecture', 'dan monorepo Melos'] },
@@ -43,10 +43,10 @@ const D = {
       { t: 'blackbox', n: ['blackbox', 'merekam metrik perangkat, event', 'filesystem dan aplikasi; layar opsional'] },
     ],
     offItems: [
-      { t: 'pinisi', s: ['pengiriman fitur sesuai kebutuhan untuk', 'pulau native. Sedang dibuktikan di', 'Lumbung, belum ada yang rilis'], n: ['pinisi', 'pengiriman fitur sesuai kebutuhan', 'untuk pulau native. Sedang dibuktikan', 'di Lumbung, belum ada yang rilis'] },
+      { t: 'pinisi', n: ['pinisi', 'pengiriman sesuai kebutuhan untuk', 'modul pembaca struk (ocr)'] },
     ],
-    legend: ['Garis solid: berjalan di produksi hari ini.', 'Tag hanya dev: dipakai di build pengembangan, dibuang dari rilis.', 'Garis putus-putus: ada di Archipelago, belum di produksi.'],
-    cap: 'Archipelago menyimpan lebih banyak daripada yang dirilis Lumbung. Blackbox adalah alat pengembangan yang sengaja dibuang dari build rilis. Ia merekam sebuah sesi: metrik perangkat (baterai, CPU, memori, jaringan, suhu, FPS dan frame jank), event filesystem, event kustom dari aplikasi (misalnya siklus sinkron, simpan quick-add, atau buka kunci app-lock dengan metodenya saja) dan, opsional, layar. Sesi disimpan sebagai bundel yang dibuka di Blackbox Viewer. Tidak ada yang direkam sampai developer memulai sesi. Di build rilis, build_prepare menukarnya dengan pengganti no-op yang kosong, dan sebuah pemeriksaan memindai build rilis untuk mencari sisa. Sisi putus-putus hanya berisi pinisi.',
+    legend: ['Garis solid: berjalan di produksi hari ini.', 'Tag hanya dev: dipakai di build pengembangan, dibuang dari rilis.', 'Garis putus-putus: ada di build 0.5.0, masih ditinjau Google.'],
+    cap: 'Archipelago menyimpan lebih banyak daripada yang dirilis Lumbung. Blackbox adalah alat pengembangan yang sengaja dibuang dari build rilis. Ia merekam sebuah sesi: metrik perangkat (baterai, CPU, memori, jaringan, suhu, FPS dan frame jank), event filesystem, event kustom dari aplikasi (misalnya siklus sinkron, simpan quick-add, atau buka kunci app-lock dengan metodenya saja) dan, opsional, layar. Sesi disimpan sebagai bundel yang dibuka di Blackbox Viewer. Tidak ada yang direkam sampai developer memulai sesi. Di build rilis, build_prepare menukarnya dengan pengganti no-op yang kosong, dan sebuah pemeriksaan memindai build rilis untuk mencari sisa. Sisi putus-putus hanya berisi pinisi, dipakai untuk pembaca struk di 0.5.0.',
   },
 }[lang]
 

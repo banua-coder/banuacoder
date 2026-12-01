@@ -133,9 +133,9 @@ What runs in Lumbung production today:
 Two more Archipelago tools, and what each one does in Lumbung:
 
 - Blackbox is a recorder we use while developing Lumbung. In a development build, a developer starts a session and it records device metrics (battery, CPU, memory, network, thermal state, FPS and frame jank), file events, and custom events from the app, such as a sync cycle or a quick-add save. It can also record the screen. The session is saved as a bundle that we open in the Blackbox Viewer. Nothing records until a developer starts a session. It is removed from release builds on purpose, because a finance app should not carry a session recorder in production. One swap replaces it with an empty twin, and a check scans the release build for leftovers.
-- Pinisi delivers native features on demand through Play. Archipelago has bricks for it. In Lumbung it is a proof of concept in progress, and nothing is shipped through it. The unbundled receipt reader above is a plain Gradle change, not Pinisi.
+- Pinisi delivers native features on demand through Play. Archipelago has bricks for it. Lumbung 0.5.0 uses it for one feature: the receipt reader. The app still reads receipts with Google's own text recognition from Play services. Only when that reader is not available does it offer to download the `ocr` module through Play and read with the bundled model, without a restart. The earlier size win came from unbundling the model, as described above. Pinisi is what lets the model come back only for the phones that need it, while the base download stays small. The release pipeline checks the app bundle on every release: the `ocr` module must ship on demand. So far we tested this with emulated installs on one phone, not yet with a real download from Play, and 0.5.0 is still in Google's production review.
 
-<YouTubeFacade id="JrDHxPN0Ov8" title="Pinisi: ship big Flutter features on demand (in development)" thumb={pinisiThumb} lang="en" caption="Video: Pinisi, ship big Flutter features on demand (in development)." />
+<YouTubeFacade id="JrDHxPN0Ov8" title="Pinisi: ship big Flutter features on demand (in development)" thumb={pinisiThumb} lang="en" caption="Video: Pinisi, ship big Flutter features on demand. Recorded while Pinisi was still in development." />
 
 ## Edge cases are the work
 
