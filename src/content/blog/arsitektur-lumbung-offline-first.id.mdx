@@ -1,0 +1,173 @@
+---
+title: "Tampak seperti pencatat pengeluaran biasa. Ini isi di bawah Lumbung"
+slug: "arsitektur-lumbung-offline-first"
+description: "Cara Lumbung menyinkronkan data dengan sinyal MQTT dan jalur data HTTP, cara kami mengukur dan memangkas ukuran aplikasi, plugin buatan sendiri, warisan dari Archipelago, dan alasan edge case lebih penting daripada klaim AI sekali jadi."
+publishedAt: 2026-11-30
+author: fajrian
+tags: ["flutter", "engineering", "offline-first", "mqtt", "ukuran-aplikasi", "archipelago"]
+cover: "../../assets/blog/lumbung-technical-cover.svg"
+draft: false
+locale: id
+---
+
+import ArchitectureDiagram from '../../components/blog/lumbung/ArchitectureDiagram.astro'
+import SyncSignalDemo from '../../components/blog/lumbung/SyncSignalDemo.astro'
+import SyncMergeDemo from '../../components/blog/lumbung/SyncMergeDemo.astro'
+import YouTubeFacade from '../../components/blog/YouTubeFacade.astro'
+import pinisiThumb from '../../assets/blog/pinisi-video-thumb.jpg'
+import SizeChart from '../../components/blog/lumbung/SizeChart.astro'
+import ArchipelagoMap from '../../components/blog/lumbung/ArchipelagoMap.astro'
+import OneShotVsEngineered from '../../components/blog/lumbung/OneShotVsEngineered.astro'
+
+{/* PUBLISH GATE: teks ini mengasumsikan Lumbung 0.5.0 sudah rilis. Periksa docs/lumbung-articles-claims-to-check.md sebelum menerbitkan. */}
+
+[Lumbung](/portfolio/lumbung/) tampak seperti pencatat pengeluaran biasa. Kamu menambah pengeluaran, melihat daftar, melihat total. Memang begitu tujuannya. Tenaga kami habis di hal-hal yang tidak kelihatan, dan tulisan ini membahas bagian itu.
+
+Saya bahas lima hal: bagaimana sinkronisasi tetap cepat dengan sinyal MQTT, bagaimana kami mengukur dan memangkas ukuran aplikasi, plugin yang kami tulis sendiri, apa yang Lumbung warisi dari generator Archipelago kami, dan kenapa saya menilai edge case lebih penting daripada cerita "jadi sekali jalan".
+
+## Sinkronisasi: MQTT membangunkan ponsel, HTTP membawa data
+
+Lumbung offline-first. Setiap catatan masuk dulu ke basis data lokal yang terenkripsi, jadi aplikasi jalan tanpa sinyal. Setelah itu, setiap perubahan disinkronkan per entitas, bukan sebagai cadangan satu berkas utuh.
+
+Kalau dua perangkat mengubah catatan yang sama, penggabungannya deterministik. Perubahan membawa nilai per kolom dan vector clock, sehingga dua orang yang mengubah kolom berbeda pada satu pengeluaran sama-sama menang. Untuk kebanyakan kolom berlaku "penulis terakhir menang". Beberapa kolom yang sering bertabrakan, misalnya tag dan anggota patungan, memakai penggabungan CRDT (himpunan dan penghitung) supaya tambahan siapa pun tidak hilang.
+
+Itu jalur datanya. Jalurnya HTTPS biasa: ponsel mengirim antrean keluarnya dan menarik apa yang berubah di server.
+
+Pertanyaannya, kapan menarik? Ponsel yang tidak sedang melihat tidak tahu bahwa ponsel lain baru menambah pengeluaran. Polling murah dibuat, tetapi jadwal latar belakang di Android punya batas bawah sekitar 15 menit. Itu terlalu lambat untuk pasangan yang berbagi satu dompet.
+
+Karena itu server juga mengirim sinyal lewat MQTT. Saya mengenal MQTT dari masa kerja saya di Stockbit, dan MQTT cocok untuk tugas ini. Dokumen desainnya menyebut langsung: pakai broker, bukan socket buatan sendiri. Backend hanya penerbit. Backend tidak menjaga koneksi terbuka ke setiap ponsel.
+
+<ArchitectureDiagram lang="id" />
+
+Sinyalnya sangat kecil. Server menerbitkan ke topik `ws/<workspace>/changed`, dan isinya hanya jenis entitas dan nomor urut server. Sinyal tidak pernah membawa data keuangan. Ponsel yang menerimanya menjalankan siklus sinkronisasi biasa, dan siklus itu menarik data lewat HTTP. Tarikan itulah yang memeriksa hak akses dan mengembalikan data.
+
+Beberapa detail cara kerjanya:
+
+- server menulis sinyal dalam transaksi basis data yang sama dengan perubahannya, lalu meneruskannya. Perubahan tidak bisa tersimpan tanpa sinyalnya masuk antrean.
+- kalau broker mati, penerbitan gagal, kegagalannya dicatat, dan sinkronisasi jalan terus. Server tidak pernah menunggu broker.
+- aplikasi terhubung lewat MQTT di atas WebSocket aman, port 443. Ini jalan di jaringan yang hanya membuka port itu.
+- setiap workspace punya akun broker sendiri, dan akun itu hanya bisa membaca topiknya sendiri.
+- aplikasi mendengarkan hanya saat terbuka, sudah masuk, dan tidak terkunci. Setelah kamu keluar dari aplikasi, ada jeda singkat sebelum koneksi ditutup.
+- kalau sinyal datang beruntun, aplikasi menjalankan satu siklus tambahan, bukan satu siklus per sinyal.
+- kalau koneksi putus, aplikasi mencoba lagi dengan jeda yang makin panjang dan diacak. Saat broker restart, semua ponsel terputus sekaligus. Acakan itu mencegah semuanya kembali di detik yang sama.
+
+Coba sendiri. Demo ini mengikuti urutan sebenarnya, termasuk saat ponsel B offline atau broker mati.
+
+<SyncSignalDemo lang="id" />
+
+Aturan desain utamanya: MQTT adalah optimasi, bukan ketergantungan. Kalau sinyal hilang, ponsel tetap sampai ke keadaan yang sama: saat tersambung lagi, saat aplikasi dibuka, atau pada jalur latar belakang berikutnya. Aplikasi juga tidak mengandalkan broker untuk mengingat sinyal yang terlewat. Ini saya pilih dengan sengaja. Aplikasi yang benar tetapi kadang agak lambat lebih baik daripada aplikasi cepat yang kadang salah.
+
+Satu hal perlu saya akui. Saya belum mengukur berapa detik yang dihemat sinyal ini, jadi saya tidak akan menyebut angka. Klaimnya soal desain: ponsel diberi tahu kapan harus menarik, dan tidak ada yang rusak kalau tidak diberi tahu.
+
+### Cara penggabungan bekerja
+
+Sinyal hanya memberi tahu kapan menarik. Penggabungan yang menentukan jadi apa datanya. Server menyimpan log perubahan yang berurutan, dan setiap ponsel memutarnya ulang sesuai urutan. Kolom biasa mengambil nilai dari posisi log yang paling tinggi. Himpunan, seperti tag, digabung dengan union supaya tambahan siapa pun tidak hilang. Perubahan yang ditolak server tetap terlihat di ponsel sampai diperbaiki.
+
+Pilih satu skenario dan jalankan langkah demi langkah. Setiap kotak yang kamu lihat adalah bagian nyata dari mesinnya: outbox, log perubahan, vector clock, dan kursor tarik.
+
+<SyncMergeDemo lang="id" />
+
+## Ukuran aplikasi: kami ukur dulu, dan R8 bukan tuasnya
+
+Di Samsung kelas menengah, build uji Lumbung diunduh sebesar 18,98 MB, dan Play Console menampilkan 39 MB untuk ukuran di penyimpanan. Baseline produksi pertama (0.1.0) adalah 25,59 MB untuk unduhan dan 57,24 MB terpasang. Saya tidak sampai ke sana dengan menebak. Saya mengukur tiap bagian.
+
+Mulai dari lokasi byte-nya. Ini APK arm64 dari build development, total 43,3 MB.
+
+| Bagian | Ukuran |
+|---|---|
+| Kode Dart (`libapp.so`) | 24.158 KB |
+| Mesin Flutter (`libflutter.so`) | 11.080 KB |
+| Kode Java dan Kotlin (`classes.dex`) | 2.839 KB |
+| Pustaka basis data (`libsqlite3mc.so`) | 1.954 KB |
+
+Di dalam kode Dart, tampilan setara produksi menunjukkan 8.567 KB dari paket buatan kami dan 4.762 KB dari paket pihak ketiga. Flutter sendiri 4.470 KB. Tampilan per paket ini yang menunjukkan ke mana saya harus melihat.
+
+<SizeChart lang="id" />
+
+Saya juga menjalankan analyzer R8 dari Google, karena semua orang menyuruh mulai dari R8. Hasilnya mengejutkan. R8 bukan tuas utamanya. Seluruh sisi Java dan Kotlin hanya 2,9 MB terkompresi, dan R8 menyimpan sekitar 10,7% darinya. Skor sempurna paling banyak menghemat sekitar 0,3 MB. Aturan keep terbesar berasal dari pustaka yang bukan milik saya. Jadi saya tidak mengubah satu pun aturan keep. Penghapusan yang keliru bisa membuat build rilis crash, sedangkan hasilnya paling banyak beberapa ratus KB.
+
+Ini pemangkasan yang nyata:
+
+- OCR struk lewat Play services. Kami berhenti membundel model teks ML Kit dan membacanya lewat Play services. Pada build yang sama, unduhan turun dari 24,55 MB ke 18,98 MB, dan ukuran terpasang dari 55,45 MB ke 42,78 MB. Ini sudah rilis di 0.1.1. Harganya: pemindaian pertama dalam satu sesi lebih lambat sekitar 0,6 sampai 1,2 detik, dan aplikasi beralih ke input manual kalau pembacanya belum siap.
+- Build rilis membuang alat debug. Build development membawa sekitar 1,0 MB alat debug yang diganti versi kosong di build produksi.
+
+Tiga pemangkasan lain menyusul. Dua di antaranya sudah saya ukur di build sungguhan:
+
+- data zona waktu. Aplikasi sekarang memuat zona saat ini, bukan seluruh riwayat. Data riwayat penuh berukuran 444.547 byte dan data zona saat ini 326.643 byte, jadi penghematan bersih di kode Dart (`libapp.so`) adalah 117.906 byte, sekitar 118 KB. Saya memperkirakan 190 KB, jadi hasilnya di bawah perkiraan. Sebuah tes memeriksa pergantian tahun untuk zona Indonesia.
+- decoder gambar avatar. Paket di balik pemotong avatar dulu menautkan semua format gambar. Sekarang ia hanya mendekode JPEG, PNG, GIF, dan WebP. Ini menghemat 240.639 byte, sekitar 241 KB. Saya memperkirakan sekitar 400 KB, jadi yang ini pun di bawah perkiraan, tetapi inilah yang lebih besar dari kedua pemangkasan itu.
+- paket tak terpakai. Audit menemukan dependensi dan berkas mati yang tidak diimpor siapa pun, dan kami menghapusnya. Saya belum punya angka ukurannya.
+
+Bersama sekitar 38 KB penghapusan kecil lainnya, pemangkasan itu menurunkan APK rilis arm64 flavor development dari 43.297.687 menjadi 42.915.039 byte, atau 383 KB lebih kecil. Ini ukuran entri APK, yaitu tanpa kompresi. Angka ini berasal dari build rilis flavor development, bukan dari unduhan Play.
+
+Satu catatan soal membaca angka ini. Memotong 1 KB kode Dart menghemat sekitar 1 KB di penyimpanan, tetapi hanya sekitar 0,4 KB di unduhan, karena kodenya terkompresi. Jadi angka di penyimpanan bergerak lebih banyak daripada unduhan yang sebenarnya.
+
+## Plugin buatan sendiri menjaga aplikasi tetap kecil
+
+Plugin dari toko sering membawa lebih banyak daripada yang kita perlu. Kalau biayanya terasa, kami menulis yang kecil.
+
+Lumbung sudah punya plugin kecil yang memblokir tangkapan layar dan pratinjau pengalih aplikasi untuk layar sensitif. Plugin ini memakai Pigeon untuk saluran bertipe antara Dart dan Android atau iOS.
+
+Yang terbaru adalah pemindai QR untuk tautan undangan.
+
+Kenapa menulisnya? Pemindai yang kami pakai sebelumnya membaca QR dengan model ML Kit dari Play services. Ada dua kelemahan yang diketahui: tidak jalan di ponsel tanpa Play services, dan pemindaian pertama harus menunggu model diunduh. Plugin baru dibuat untuk menghindari keduanya.
+
+- Android memakai CameraX, yang sudah ada di aplikasi, dan ZXing core, decoder Java murni.
+- Bingkai kamera tidak pernah masuk ke Dart. Dart mengirim start, stop, dan senter, lalu menerima satu string per kode.
+- Pigeon memberi tipe pada panggilan kontrolnya.
+- Android lebih dulu. Sisi iOS belum dibuat, jadi saya tidak menyebutnya lintas platform.
+
+Saya belum mempublikasikan hasil ukuran atau kecepatannya. Target desainnya: decode pertama dalam satu detik di ponsel yang lebih tua.
+
+## Apa yang Lumbung warisi dari Archipelago
+
+Lumbung dibangun di atas Archipelago, generator proyek Flutter yang kami buat di Banua Coder. Setiap proyek yang dihasilkan dengan cara ini juga menjadi ujian bagi generatornya. Saat ada yang terasa salah di Lumbung, saya bertanya: aplikasinya yang salah atau generatornya? Celah yang saya temukan di generator saya tulis supaya semua proyek berikutnya ikut untung.
+
+<ArchipelagoMap lang="id" />
+
+Yang berjalan di produksi Lumbung hari ini:
+
+- tata letak monorepo, satu paket per fitur, dengan pendaftaran tiap paket saat aplikasi mulai.
+- langkah build yang mengganti paket khusus debug dengan versi kosong di build rilis.
+- langkah analisis ukuran yang memeriksa build rilis.
+
+Dua alat Archipelago lain, dan peran masing-masing di Lumbung:
+
+- Blackbox adalah perekam yang kami pakai saat mengembangkan Lumbung. Di build development, developer memulai sesi dan ia merekam metrik perangkat (baterai, CPU, memori, jaringan, kondisi termal, FPS, dan frame jank), peristiwa berkas, serta peristiwa khusus dari aplikasi, misalnya satu siklus sinkronisasi atau satu simpan cepat. Ia juga bisa merekam layar. Sesinya disimpan sebagai bundel yang kami buka di Blackbox Viewer. Tidak ada yang direkam sebelum developer memulai sesi. Ia dibuang dari build rilis dengan sengaja, karena aplikasi keuangan tidak perlu membawa perekam sesi di produksi. Satu penggantian menukarnya dengan versi kosong, dan satu pemeriksaan memindai build rilis untuk mencari sisanya.
+- Pinisi mengirim fitur native sesuai permintaan lewat Play. Archipelago punya brick-nya. Lumbung 0.5.0 memakainya untuk satu fitur: pembaca struk. Aplikasi tetap membaca struk dengan pengenalan teks milik Google dari Play services. Hanya kalau pembaca itu tidak tersedia, aplikasi menawarkan unduh modul `ocr` lewat Play, lalu membaca struk dengan model yang dibundel, tanpa perlu mulai ulang. Penghematan ukuran sebelumnya datang dari melepas model dari bundel, seperti dijelaskan di atas. Pinisi yang membuat model itu kembali hanya untuk ponsel yang membutuhkannya, sementara unduhan dasar tetap kecil. Pipeline rilis memeriksa app bundle di setiap rilis: modul `ocr` harus dikirim sesuai permintaan. Ini sudah berjalan di produksi sejak 0.5.0. Kami mengujinya dengan pemasangan lokal di satu ponsel sungguhan. Kami belum mencatat unduhan sungguhan dari Play.
+
+<YouTubeFacade id="JrDHxPN0Ov8" title="Pinisi: ship big Flutter features on demand (in development)" thumb={pinisiThumb} lang="id" caption="Video: Pinisi, kirim fitur Flutter besar sesuai kebutuhan. Direkam saat Pinisi masih dalam pengembangan." />
+
+## Edge case adalah pekerjaannya
+
+Sebagian orang bilang mereka membuat satu aplikasi utuh sekali jalan dengan AI. Saya tidak setuju. Saya memakai AI di proyek ini, dan itu membantu. Tetapi dengan AI kita bisa membuat sesuatu. Seorang engineer memikirkan banyak edge case yang tidak dipikirkan AI.
+
+Mungkin ini masalah skill, makanya Lumbung memakan waktu lama buat saya, wkwk. Tetapi begini wujud jalan panjang itu. Semuanya nyata, dan saya tulis tanpa data pengguna.
+
+<OneShotVsEngineered lang="id" />
+
+### 1. Perubahan ditolak tetapi tampak tersimpan
+
+Dompet bersama dan workspace pribadi punya kategorinya masing-masing. Sebuah catatan tersimpan dengan kategori dari workspace yang salah, dan server menolaknya. Ponsel mempertahankan barisnya, jadi tampak tersimpan, dan tidak ada yang memberi tahu pengguna. Perbaikannya terdiri dari tiga bagian. Kategori bawaan seperti bunga dipetakan ke workspace milik dompetnya. Perubahan yang ditolak tampil di "perlu dicek" lengkap dengan alasan dan tombol Buang. Dan sebelum setiap pengiriman, sebuah perbaikan membetulkan kategori setiap catatan yang belum terkirim, dan setiap penolakan dicatat.
+### 2. Dua id perangkat dengan aturan berlawanan
+
+Setelah pasang ulang, penyimpanan aman kosong. Login tidak menyimpan id perangkat yang dikembalikan server, jadi server membuat perangkat baru dan aplikasi tidak pernah tahu id-nya. Sinkronisasi tidak menemukan workspace-nya, dan data tidak pernah dimuat. Kami memperbaikinya supaya login selalu menyimpan id itu. Id pemasangan untuk analitik punya aturan sebaliknya: ia tidak boleh bertahan setelah pasang ulang, jadi tidak pernah masuk keychain atau cadangan Android.
+### 3. Pemisahan struk yang kehilangan kolom
+
+Pemisahan struk per item rilis di 0.2.3 dengan setiap pengeluaran bernama sesuai toko dan tanpa kategori. Tes saya memeriksa jumlah dan id, tetapi tidak pernah nama atau kategori tiap baris. Saya menemukannya di ponsel sendiri. Aturan barunya: tes untuk jalur penulisan harus memeriksa setiap kolom yang terlihat pengguna pada setiap baris yang tersimpan.
+### 4. Pemindaian tanpa Play services
+
+Ini cerita plugin QR di atas.
+### 5. Zona waktu
+
+Indonesia punya tiga. Pengeluaran berulang harus tercatat pada tengah malam di zonanya sendiri, bukan tengah malam UTC. Dan kalau pengaturan notifikasi punya zona yang tidak dikenal, cadangannya Asia/Jakarta, bukan UTC.
+### 6. Uang
+
+Jumlah tidak pernah float. Kami menyimpan satuan minor, kode mata uang, dan skala, sehingga yen tanpa desimal, rupiah dua, dan dinar Kuwait tiga. Rupiah tercetak `Rp1.800.000,50`, tanpa spasi setelah Rp.
+
+Tak satu pun sulit kalau berdiri sendiri. Pekerjaannya ada pada jumlahnya yang ratusan, dan prompt tidak mendaftarkannya untukmu.
+
+## Yang saya harap kamu bawa pulang
+
+Kalau kamu membangun aplikasi keuangan, bagian yang dilihat pengguna hanyalah sebagian kecil pekerjaan. Sisanya adalah apa yang terjadi saat tanpa sinyal, dengan dua perangkat, saat pasang ulang, saat perubahan ditolak, dan dengan mata uang yang tidak kamu rencanakan.
+
+Kalau ingin mencoba hasilnya, [Lumbung ada di Google Play](https://play.google.com/store/apps/details?id=com.banuacoder.lumbung). Kamu bisa membaca [pengumuman singkatnya](/blog/lumbung-hadir-di-google-play/) dan [halaman proyeknya](/portfolio/lumbung/). Kalau ingin generator di baliknya, lihat [Archipelago](https://archipelago.banuacoder.com).

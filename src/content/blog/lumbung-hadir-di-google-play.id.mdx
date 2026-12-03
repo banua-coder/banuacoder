@@ -1,0 +1,41 @@
+---
+title: "Lumbung kini hadir di Google Play"
+slug: "lumbung-hadir-di-google-play"
+description: "Lumbung adalah aplikasi offline-first untuk uang pribadi dan uang bersama, dibuat untuk keluarga dan kelompok kecil di Indonesia. Versi Android sudah ada di Google Play. iOS menyusul."
+publishedAt: 2026-11-30
+author: fajrian
+tags: ["lumbung", "flutter", "peluncuran", "produk"]
+cover: "../../assets/blog/lumbung-announcement-cover.svg"
+draft: false
+locale: id
+---
+
+Lumbung sudah ada di Google Play. Ini aplikasi untuk uangmu sendiri dan uang yang kamu kelola bersama orang lain. Aplikasinya jalan tanpa sinyal, dan dibuat untuk keluarga, pasangan, teman serumah, dan kelompok kecil di Indonesia.
+
+[Pasang Lumbung di Google Play](https://play.google.com/store/apps/details?id=com.banuacoder.lumbung). Untuk sekarang baru Android. Versi iOS menyusul.
+
+## Apa yang bisa dilakukan
+
+Kamu mencatat uang masuk dan uang keluar. Lalu kamu melihat ke mana uang bulan ini pergi.
+
+- Catat pengeluaran, pemasukan, atau transfer dalam beberapa ketukan, lengkap dengan catatan, tanggal, dan biaya transfer. Salah catat? Batalkan saja.
+- Bagi dompet dengan keluarga atau pasangan. Semua orang melihat kategori, catatan, dan anggaran yang sama, dan umpan aktivitas menunjukkan siapa mengubah apa.
+- Atur anggaran dan target tabungan. Pantau langganan beserta tanggal perpanjangannya, dan catat utang atau piutang.
+- Hitung cicilan atau KPR dengan kalkulator bawaan, lalu lihat jadwalnya bulan demi bulan.
+- Pindai struk langsung di ponselmu. Fotonya tidak diunggah. Di Android kamu juga bisa mengucapkan pengeluaranmu, mengimpor berkas CSV, atau memasang widget di layar utama.
+
+## Jalan tanpa sinyal
+
+Semua yang kamu catat tersimpan lebih dulu di ponsel. Saat kamu online lagi, catatan itu tersinkron ke akunmu. Basis data di ponsel dienkripsi. Kamu masuk dengan passkey, dan bisa mengunci aplikasi dengan PIN atau sidik jari.
+
+Lumbung hanya mencatat uang. Lumbung tidak memindahkan uang, tidak memberi pinjaman, dan tidak memberi saran keuangan. Aplikasinya gratis selama akses awal, dan tanpa iklan.
+
+## Kenapa kami membuatnya
+
+Uang jarang dikelola sendirian. Kebanyakan aplikasi pencatat dibuat untuk satu orang, atau butuh internet sebelum bisa dibagi. Kami ingin yang benar-benar bisa dipakai satu rumah, di tempat yang sinyalnya timbul tenggelam.
+
+Lumbung adalah produk kami sendiri, dibuat oleh [Banua Coder](/) di Palu. Kamu bisa membaca lebih lanjut di [halaman proyek Lumbung](/portfolio/lumbung/).
+
+## Untuk para engineer
+
+Tampaknya hanya pencatat pengeluaran biasa, tetapi saya menaruh sebagian besar tenaga di hal yang tidak kelihatan: sinyal sinkronisasi real-time lewat MQTT, ukuran aplikasi yang kecil, plugin buatan sendiri, dan banyak edge case. Semuanya saya tulis di [apa yang ada di bawah Lumbung](/blog/arsitektur-lumbung-offline-first/).

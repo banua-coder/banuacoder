@@ -12,6 +12,7 @@ export default defineConfig({
   redirects: {
     '/pricing': '/estimate/',
     '/en/pricing': '/en/estimate/',
+    '/work': '/portfolio/',
   },
   build: { format: 'directory' },
   i18n: {

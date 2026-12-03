@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="system-ui,-apple-system,Segoe UI,sans-serif" fill="#060B2E">
+<rect width="1000" height="700" fill="#F1F3F9"/>
+<text x="500" y="56" font-size="30" font-weight="700" text-anchor="middle">Two edits, no conflict: both win</text>
+<rect x="40" y="110" width="280" height="500" rx="28" fill="#FFFFFF" stroke="#060B2E" stroke-width="3"/>
+<text x="64" y="156" font-size="26" font-weight="700">Phone A</text>
+<text x="64" y="200" font-size="18" fill="#454D6E">Local row e1</text>
+<rect x="60" y="216" width="240" height="150" fill="#F1F3F9" stroke="#060B2E" stroke-width="1.5"/>
+<text x="74" y="252" font-size="20" font-family="ui-monospace,monospace">note</text>
+<text x="74" y="280" font-size="26" font-weight="700">Kopi susu</text>
+<text x="74" y="318" font-size="20" font-family="ui-monospace,monospace">amount_minor</text>
+<text x="74" y="350" font-size="26" font-weight="700">Rp30.000</text>
+<text x="64" y="410" font-size="18" fill="#454D6E">Pull cursor</text>
+<text x="64" y="446" font-size="26" font-weight="700" font-family="ui-monospace,monospace">3</text>
+<text x="64" y="500" font-size="18" fill="#454D6E">Both edits kept</text><rect x="680" y="110" width="280" height="500" rx="28" fill="#FFFFFF" stroke="#060B2E" stroke-width="3"/>
+<text x="704" y="156" font-size="26" font-weight="700">Phone B</text>
+<text x="704" y="200" font-size="18" fill="#454D6E">Local row e1</text>
+<rect x="700" y="216" width="240" height="150" fill="#F1F3F9" stroke="#060B2E" stroke-width="1.5"/>
+<text x="714" y="252" font-size="20" font-family="ui-monospace,monospace">note</text>
+<text x="714" y="280" font-size="26" font-weight="700">Kopi susu</text>
+<text x="714" y="318" font-size="20" font-family="ui-monospace,monospace">amount_minor</text>
+<text x="714" y="350" font-size="26" font-weight="700">Rp30.000</text>
+<text x="704" y="410" font-size="18" fill="#454D6E">Pull cursor</text>
+<text x="704" y="446" font-size="26" font-weight="700" font-family="ui-monospace,monospace">3</text>
+<text x="704" y="500" font-size="18" fill="#454D6E">Both edits kept</text>
+<text x="500" y="146" font-size="22" font-weight="700" text-anchor="middle">Server change log</text>
+<rect x="360" y="170" width="280" height="110" fill="#FFFFFF" stroke="#060B2E" stroke-width="2"/>
+<text x="376" y="204" font-size="20" font-weight="700" font-family="ui-monospace,monospace">server_seq 1</text>
+<text x="376" y="232" font-size="18">device A, create</text>
+<text x="376" y="260" font-size="17" font-family="ui-monospace,monospace">(all fields)</text>
+<rect x="360" y="300" width="280" height="110" fill="#FFFFFF" stroke="#060B2E" stroke-width="2"/>
+<text x="376" y="334" font-size="20" font-weight="700" font-family="ui-monospace,monospace">server_seq 2</text>
+<text x="376" y="362" font-size="18">device A, update</text>
+<text x="376" y="390" font-size="17" font-family="ui-monospace,monospace">note: "Kopi susu"</text>
+<rect x="360" y="430" width="280" height="110" fill="#FFFFFF" stroke="#060B2E" stroke-width="2"/>
+<text x="376" y="464" font-size="20" font-weight="700" font-family="ui-monospace,monospace">server_seq 3</text>
+<text x="376" y="492" font-size="18">device B, update</text>
+<text x="376" y="520" font-size="17" font-family="ui-monospace,monospace">amount_minor: 30000</text>
+
+<path d="M322 360H358" stroke="#060B2E" stroke-width="3" fill="none"/><path d="M678 360H642" stroke="#060B2E" stroke-width="3" fill="none"/>
+<text x="500" y="640" font-size="18" text-anchor="middle" fill="#454D6E">Each change carries only the fields that changed. Replay in server_seq order.</text>
+</svg>

@@ -2,7 +2,7 @@
 import { getEntry, render } from 'astro:content'
 import type { ImageMetadata } from 'astro'
 import { Image } from 'astro:assets'
-import { blogOgUrl } from '../../lib/og/url'
+import { blogOgUrl, blogStoryUrl } from '../../lib/og/url'
 import { readingTime } from '../../lib/reading-time'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import Nav from '../layout/Nav.astro'
@@ -11,6 +11,7 @@ import Container from '../layout/Container.astro'
 import Prose from '../typography/Prose.astro'
 import CTA from '../sections/CTA.astro'
 import Skip from '../prospectus/Skip.astro'
+import StoryShare from '../blog/StoryShare.astro'
 import PlateHead from '../prospectus/PlateHead.astro'
 
 interface Props {
@@ -105,6 +106,7 @@ const hreflang = en
         <span>{authorName}</span>
         <span>{minutes} {t.min}</span>
       </p>
+      <StoryShare compact href={blogStoryUrl(data.slug, locale)} slug={data.slug} title={data.title} url={`https://banuacoder.com${prefix}/blog/${currentSlug}/`} locale={locale} />
     </PlateHead>
 
     <section aria-label={t.body} class="plate-chalk" style="padding-block: var(--spacing-section-y)">
@@ -130,6 +132,7 @@ const hreflang = en
           )}
           <div class="lg:col-span-8 lg:col-start-4">
             <Prose><Content /></Prose>
+            <StoryShare href={blogStoryUrl(data.slug, locale)} slug={data.slug} title={data.title} url={`https://banuacoder.com${prefix}/blog/${currentSlug}/`} locale={locale} />
           </div>
         </div>
       </Container>
