@@ -8,6 +8,12 @@ export default defineConfig({
   site: 'https://banuacoder.com',
   output: 'static',
   trailingSlash: 'always',
+  // Legacy URL Google already knows (Search Console lists /pricing as 5xx/404). Pricing lives in the estimator.
+  redirects: {
+    '/pricing': '/estimate/',
+    '/en/pricing': '/en/estimate/',
+    '/work': '/portfolio/',
+  },
   build: { format: 'directory' },
   i18n: {
     defaultLocale: 'id',

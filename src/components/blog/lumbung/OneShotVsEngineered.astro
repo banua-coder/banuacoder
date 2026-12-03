@@ -1,0 +1,87 @@
+---
+import Figure from './Figure.astro'
+interface Props { lang: 'id' | 'en' }
+const { lang } = Astro.props
+
+const D = {
+  en: {
+    label: 'Comparison: what a one-shot prompt covers, and five edge cases found by thinking and testing.',
+    left: 'A one-shot prompt covers', right: 'Found by thinking and testing',
+    easy: ['A screen to add an expense', 'A list of expenses', 'A total'],
+    hard: [
+      'A change refused by the server because its category lives in another workspace',
+      'A device id that is lost on reinstall and must be restored on login',
+      'A receipt split that saved every item without its category',
+      "A recurring entry that must post at midnight in the rule's own time zone, not UTC",
+      'Money is never a float: 0, 2 and 3 decimal currencies, Rp1.800.000,50',
+    ],
+    foot: "The prompt said 'expense tracker'. Reality said 'and what if the phone is in a lift?'",
+    cap: 'The first list is the demo. The second list is the product.',
+  },
+  id: {
+    label: 'Perbandingan: apa yang dicakup satu prompt, dan lima kasus tepi yang ditemukan lewat berpikir dan menguji.',
+    left: 'Yang dicakup satu prompt', right: 'Ditemukan lewat berpikir dan menguji',
+    easy: ['Layar untuk menambah pengeluaran', 'Daftar pengeluaran', 'Total'],
+    hard: [
+      'Perubahan ditolak server karena kategorinya ada di workspace lain',
+      'ID perangkat yang hilang saat instal ulang dan harus dipulihkan saat login',
+      'Pembagian struk yang menyimpan semua item tanpa kategorinya',
+      'Transaksi berulang yang harus tercatat tengah malam di zona waktu aturannya sendiri, bukan UTC',
+      'Uang tidak pernah float: mata uang 0, 2 dan 3 desimal, Rp1.800.000,50',
+    ],
+    foot: "Prompt-nya bilang 'pencatat pengeluaran'. Kenyataannya bertanya, 'bagaimana kalau ponselnya ada di dalam lift?'",
+    cap: 'Daftar pertama adalah demonya. Daftar kedua adalah produknya.',
+  },
+}[lang]
+---
+
+<Figure caption={D.cap} label={D.label} class="osv">
+  <div class="osv-grid">
+    <div class="osv-col">
+      <p class="osv-head">{D.left}</p>
+      <ul class="osv-easy">
+        {D.easy.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+    <div class="osv-col">
+      <p class="osv-head">{D.right}</p>
+      <ol class="osv-hard">
+        {D.hard.map((t, i) => <li style={`--i:${i}`}><span class="osv-n mono">{String(i + 1).padStart(2, '0')}</span><span>{t}</span></li>)}
+      </ol>
+    </div>
+  </div>
+  <p class="osv-foot">{D.foot}</p>
+</Figure>
+
+<style is:global>
+  .osv .osv-grid { display: grid; gap: 1.5rem; }
+  @container (min-width: 640px) {
+    .osv .osv-grid { grid-template-columns: 1fr 1.9fr; gap: 2rem; }
+  }
+  .osv .osv-head {
+    margin: 0 0 0.75rem; font: 600 0.75rem var(--font-mono, ui-monospace, monospace);
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--lv-mute);
+  }
+  .osv ul, .osv ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .osv .osv-easy li {
+    padding: 0.6rem 0.8rem; border: 1px dashed var(--lv-line); color: var(--lv-mute); font-size: 0.95rem; line-height: 1.4;
+  }
+  .osv .osv-hard li {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: baseline;
+    padding: 0.7rem 0.8rem; background: var(--lv-teal-soft); border-left: 4px solid var(--lv-teal);
+    font-size: 0.95rem; line-height: 1.45; margin: 0;
+  }
+  .osv .osv-n { font-size: 0.78rem; font-weight: 700; color: var(--lv-teal-ink); font-family: var(--font-mono, ui-monospace, monospace); }
+  .osv .osv-foot {
+    margin: 1.25rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--lv-hair);
+    font-size: 0.95rem; color: var(--lv-mute); font-style: italic;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .osv .osv-hard li {
+        animation: osv-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
+      }
+      @keyframes osv-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    }
+  }
+</style>

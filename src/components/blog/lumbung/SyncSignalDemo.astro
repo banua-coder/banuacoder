@@ -1,0 +1,315 @@
+---
+import Figure from './Figure.astro'
+interface Props { lang: 'id' | 'en' }
+const { lang } = Astro.props
+
+const D = {
+  en: {
+    label: 'Interactive diagram: phone A saves an expense, pushes it over HTTPS, the server queues a signal, and phone B pulls the change.',
+    a: 'Phone A', b: 'Phone B', server: 'Backend', serverSub: 'Sync API (push / pull)', broker: 'Signal broker (MQTT)',
+    up: 'Status: up', down: 'Status: down', online: 'Online, unlocked', offline: 'Offline', empty: 'No expenses yet', item: 'Kopi', amount: 'Rp25.000',
+    push: 'HTTPS push', pull: 'HTTPS pull', publish: 'publish', hint: 'hint',
+    an: { outbox: 'Outbox: 1 waiting', synced: 'Synced' },
+    bn: { hint: 'Hint received', pull: 'Pulling over HTTPS', behind: 'Behind: no hint', reconnect: 'Back online: pulling', sync: 'In sync' },
+    sn: { commit: 'Committed, signal queued', logged: 'Publish failed: only logged' },
+    topic: 'ws/<workspace>/changed', payload: '{entity_type, server_seq}',
+    ui: {
+      start: 'Add an expense on phone A', next: 'Next step', reset: 'Reset', bGroup: 'Phone B network', brGroup: 'Signal broker',
+      bOn: 'Phone B: online', bOff: 'Phone B: offline', kUp: 'Signal broker: up', kDown: 'Signal broker: down',
+      recoverO: 'Phone B comes back', recoverB: 'Run the next pull', step: 'Step', of: 'of', idle: 'Press "Add an expense on phone A" to start.',
+    },
+    cap: {
+      c1: 'Phone A saves the expense to its local database at once and puts the change in the outbox. This works with no signal.',
+      c2: 'Phone A pushes the change to the Sync API over HTTPS.',
+      c3: 'The server commits the change and, in the same transaction, queues a signal.',
+      c4: 'The signal is published on the topic ws/<workspace>/changed, with only {entity_type, server_seq} in the payload.',
+      c4x: 'Publishing the signal fails and is only logged. It never blocks the sync.',
+      c5: 'Phone B is open, signed in and unlocked, so it receives the hint.',
+      c5o: 'Phone B is offline, so it never sees the signal. It stays behind for now.',
+      c5b: 'No signal reaches phone B, so it stays behind until its next foreground, reconnect or periodic pull. Realtime is an optimization, not a correctness dependency.',
+      c6: 'Phone B runs a sync cycle and pulls the change over HTTPS, then merges it.',
+      c6o: 'Phone B is back online. When the phone is back online, or opened, or on the periodic background schedule, it pulls and converges.',
+      c6b: "Phone B's next foreground, reconnect or periodic pull runs. It pulls the change over HTTPS and merges it.",
+      c7: 'Both phones show the same expense.',
+    },
+    steps: 'The sequence in words',
+    foot: 'The signal wakes phone B; the change itself always arrives over HTTPS.',
+  },
+  id: {
+    label: 'Diagram interaktif: ponsel A menyimpan pengeluaran, mengirimnya lewat HTTPS, server mengantrekan sinyal, dan ponsel B menarik perubahannya.',
+    a: 'Ponsel A', b: 'Ponsel B', server: 'Backend', serverSub: 'Sync API (push / pull)', broker: 'Broker sinyal (MQTT)',
+    up: 'Status: aktif', down: 'Status: mati', online: 'Online, terbuka', offline: 'Offline', empty: 'Belum ada pengeluaran', item: 'Kopi', amount: 'Rp25.000',
+    push: 'HTTPS push', pull: 'HTTPS pull', publish: 'publikasi', hint: 'isyarat',
+    an: { outbox: 'Outbox: 1 menunggu', synced: 'Tersinkron' },
+    bn: { hint: 'Isyarat diterima', pull: 'Menarik lewat HTTPS', behind: 'Belum dapat isyarat', reconnect: 'Online lagi: menarik', sync: 'Sinkron' },
+    sn: { commit: 'Tercatat, sinyal diantrekan', logged: 'Publikasi gagal: hanya dicatat' },
+    topic: 'ws/<workspace>/changed', payload: '{entity_type, server_seq}',
+    ui: {
+      start: 'Tambah pengeluaran di ponsel A', next: 'Langkah berikutnya', reset: 'Ulangi', bGroup: 'Jaringan ponsel B', brGroup: 'Broker sinyal',
+      bOn: 'Ponsel B: online', bOff: 'Ponsel B: offline', kUp: 'Broker sinyal: aktif', kDown: 'Broker sinyal: mati',
+      recoverO: 'Ponsel B kembali online', recoverB: 'Jalankan tarikan berikutnya', step: 'Langkah', of: 'dari', idle: 'Tekan "Tambah pengeluaran di ponsel A" untuk memulai.',
+    },
+    cap: {
+      c1: 'Ponsel A langsung menyimpan pengeluaran ke database lokalnya dan menaruh perubahan di outbox. Ini jalan tanpa sinyal.',
+      c2: 'Ponsel A mengirim perubahan ke Sync API lewat HTTPS.',
+      c3: 'Server mencatat perubahan dan, dalam transaksi yang sama, mengantrekan sebuah sinyal.',
+      c4: 'Sinyal dipublikasikan di topik ws/<workspace>/changed, dengan isi hanya {entity_type, server_seq}.',
+      c4x: 'Publikasi sinyal gagal dan hanya dicatat di log. Sinkronisasi tidak pernah terhalang.',
+      c5: 'Ponsel B terbuka, sudah masuk, dan tidak terkunci, jadi ia menerima isyarat.',
+      c5o: 'Ponsel B sedang offline, jadi ia tidak pernah melihat sinyalnya. Untuk sementara ia tertinggal.',
+      c5b: 'Tidak ada sinyal yang sampai ke ponsel B, jadi ia tertinggal sampai aplikasi dibuka lagi, tersambung kembali, atau tarikan berkala berikutnya. Realtime adalah optimasi, bukan syarat kebenaran data.',
+      c6: 'Ponsel B menjalankan satu siklus sinkron dan menarik perubahan lewat HTTPS, lalu menggabungkannya.',
+      c6o: 'Ponsel B online lagi. Saat ponsel kembali online, dibuka, atau pada jadwal berkala di latar belakang, ia menarik dan datanya menyatu.',
+      c6b: 'Tarikan berikutnya di ponsel B berjalan, saat aplikasi dibuka, tersambung kembali, atau berkala. Ia menarik perubahan lewat HTTPS dan menggabungkannya.',
+      c7: 'Kedua ponsel menampilkan pengeluaran yang sama.',
+    },
+    steps: 'Urutannya dalam kata-kata',
+    foot: 'Sinyal hanya membangunkan ponsel B; perubahannya selalu tiba lewat HTTPS.',
+  },
+}[lang]
+
+const wrap2 = (v: string) => (v.length > 16 ? v.split(/(?<=[:,]) /) : [v])
+const staticList = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'] as const
+
+const L = [
+  { cls: 'lv-wide', vb: '0 0 800 326',
+    A: { x: 10, y: 20, w: 190, h: 190 }, S: { x: 300, y: 20, w: 200, h: 130 }, K: { x: 300, y: 200, w: 200, h: 106 }, B: { x: 600, y: 20, w: 190, h: 190 },
+    push: { d: 'M202 85H298', lx: 250, ly: 72, la: 'middle' }, pull: { d: 'M598 85H502', lx: 550, ly: 72, la: 'middle' },
+    pub: { d: 'M400 152V198', lx: 410, ly: 180, la: 'start' }, sig: { d: 'M502 252H695V212', lx: 600, ly: 242, la: 'middle' }, x: { x: 695, y: 230 } },
+  { cls: 'lv-narrow', vb: '0 0 340 680',
+    A: { x: 10, y: 10, w: 320, h: 140 }, S: { x: 10, y: 200, w: 320, h: 112 }, K: { x: 10, y: 354, w: 286, h: 106 }, B: { x: 10, y: 532, w: 320, h: 140 },
+    push: { d: 'M100 152V198', lx: 112, ly: 180, la: 'start' }, pull: { d: 'M312 530V314', lx: 304, ly: 512, la: 'end' },
+    pub: { d: 'M100 314V352', lx: 112, ly: 338, la: 'start' }, sig: { d: 'M60 460V530', lx: 90, ly: 500, la: 'start' }, x: { x: 60, y: 495 } },
+]
+const json = JSON.stringify({ cap: D.cap, ui: D.ui })
+---
+
+<Figure caption={D.foot} label={D.label} class="sync">
+  <div class="sync-root" data-lv-sync data-cfg={json} data-bnet="online" data-broker="up" data-act="" data-saved data-committed data-pub data-hint data-pulled data-done data-anote="synced" data-bnote="sync" data-snote="commit">
+    {L.map((g) => (
+      <svg class={`${g.cls} sy`} viewBox={g.vb} role="img" aria-label={D.label} xmlns="http://www.w3.org/2000/svg">
+        <path d={g.push.d} class="lk lk-push" />
+        <path d={g.pull.d} class="lk lk-pull" />
+        <path d={g.pub.d} class="lk lk-pub" />
+        <path d={g.sig.d} class="lk lk-sig" />
+        <text x={g.push.lx} y={g.push.ly} text-anchor={g.push.la} class="lbl">{D.push}</text>
+        <text x={g.pull.lx} y={g.pull.ly} text-anchor={g.pull.la} class="lbl">{D.pull}</text>
+        <text x={g.pub.lx} y={g.pub.ly} text-anchor={g.pub.la} class="lbl">{D.publish}</text>
+        <text x={g.sig.lx} y={g.sig.ly} text-anchor={g.sig.la} class="lbl">{D.hint}</text>
+        <g class="xmark" transform={`translate(${g.x.x} ${g.x.y})`}><path d="M-9 -9L9 9M9 -9L-9 9" /></g>
+
+        <rect x={g.A.x} y={g.A.y} width={g.A.w} height={g.A.h} rx="22" class="dev" />
+        <text x={g.A.x + 16} y={g.A.y + 28} class="hd">{D.a}</text>
+        <text x={g.A.x + 16} y={g.A.y + 98} class="lbl empty">{D.empty}</text>
+        <g class="row row-a">
+          <rect x={g.A.x + 12} y={g.A.y + 62} width={g.A.w - 24} height="40" class="rowbg" />
+          <text x={g.A.x + 24} y={g.A.y + 87} class="rt">{D.item}</text>
+          <text x={g.A.x + g.A.w - 24} y={g.A.y + 87} text-anchor="end" class="rt">{D.amount}</text>
+        </g>
+        {Object.entries(D.an).map(([k, v]) => { const ls = wrap2(v); return <text x={g.A.x + 16} y={g.A.y + g.A.h - 14 - (ls.length - 1) * 18} class={`lbl note an-${k}`}>{ls.map((l, i) => <tspan x={g.A.x + 16} dy={i ? 18 : 0}>{l}</tspan>)}</text> })}
+
+        <rect x={g.S.x} y={g.S.y} width={g.S.w} height={g.S.h} class="srv" />
+        <text x={g.S.x + 16} y={g.S.y + 28} class="hd">{D.server}</text>
+        <text x={g.S.x + 16} y={g.S.y + 50} class="lbl">{D.serverSub}</text>
+        {Object.entries(D.sn).map(([k, v]) => { const ls = wrap2(v); return <text x={g.S.x + 16} y={g.S.y + g.S.h - 14 - (ls.length - 1) * 18} class={`lbl note sn-${k}`}>{ls.map((l, i) => <tspan x={g.S.x + 16} dy={i ? 18 : 0}>{l}</tspan>)}</text> })}
+
+        <rect x={g.K.x} y={g.K.y} width={g.K.w} height={g.K.h} class="brk" />
+        <text x={g.K.x + 16} y={g.K.y + 26} class="hd sm">{D.broker}</text>
+        <text x={g.K.x + 16} y={g.K.y + 48} class="lbl k-up">{D.up}</text>
+        <text x={g.K.x + 16} y={g.K.y + 48} class="lbl k-down">{D.down}</text>
+        <text x={g.K.x + 16} y={g.K.y + 72} class="mono pl">{D.topic}</text>
+        <text x={g.K.x + 16} y={g.K.y + 92} class="mono pl">{D.payload}</text>
+
+        <rect x={g.B.x} y={g.B.y} width={g.B.w} height={g.B.h} rx="22" class="dev dev-b" />
+        <text x={g.B.x + 16} y={g.B.y + 28} class="hd">{D.b}</text>
+        <text x={g.B.x + 16} y={g.B.y + 50} class="lbl b-on">{D.online}</text>
+        <text x={g.B.x + 16} y={g.B.y + 50} class="lbl b-off">{D.offline}</text>
+        <text x={g.B.x + 16} y={g.B.y + 98} class="lbl empty-b">{D.empty}</text>
+        <g class="row row-b">
+          <rect x={g.B.x + 12} y={g.B.y + 62} width={g.B.w - 24} height="40" class="rowbg" />
+          <text x={g.B.x + 24} y={g.B.y + 87} class="rt">{D.item}</text>
+          <text x={g.B.x + g.B.w - 24} y={g.B.y + 87} text-anchor="end" class="rt">{D.amount}</text>
+        </g>
+        {Object.entries(D.bn).map(([k, v]) => { const ls = wrap2(v); return <text x={g.B.x + 16} y={g.B.y + g.B.h - 14 - (ls.length - 1) * 18} class={`lbl note bn-${k}`}>{ls.map((l, i) => <tspan x={g.B.x + 16} dy={i ? 18 : 0}>{l}</tspan>)}</text> })}
+      </svg>
+    ))}
+
+    <div class="sync-ui" hidden>
+      <div class="sync-btns">
+        <button type="button" class="lv-btn primary" data-act-start>{D.ui.start}</button>
+        <button type="button" class="lv-btn" data-act-next>{D.ui.next}</button>
+        <button type="button" class="lv-btn" data-act-reset>{D.ui.reset}</button>
+      </div>
+      <div class="sync-btns" role="group" aria-label={D.ui.bGroup}>
+        <button type="button" class="lv-btn" data-b="online" aria-pressed="true">{D.ui.bOn}</button>
+        <button type="button" class="lv-btn" data-b="offline" aria-pressed="false">{D.ui.bOff}</button>
+      </div>
+      <div class="sync-btns" role="group" aria-label={D.ui.brGroup}>
+        <button type="button" class="lv-btn" data-k="up" aria-pressed="true">{D.ui.kUp}</button>
+        <button type="button" class="lv-btn" data-k="down" aria-pressed="false">{D.ui.kDown}</button>
+      </div>
+      <p class="sync-status" role="status" aria-live="polite" data-status></p>
+    </div>
+
+    <div class="sync-list">
+      <p class="sync-lh">{D.steps}</p>
+      <ol>{staticList.map((k) => <li>{D.cap[k]}</li>)}</ol>
+    </div>
+  </div>
+</Figure>
+
+<style is:global>
+  .sync .sy .dev { fill: var(--lv-parch); stroke: var(--lv-teal); stroke-width: 2.5; }
+  .sync .sy .srv { fill: var(--lv-bg2); stroke: var(--lv-line); stroke-width: 2.5; }
+  .sync .sy .brk { fill: var(--lv-bg); stroke: var(--lv-signal); stroke-width: 2; stroke-dasharray: 6 4; }
+  .sync .sy .hd { font: 700 19px var(--font-display, system-ui, sans-serif); }
+  .sync .sy .hd.sm { font-size: 15px; }
+  .sync .sy .lbl { font-size: 14.5px; fill: var(--lv-mute); }
+  .sync .sy .rt { font-size: 16px; font-weight: 600; }
+  .sync .sy .pl { font-size: 12.5px; }
+  .sync .sy .rowbg { fill: var(--lv-bg); stroke: var(--lv-teal); stroke-width: 1.5; }
+  .sync .sy .lk { fill: none; stroke: var(--lv-line); stroke-width: 3; opacity: 0.7; transition: stroke 0.25s, opacity 0.25s; }
+  .sync .sy .lk-sig, .sync .sy .lk-pub { stroke-dasharray: 6 6; stroke-width: 2.5; }
+  .sync .sy .note { opacity: 0; font-weight: 600; fill: var(--lv-ink); }
+  .sync .sy .xmark { opacity: 0; stroke: var(--lv-warn); stroke-width: 4; stroke-linecap: round; }
+  .sync .sy .row, .sync .sy .empty, .sync .sy .empty-b, .sync .sy .pl, .sync .sy .k-down, .sync .sy .b-off { opacity: 0; }
+  .sync .sy .empty, .sync .sy .empty-b, .sync .sy .b-on, .sync .sy .k-up { opacity: 1; }
+  .sync .sy text, .sync .sy .row { transition: opacity 0.25s; }
+
+  .sync [data-saved] .row-a, .sync [data-pulled] .row-b { opacity: 1; }
+  .sync [data-saved] .empty, .sync [data-pulled] .empty-b { opacity: 0; }
+  .sync [data-done] .rowbg { fill: var(--lv-teal-soft); stroke-width: 2.5; }
+  .sync [data-pub] .pl, .sync [data-fail] .pl { opacity: 1; }
+  .sync [data-fail] .pl { opacity: 0.4; text-decoration: line-through; }
+  .sync [data-bnet='offline'] .b-on, .sync [data-broker='down'] .k-up { opacity: 0; }
+  .sync [data-bnet='offline'] .b-off, .sync [data-broker='down'] .k-down { opacity: 1; fill: var(--lv-warn); font-weight: 700; }
+  .sync [data-bnet='offline'] .dev-b { stroke-dasharray: 7 5; stroke: var(--lv-line); }
+  .sync [data-miss] .xmark { opacity: 1; }
+  .sync [data-anote='outbox'] .an-outbox, .sync [data-anote='synced'] .an-synced,
+  .sync [data-snote='commit'] .sn-commit, .sync [data-snote='logged'] .sn-logged { opacity: 1; }
+  .sync [data-snote='logged'] .sn-logged { fill: var(--lv-warn); }
+  .sync [data-bnote='hint'] .bn-hint, .sync [data-bnote='pull'] .bn-pull, .sync [data-bnote='behind'] .bn-behind,
+  .sync [data-bnote='reconnect'] .bn-reconnect, .sync [data-bnote='sync'] .bn-sync { opacity: 1; }
+  .sync [data-bnote='behind'] .bn-behind { fill: var(--lv-warn); }
+  .sync [data-act='push'] .lk-push, .sync [data-act='pull'] .lk-pull, .sync [data-act='commit'] .lk-pub,
+  .sync [data-act='pub'] .lk-pub, .sync [data-act='pub'] .lk-sig, .sync [data-act='hint'] .lk-sig { stroke: var(--lv-link); opacity: 1; stroke-width: 5; }
+  .sync [data-act='pub'][data-fail] .lk-pub { stroke: var(--lv-warn); }
+  .sync [data-act='pub'][data-fail] .lk-sig { stroke: var(--lv-line); opacity: 0.7; stroke-width: 2.5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sync [data-act='push'] .lk-push, .sync [data-act='pull'] .lk-pull { stroke-dasharray: 10 6; }
+    .sync [data-act='push'] .lk-push, .sync [data-act='pull'] .lk-pull, .sync [data-act='pub'] .lk-pub,
+    .sync [data-act='commit'] .lk-pub, .sync [data-act='pub'] .lk-sig, .sync [data-act='hint'] .lk-sig { animation: sy-flow 0.8s linear infinite; }
+    @keyframes sy-flow { to { stroke-dashoffset: -16; } }
+  }
+
+  .sync .sync-ui { margin-top: 1rem; display: grid; gap: 0.6rem; }
+  .sync .sync-ui[hidden] { display: none; }
+  .sync .sync-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.5rem; }
+  .sync .sync-status { margin: 0.25rem 0 0; min-height: 6.5em; font-size: 0.95rem; line-height: 1.5; color: var(--lv-ink); }
+  .sync .sync-status b { font: 700 0.78rem var(--font-mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lv-teal-ink); margin-right: 0.5rem; }
+  .sync .sync-list { margin-top: 1rem; font-size: 0.95rem; color: var(--lv-mute); }
+  .sync .sync-list .sync-lh { margin: 0 0 0.4rem; font-weight: 600; color: var(--lv-ink); }
+  .sync .sync-list ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.3rem; }
+  .sync [data-enhanced] .sync-list { display: none; }
+</style>
+
+<script>
+  type Flags = Record<string, any>
+  const FLAGS = ['saved', 'committed', 'pub', 'fail', 'hint', 'miss', 'pulled', 'done']
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  function upgrade(root: HTMLElement) {
+    const { cap, ui } = JSON.parse(root.dataset.cfg!)
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!
+    const status = q('[data-status]')
+    const nextBtn = q<HTMLButtonElement>('[data-act-next]')
+    let offline = false, down = false, pos = 0, seq: string[] = [], timer = 0
+
+    const say = (label: string, text: string) => {
+      const b = document.createElement('b')
+      b.textContent = label
+      status.replaceChildren(b, text)
+    }
+    const s1: Flags = { saved: 1, a: 'outbox', act: '' }
+    const s3: Flags = { ...s1, committed: 1, a: 'synced', s: 'commit', act: 'commit' }
+    const s4: Flags = { ...s3, pub: 1, act: 'pub' }
+    const s4x: Flags = { ...s3, fail: 1, s: 'logged', act: 'pub' }
+    const flagsFor = (key: string): Flags => {
+      const miss: Flags = { ...(down ? s4x : s4), miss: 1, b: 'behind', act: '' }
+      const hit: Flags = { ...s4, hint: 1, b: 'hint', act: 'hint' }
+      const pre = offline || down ? miss : hit
+      const pulled = { ...pre, miss: 0, pulled: 1, act: 'pull' }
+      switch (key) {
+        case 'c1': return s1
+        case 'c2': return { ...s1, act: 'push' }
+        case 'c3': return s3
+        case 'c4': return s4
+        case 'c4x': return s4x
+        case 'c5': return hit
+        case 'c5o': case 'c5b': return miss
+        case 'c6o': return { ...pulled, b: 'reconnect' }
+        case 'c6': case 'c6b': return { ...pulled, b: 'pull' }
+        default: return { ...pulled, done: 1, b: 'sync', a: 'synced', act: '' }
+      }
+    }
+    const build = () => [
+      'c1', 'c2', 'c3', down ? 'c4x' : 'c4',
+      offline ? 'c5o' : down ? 'c5b' : 'c5',
+      offline ? 'c6o' : down ? 'c6b' : 'c6', 'c7',
+    ]
+    const apply = (f: Flags) => {
+      FLAGS.forEach((k) => root.toggleAttribute('data-' + k, !!f[k]))
+      root.dataset.act = f.act || ''
+      root.dataset.anote = f.a || ''
+      root.dataset.bnote = f.b || ''
+      root.dataset.snote = f.s || ''
+    }
+    const setPressed = () => {
+      root.querySelectorAll<HTMLElement>('[data-b]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.b === 'offline') === offline)))
+      root.querySelectorAll<HTMLElement>('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.k === 'down') === down)))
+      root.dataset.bnet = offline ? 'offline' : 'online'
+      root.dataset.broker = down ? 'down' : 'up'
+    }
+    const stalled = () => pos === 5 && seq[4] !== 'c5'
+    const labelNext = () => {
+      nextBtn.textContent = stalled() ? (seq[4] === 'c5o' ? ui.recoverO : ui.recoverB) : ui.next
+      nextBtn.disabled = pos === 0 || pos >= 7
+    }
+    const show = (i: number) => {
+      pos = i
+      const key = seq[i - 1]
+      apply(flagsFor(key))
+      if (key === 'c6o') { offline = false; setPressed() }
+      say(`${ui.step} ${i} ${ui.of} 7`, cap[key])
+      labelNext()
+    }
+    const stop = () => clearTimeout(timer)
+    const advance = (auto: boolean) => {
+      if (pos >= 7) return
+      show(pos + 1)
+      if (auto && pos < 7 && !stalled()) timer = window.setTimeout(() => advance(true), 2600)
+    }
+    const idle = () => {
+      stop(); pos = 0; setPressed(); apply({})
+      status.textContent = ui.idle
+      labelNext()
+    }
+    const start = () => { stop(); seq = build(); pos = 0; advance(!reduced()) }
+    q('[data-act-start]').addEventListener('click', start)
+    q('[data-act-reset]').addEventListener('click', idle)
+    nextBtn.addEventListener('click', () => { stop(); const was = stalled(); advance(was && !reduced()) })
+    root.querySelectorAll<HTMLElement>('[data-b]').forEach((b) => b.addEventListener('click', () => { offline = b.dataset.b === 'offline'; idle() }))
+    root.querySelectorAll<HTMLElement>('[data-k]').forEach((b) => b.addEventListener('click', () => { down = b.dataset.k === 'down'; idle() }))
+
+    q('.sync-ui').hidden = false
+    root.dataset.enhanced = ''
+    seq = build()
+    if (reduced()) show(7)
+    else { apply({}); start() }
+  }
+
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); upgrade(e.target as HTMLElement) }
+  }, { threshold: 0.35 })
+  document.querySelectorAll<HTMLElement>('[data-lv-sync]').forEach((el) => io.observe(el))
+</script>

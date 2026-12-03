@@ -1,0 +1,106 @@
+---
+import Figure from './Figure.astro'
+interface Props { lang: 'id' | 'en' }
+const { lang } = Astro.props
+
+const D = {
+  en: {
+    label: 'Architecture diagram: the Flutter app and the Go backend exchange data over HTTPS; an MQTT broker only carries a hint.',
+    phone: 'Flutter app', db: ['Local database', '(encrypted, SQLCipher)'], outbox: ['Outbox', '(changes waiting to be sent)'],
+    server: 'Go backend', api: ['Sync API', '(push / pull)'], pg: ['Postgres:', 'append-only change log'],
+    data: ['Data path:', 'HTTPS push and pull,', 'per entity'], dataN: ['Data path:', 'HTTPS push', 'and pull,', 'per entity'],
+    broker: 'MQTT broker', sig: ["Signal: 'something changed,", "pull now'. No financial data."], sigN: ["Signal: 'something", "changed, pull now'.", 'No financial', 'data.'],
+    cap: 'MQTT only carries a hint. The data itself always travels the HTTP path.',
+  },
+  id: {
+    label: 'Diagram arsitektur: aplikasi Flutter dan backend Go bertukar data lewat HTTPS; broker MQTT hanya membawa isyarat.',
+    phone: 'Aplikasi Flutter', db: ['Database lokal', '(terenkripsi, SQLCipher)'], outbox: ['Outbox', '(perubahan menunggu dikirim)'],
+    server: 'Backend Go', api: ['Sync API', '(push / pull)'], pg: ['Postgres:', 'log perubahan append-only'],
+    data: ['Jalur data:', 'HTTPS push dan pull,', 'per entitas'], dataN: ['Jalur data:', 'HTTPS push', 'dan pull,', 'per entitas'],
+    broker: 'Broker MQTT', sig: ["Sinyal: 'ada yang berubah,", "tarik sekarang'. Tanpa data keuangan."], sigN: ["Sinyal: 'ada yang", "berubah, tarik", "sekarang'. Tanpa", 'data keuangan.'],
+    cap: 'MQTT hanya membawa isyarat. Datanya selalu lewat jalur HTTP.',
+  },
+}[lang]
+
+const lines = (a: string[], x: number, y: number, lh = 18) =>
+  a.map((s, i) => ({ s, x, y: y + i * lh }))
+---
+
+<Figure caption={D.cap} label={D.label}>
+  <!-- wide layout -->
+  <svg class="lv-wide arch" viewBox="0 0 800 500" role="img" aria-label={D.label} xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id={`a-data-w-${lang}`} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" class="m-data" /></marker>
+      <marker id={`a-sig-w-${lang}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9Z" class="m-sig" /></marker>
+    </defs>
+    <rect x="10" y="30" width="260" height="310" rx="30" class="box-app" />
+    <text x="140" y="64" text-anchor="middle" class="title">{D.phone}</text>
+    <rect x="26" y="90" width="228" height="86" class="inner" />
+    <rect x="26" y="200" width="228" height="86" class="inner" />
+    {lines(D.db, 140, 126).map((l, i) => <text x={l.x} y={l.y} text-anchor="middle" class={i ? 'sub' : 'strong'}>{l.s}</text>)}
+    {lines(D.outbox, 140, 236).map((l, i) => <text x={l.x} y={l.y} text-anchor="middle" class={i ? 'sub' : 'strong'}>{l.s}</text>)}
+
+    <rect x="530" y="30" width="260" height="310" class="box-srv" />
+    <text x="660" y="64" text-anchor="middle" class="title">{D.server}</text>
+    <rect x="546" y="90" width="228" height="86" class="inner" />
+    <rect x="546" y="200" width="228" height="86" class="inner" />
+    {lines(D.pg, 660, 126).map((l, i) => <text x={l.x} y={l.y} text-anchor="middle" class={i ? 'sub' : 'strong'}>{l.s}</text>)}
+    {lines(D.api, 660, 236).map((l, i) => <text x={l.x} y={l.y} text-anchor="middle" class={i ? 'sub' : 'strong'}>{l.s}</text>)}
+
+    <path d="M254 243H546" class="data" marker-start={`url(#a-data-w-${lang})`} marker-end={`url(#a-data-w-${lang})`} />
+    {lines(D.data, 400, 150, 20).map((l, i) => <text x={l.x} y={l.y} text-anchor="middle" class={i ? 'sub' : 'strong'}>{l.s}</text>)}
+
+    <path d="M660 340V402H474" class="sig" marker-end={`url(#a-sig-w-${lang})`} />
+    <path d="M326 402H140V344" class="sig" marker-end={`url(#a-sig-w-${lang})`} />
+    <rect x="326" y="378" width="148" height="48" class="inner" />
+    <text x="400" y="408" text-anchor="middle" class="strong">{D.broker}</text>
+    {lines(D.sig, 400, 456).map((l) => <text x={l.x} y={l.y} text-anchor="middle" class="sub">{l.s}</text>)}
+  </svg>
+
+  <!-- narrow layout -->
+  <svg class="lv-narrow arch" viewBox="0 0 340 520" role="img" aria-label={D.label} xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id={`a-data-n-${lang}`} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" class="m-data" /></marker>
+      <marker id={`a-sig-n-${lang}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9Z" class="m-sig" /></marker>
+    </defs>
+    <rect x="6" y="6" width="328" height="164" rx="22" class="box-app" />
+    <text x="170" y="32" text-anchor="middle" class="title">{D.phone}</text>
+    <rect x="20" y="44" width="300" height="56" class="inner" />
+    <rect x="20" y="108" width="300" height="56" class="inner" />
+    {lines(D.db, 170, 68, 17).map((l, i) => <text x={l.x} y={l.y} text-anchor="middle" class={i ? 'sub' : 'strong'}>{l.s}</text>)}
+    {lines(D.outbox, 170, 132, 17).map((l, i) => <text x={l.x} y={l.y} text-anchor="middle" class={i ? 'sub' : 'strong'}>{l.s}</text>)}
+
+    <rect x="6" y="350" width="328" height="164" class="box-srv" />
+    <text x="170" y="376" text-anchor="middle" class="title">{D.server}</text>
+    <rect x="20" y="388" width="300" height="56" class="inner" />
+    <rect x="20" y="452" width="300" height="56" class="inner" />
+    {lines(D.api, 170, 412, 17).map((l, i) => <text x={l.x} y={l.y} text-anchor="middle" class={i ? 'sub' : 'strong'}>{l.s}</text>)}
+    {lines(D.pg, 170, 476, 17).map((l, i) => <text x={l.x} y={l.y} text-anchor="middle" class={i ? 'sub' : 'strong'}>{l.s}</text>)}
+
+    <path d="M52 170V388" class="data" marker-start={`url(#a-data-n-${lang})`} marker-end={`url(#a-data-n-${lang})`} />
+    {lines(D.dataN, 70, 230, 17).map((l, i) => <text x={l.x} y={l.y} text-anchor="start" class={i ? 'sub' : 'strong'}>{l.s}</text>)}
+
+    <path d="M318 350V262" class="sig" />
+    <path d="M318 214V174" class="sig" marker-end={`url(#a-sig-n-${lang})`} />
+    <rect x="190" y="214" width="146" height="48" class="inner" />
+    <text x="263" y="243" text-anchor="middle" class="strong">{D.broker}</text>
+    {lines(D.sigN, 306, 284, 16).map((l) => <text x={l.x} y={l.y} text-anchor="end" class="sub">{l.s}</text>)}
+  </svg>
+</Figure>
+
+<style is:global>
+  .lv-fig svg.arch .box-app { fill: var(--lv-parch); stroke: var(--lv-teal); stroke-width: 2.5; }
+  .lv-fig svg.arch .box-srv { fill: var(--lv-bg2); stroke: var(--lv-line); stroke-width: 2.5; }
+  .lv-fig svg.arch .inner { fill: var(--lv-bg); stroke: var(--lv-line); stroke-width: 1.5; }
+  .lv-fig svg.arch .title { font-size: 17px; font-weight: 700; font-family: var(--font-display, system-ui, sans-serif); }
+  .lv-fig svg.arch .strong { font-size: 15px; font-weight: 600; }
+  .lv-fig svg.arch .sub { font-size: 14px; fill: var(--lv-mute); }
+  .lv-fig svg.arch .data { stroke: var(--lv-link); stroke-width: 6; fill: none; }
+  .lv-fig svg.arch .m-data { fill: var(--lv-link); }
+  .lv-fig svg.arch .sig { stroke: var(--lv-signal); stroke-width: 2; stroke-dasharray: 6 6; fill: none; }
+  .lv-fig svg.arch .m-sig { fill: var(--lv-signal); }
+  @container (max-width: 639px) {
+    .lv-fig svg.arch .strong { font-size: 14px; }
+    .lv-fig svg.arch .sub { font-size: 13px; }
+  }
+</style>
