@@ -2,6 +2,22 @@
 
 All notable releases of banuacoder.com are recorded here. Generated automatically by `release-finalize.yml`.
 
+## v1.15.0 — 2026-12-03
+
+### 📝 Docs
+
+- docs(blog): say Pinisi has shipped, drop the proof-of-concept wording (24e8f40)
+
+### 🧹 Chore
+
+- chore: bump version to 1.15.0 (06e5e5f)
+
+### 📌 Other
+
+- Merge pull request #50 from banua-coder/fix/pinisi-shipped-wording (6d2e827)
+
+
+
 ## v1.14.0 — 2026-12-03
 
 ### ✨ Features
