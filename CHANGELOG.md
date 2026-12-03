@@ -2,6 +2,51 @@
 
 All notable releases of banuacoder.com are recorded here. Generated automatically by `release-finalize.yml`.
 
+## v1.14.0 — 2026-12-03
+
+### ✨ Features
+
+- feat(seo): link the company site to Archipelago (footer, home promo, case study) (acab745)
+- feat(blog): Lumbung article visuals (architecture, sync demo, size chart, Archipelago map, one-shot cards) and covers (1f4c7de)
+- feat(blog): sync merge demo, blackbox as a development tool in the Archipelago map, size chart labels (b4cdcbb)
+- feat(blog): click-to-load YouTube facade and the Pinisi video in the technical article (f8e9447)
+- feat(footer): add Lumbung to the products list (a970799)
+- feat(og): build-time 1080x1920 story image per blog post (8ed0314)
+- feat(blog): share-as-story button on articles (d46c755)
+- feat(blog): share-as-story button in the article header, one script for every story button (1a81a51)
+
+### 🐛 Bug Fixes
+
+- fix(seo): redirect legacy /pricing to the estimator (Search Console 5xx/404) (ffd92d3)
+- fix(seo): redirect /work/ to /portfolio/ (was 403 in Search Console) (657a625)
+- fix(og): keep the story meta on two fixed lines so it never collides with the call to action (61e2193)
+- fix(og): story label says ARTICLE or ARTIKEL and the 04 watermark becomes the BC monogram arc (743276f)
+- fix(blog): keep the video thumbnail until the player has loaded, then cross-fade (ea6150b)
+
+### 📝 Docs
+
+- docs(blog): mark pinisi receipt reader as live in production since 0.5.0 (6e875b1)
+
+### 🧹 Chore
+
+- chore: bump dev version to 1.14.0 (620425e)
+
+### 📌 Other
+
+- Merge pull request #45 from banua-coder/chore/back-merge-v1.13.0 (252c0b4)
+- Merge pull request #44 from banua-coder/chore/bump-dev-version-v1.14.0 (61c6340)
+- content(blog): Lumbung announcement and technical article, id and en (drafts) (9d389d0)
+- content(portfolio): Lumbung is live, add Google Play link and article links (b15823e)
+- content(blog): use measured size cuts, correct the category fix release status, drop the phone model (b8ec060)
+- content(blog): correct the size cut numbers (images 241 KB, timezone net 118 KB) (7ec7444)
+- content(blog): present-tense Lumbung wording, blackbox as a dev tool, merge section (fa35ad3)
+- Merge feat/story-share into feat/lumbung-articles (local preview) (9f16e25)
+- content(blog): publish the Lumbung announcement and technical article (64d18cf)
+- content(blog): say Pinisi is used in Lumbung 0.5.0 for the receipt reader (43e549f)
+- Merge pull request #46 from banua-coder/feat/lumbung-articles (6894dc3)
+
+
+
 ## v1.13.0 — 2026-10-30
 
 ### ✨ Features
