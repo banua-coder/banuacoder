@@ -1,0 +1,72 @@
+{
+  "schema": "ui-studio/flow",
+  "version": 0,
+  "id": "flow_cleo",
+  "name": "Cleo Membership",
+  "kit": {
+    "id": "cleo_membership",
+    "registryVersion": "1.0.0"
+  },
+  "entry": "card",
+  "variants": {
+    "devices": [
+      "android_compact",
+      "android_medium",
+      "ios_6_1"
+    ],
+    "locales": [
+      "id"
+    ],
+    "textScales": [
+      1.0,
+      1.3,
+      2.0
+    ],
+    "themes": [
+      "light"
+    ],
+    "rtl": false
+  },
+  "checks": {},
+  "strings": {},
+  "assets": {},
+  "state": {},
+  "screens": [
+    {
+      "id": "card",
+      "name": "Kartu",
+      "kind": "page",
+      "route": "/card",
+      "root": {
+        "id": "n_card",
+        "component": "CleoKartu",
+        "props": {},
+        "slots": {}
+      }
+    },
+    {
+      "id": "reward",
+      "name": "Hadiah",
+      "kind": "page",
+      "route": "/reward",
+      "root": {
+        "id": "n_reward",
+        "component": "CleoHadiah",
+        "props": {},
+        "slots": {}
+      }
+    },
+    {
+      "id": "history",
+      "name": "Riwayat",
+      "kind": "page",
+      "route": "/history",
+      "root": {
+        "id": "n_history",
+        "component": "CleoRiwayat",
+        "props": {},
+        "slots": {}
+      }
+    }
+  ]
+}
