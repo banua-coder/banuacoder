@@ -367,7 +367,7 @@ selectable: true
     </div>
     <div class="col-span-5 pl-5 hairline-l flex flex-col justify-between">
       <div>
-        <img src="/assets/founder/ryan.webp" alt="Ryan, pendiri Banua Coder" class="w-full object-cover" style="height:280px;object-position:50% 34%"/>
+        <img src="/assets/founder/ryan-v2.webp" alt="Ryan, pendiri Banua Coder" class="w-full object-cover" style="height:280px;object-position:50% 34%"/>
       </div>
       <div class="p-3 bg-white border border-[#060B2E]/15 mt-2">
         <div class="folio signal">PRODUK YANG KAMI KEMBANGKAN</div>
