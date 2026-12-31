@@ -756,13 +756,15 @@ selectable: true
     </div>
     <div class="col-span-5 pl-5 hairline-l flex flex-col justify-between">
       <div>
-        <img src="/assets/founder/ryan.webp" alt="Ryan, pendiri Banua Coder" class="w-full object-cover" style="height:300px;object-position:50% 34%"/>
+        <img src="/assets/founder/ryan.webp" alt="Ryan, pendiri Banua Coder" class="w-full object-cover" style="height:280px;object-position:50% 34%"/>
       </div>
       <div class="p-3 bg-white border border-[#060B2E]/15 mt-2">
-        <div class="folio signal">INISIATIF REKAYASA</div>
-        <div class="text-[11.5px] font-bold text-[#060B2E] mt-1">Pencipta Archipelago CLI &amp; Bricks</div>
-        <div class="text-[10px] mute mt-0.5 leading-snug">
-          Starter kit monorepo Flutter berlisensi (76 brick modular: 50 gratis, 20 Pro, 6 Enterprise) serta kontributor paket open-source Flutter di pub.dev.
+        <div class="folio signal">PRODUK YANG KAMI KEMBANGKAN</div>
+        <div class="text-[11px] mute mt-1.5 leading-snug">
+          <a class="font-bold text-[#0B1FD0] underline" href="https://cektrans.banuacoder.com" target="_blank" rel="noopener">CekTrans</a> membantu penumpang Trans Palu dan Trans Donggala melihat posisi bus dan perkiraan waktu tiba langsung dari browser.
+        </div>
+        <div class="text-[11px] mute mt-1.5 leading-snug">
+          <strong class="text-[#060B2E]">Archipelago</strong> membantu developer memulai proyek Flutter dengan CLI dan template siap pakai.
         </div>
       </div>
     </div>

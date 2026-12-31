@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets'
+import buses from '../../content/portfolio/cektrans/screenshots/screenshot-2.webp'
+import work from '../../content/portfolio/sikerja/screenshots/screenshot-home.webp'
+import publicInfo from '../../content/portfolio/pico-sulteng/screenshots/screenshot-1.webp'
+import attendance from '../../content/portfolio/siap-donggala/screenshots/screenshot-1.webp'
+
+const en = Astro.props.locale === 'en'
+const projects = [
+  ['cektrans', 'CekTrans', buses, en ? 'Trans Palu and Trans Donggala bus map' : 'Peta bus Trans Palu dan Trans Donggala'],
+  ['sikerja', 'Sikerja', work, en ? 'Employee dashboard' : 'Beranda pegawai'],
+  ['pico-sulteng', 'PICO Sulteng', publicInfo, en ? 'Public information' : 'Informasi publik'],
+  ['siap-donggala', 'Siap Donggala', attendance, en ? 'Attendance dashboard' : 'Beranda presensi'],
+] as const
+---
+<project-carousel role="region" aria-label={en ? 'Featured apps' : 'Aplikasi pilihan'}>
+  <div class="stage">
+    {projects.map(([slug,name,src,alt],i) => (
+      <a hidden={i!==0} href={(en?'/en':'')+'/portfolio/'+slug+'/'} aria-label={name+' · '+alt}>
+        <Image src={src} alt={alt} width={480} loading={i===0?'eager':'lazy'} draggable="false" class:list={[i===0 && 'bus']} />
+        <span>{name} ↗</span>
+      </a>
+    ))}
+  </div>
+  <div class="controls">
+    <button aria-label={en?'Previous project':'Proyek sebelumnya'}>←</button>
+    <span class="folio" aria-live="off">01 / 04</span>
+    <button aria-label={en?'Next project':'Proyek berikutnya'}>→</button>
+    <button data-toggle data-play={en?'Play':'Putar'} data-pause={en?'Pause':'Jeda'}>{en?'Play':'Putar'}</button>
+  </div>
+</project-carousel>
+<style>
+  project-carousel{display:block;min-width:0;text-align:center;touch-action:pan-y pinch-zoom}
+  .stage a:not([hidden]){display:grid;justify-items:center;gap:1rem;font-weight:600;animation:enter .32s ease-out}
+  .stage a:hover span{text-decoration:underline;text-underline-offset:5px}
+  .stage img{height:clamp(290px,46svh,460px);max-width:100%;width:auto;object-fit:contain}
+  .stage .bus{border:5px solid #10152c;border-radius:1.7rem}
+  .controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 0;border-top:1px solid #ffffff55;width:fit-content}
+  button{min-width:44px;height:44px;font-size:24px;cursor:pointer;color:inherit}
+  button:hover,button:focus-visible{color:var(--color-bnc-accent)}
+  [data-toggle]{font:inherit;font-size:14px}
+  @keyframes enter{from{opacity:0;transform:translateX(9px)}}
+  @media(prefers-reduced-motion:reduce){.stage a:not([hidden]){animation:none}}
+</style>
+<script>
+  class ProjectCarousel extends HTMLElement {
+    private timer?: number
+    private observer?: IntersectionObserver
+    private listeners = new AbortController()
+    connectedCallback(){
+      const slides = [...this.querySelectorAll('a')]
+      const [prev,next,toggle] = this.querySelectorAll('button')
+      const count = this.querySelector('.controls span')!
+      const motion = matchMedia('(prefers-reduced-motion: reduce)')
+      let playing = !motion.matches
+      let visible = false
+      let hovering = false
+      let index = 0
+      const show = (step:number) => {
+        index = (index + step + slides.length) % slides.length
+        slides.forEach((slide,i)=>slide.hidden = i!==index)
+        count.textContent = [index+1,slides.length].map(n=>String(n).padStart(2,'0')).join(' / ')
+      }
+      const sync = () => {
+        clearInterval(this.timer)
+        toggle.textContent = (playing ? toggle.dataset.pause : toggle.dataset.play)!
+        count.setAttribute('aria-live',playing?'off':'polite')
+        if(playing && visible && !hovering && !document.hidden) this.timer = window.setInterval(()=>show(1),5500)
+      }
+      const manual = (step:number) => { playing=false; sync(); show(step) }
+      prev.onclick = ()=>manual(-1)
+      next.onclick = ()=>manual(1)
+      toggle.onclick = ()=>{playing=!playing;sync()}
+      this.onkeydown = e=>{
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+          e.preventDefault()
+          manual(e.key==='ArrowRight'?1:-1)
+          if(e.target instanceof HTMLAnchorElement) slides[index].focus({preventScroll:true})
+        }
+      }
+      const options = {signal:this.listeners.signal}
+      this.addEventListener('focusin',e=>{
+        if(e.target!==toggle){playing=false;sync()}
+      },options)
+      this.onmouseenter = ()=>{hovering=true;sync()}
+      this.onmouseleave = ()=>{hovering=false;sync()}
+      let start = 0
+      this.ontouchstart = e=>{start=e.touches[0].clientX}
+      this.ontouchend = e=>{
+        const diff = start - e.changedTouches[0].clientX
+        if(Math.abs(diff)>50) manual(Math.sign(diff))
+      }
+      this.observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()})
+      this.observer.observe(this)
+      document.addEventListener('visibilitychange',sync,options)
+      motion.addEventListener('change',()=>{playing=false;sync()},options)
+      sync()
+    }
+    disconnectedCallback(){
+      clearInterval(this.timer)
+      this.observer?.disconnect()
+      this.listeners.abort()
+    }
+  }
+  customElements.define('project-carousel',ProjectCarousel)
+</script>
