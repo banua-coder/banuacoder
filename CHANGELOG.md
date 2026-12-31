@@ -2,6 +2,18 @@
 
 All notable releases of banuacoder.com are recorded here. Generated automatically by `release-finalize.yml`.
 
+## v1.16.2 — 2026-12-31
+
+### ✨ Features
+
+- feat(bapenda): add dedicated Bukti Lunas QR gap slide and dynamic deck slide count (0c1fcce)
+
+### 🧹 Chore
+
+- chore: bump version to 1.16.2 (7f88fd9)
+
+
+
 ## v1.16.1 — 2026-12-31
 
 ### 🐛 Bug Fixes
