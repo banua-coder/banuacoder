@@ -1,0 +1,156 @@
+{
+  "schema": "ui-studio/flow",
+  "version": 0,
+  "id": "flow_cleo",
+  "name": "Cleo Membership",
+  "kit": {
+    "id": "cleo_membership",
+    "registryVersion": "1.0.0"
+  },
+  "entry": "home",
+  "variants": {
+    "devices": [
+      "android_compact",
+      "android_medium",
+      "ios_6_1"
+    ],
+    "locales": [
+      "id"
+    ],
+    "textScales": [
+      1.0,
+      1.3,
+      2.0
+    ],
+    "themes": [
+      "light"
+    ],
+    "rtl": false
+  },
+  "checks": {},
+  "strings": {},
+  "assets": {},
+  "state": {},
+  "screens": [
+    {
+      "id": "home",
+      "name": "Home",
+      "kind": "page",
+      "route": "/home",
+      "root": {
+        "id": "n_home",
+        "component": "CleoHome",
+        "props": {},
+        "slots": {}
+      }
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "kind": "page",
+      "route": "/card",
+      "root": {
+        "id": "n_card",
+        "component": "CleoCard",
+        "props": {},
+        "slots": {}
+      }
+    },
+    {
+      "id": "reward",
+      "name": "Reward",
+      "kind": "page",
+      "route": "/reward",
+      "root": {
+        "id": "n_reward",
+        "component": "CleoReward",
+        "props": {},
+        "slots": {}
+      }
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "kind": "page",
+      "route": "/history",
+      "root": {
+        "id": "n_history",
+        "component": "CleoHistory",
+        "props": {},
+        "slots": {}
+      }
+    },
+    {
+      "id": "account",
+      "name": "Account",
+      "kind": "page",
+      "route": "/account",
+      "root": {
+        "id": "n_account",
+        "component": "CleoAccount",
+        "props": {},
+        "slots": {}
+      }
+    },
+    {
+      "id": "promo",
+      "name": "Promo",
+      "kind": "page",
+      "route": "/promo",
+      "root": {
+        "id": "n_promo",
+        "component": "CleoPromo",
+        "props": {},
+        "slots": {}
+      }
+    },
+    {
+      "id": "store",
+      "name": "Store",
+      "kind": "page",
+      "route": "/store",
+      "root": {
+        "id": "n_store",
+        "component": "CleoStore",
+        "props": {},
+        "slots": {}
+      }
+    },
+    {
+      "id": "inbox",
+      "name": "Inbox",
+      "kind": "page",
+      "route": "/inbox",
+      "root": {
+        "id": "n_inbox",
+        "component": "CleoInbox",
+        "props": {},
+        "slots": {}
+      }
+    },
+    {
+      "id": "confirm",
+      "name": "Confirm",
+      "kind": "page",
+      "route": "/confirm",
+      "root": {
+        "id": "n_confirm",
+        "component": "CleoConfirm",
+        "props": {},
+        "slots": {}
+      }
+    },
+    {
+      "id": "success",
+      "name": "Success",
+      "kind": "page",
+      "route": "/success",
+      "root": {
+        "id": "n_success",
+        "component": "CleoSuccess",
+        "props": {},
+        "slots": {}
+      }
+    }
+  ]
+}

@@ -53,13 +53,13 @@ const isFull = variant === 'full'
 >
   <!-- Photo -->
   {photoSrc ? (
-    <div class:list={['shrink-0', isFull ? 'w-48 md:w-64' : 'w-28 sm:w-36']}>
+    <div class:list={['shrink-0', isFull ? 'w-48 md:w-64' : 'w-48 sm:w-44 xl:w-56']}>
       <Image
         src={photoSrc}
         alt={`${name}, ${role}`}
-        width={isFull ? 256 : 144}
-        height={isFull ? 320 : 180}
-        class="w-full h-auto object-cover grayscale"
+        width={512}
+        height={640}
+        class="w-full h-auto object-cover"
         loading="lazy"
       />
     </div>

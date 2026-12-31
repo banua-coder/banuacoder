@@ -1,0 +1,111 @@
+---
+import { contact } from '../../data/contact'
+export function getStaticPaths() {
+  return ['cleo','bapenda'].map(client => ({params:{client}}))
+}
+const cleo = Astro.params.client === 'cleo'
+const client = cleo ? 'Cleo Mart' : 'Bapenda Kota Palu'
+const product = cleo ? 'Cleo Membership' : 'Sipabeta'
+const totalSlides = cleo ? 17 : 18
+const guideItems = cleo
+  ? [[1,'Pengantar'],[5,'Kartu member'],[6,'Alur utama'],[9,'Rencana uji coba'],[12,'Profil pendiri'],[16,'Perkiraan biaya'],[17,'Kontak']]
+  : [[1,'Pengantar'],[5,'Identitas Sipabeta'],[6,'Perbandingan layar'],[9,'Celah: Bukti lunas'],[10,'Rencana bertahap'],[13,'Profil pendiri'],[18,'Kontak']]
+const pages = cleo ? [
+  ['Beranda','Poin saya cukup untuk apa?', 'Rani punya 1.240 poin, setara Rp124.000. Saat tiba di kasir, ia tinggal mengetuk Tampilkan kartu.', 'home'],
+  ['Tukar poin','Pakai 100 poin, hemat Rp10.000.', 'Rani memasukkan jumlah poin yang ingin dipakai. Sebelum menekan Lanjut, ia bisa mengecek potongan belanja dan sisa saldonya.', 'reward'],
+  ['Riwayat','Sisa saldo Rani 1.140 poin.', 'Di Riwayat, Rani bisa melihat 100 poin yang baru dipakai dan mencocokkan potongan Rp10.000 dengan struk belanja.', 'history']
+] : [
+  ['Beranda','Berapa PBB yang harus saya bayar?', 'Warga bisa langsung melihat tagihan PBB-P2 beserta tanggal jatuh temponya saat membuka Sipabeta. Rincian objek pajak tersedia sebelum pembayaran.', 's_home'],
+  ['Pembayaran','Periksa dulu objek pajaknya.', 'Warga mencocokkan NOP, wilayah, dan tahun pajak. Jika sudah sesuai, warga memilih cara bayar yang tersedia. Pilihan bank dan QRIS perlu dikonfirmasi bersama mitra pembayaran.', 's_pay'],
+  ['Bukti pembayaran','Sudah bayar, tapi statusnya belum berubah?', 'Selama bank belum memberi konfirmasi, kami mengusulkan status “Menunggu konfirmasi” beserta nomor referensi. Setelah pembayaran terkonfirmasi, warga bisa membuka kembali bukti lunas.', 's_receipt']
+]
+const steps = cleo ? [
+ ['Di kasir','Amati cara kasir memindai kartu. Sepakati aturan penukaran dan pembatalan transaksi dengan kepala toko.'],
+ ['Di sistem kasir','Hubungkan aplikasi Android ke satu sistem kasir (POS). Uji transaksi yang terputus agar poin tidak terpotong dua kali.'],
+ ['Di satu gerai','Bandingkan waktu layanan dan jumlah penukaran yang berhasil sebelum dan selama uji coba. Periksa setiap selisih saldo bersama tim toko.']
+] : [
+ ['Tinjau layanan','Bersama petugas, petakan alur PBB-P2 dan periksa informasi kantor yang perlu diperbarui. Tentukan siapa yang bertanggung jawab atas setiap perubahan.'],
+ ['Uji koneksi','Gunakan data simulasi untuk menguji satu kanal pembayaran. Cocokkan catatan bank dengan catatan Bapenda, termasuk saat konfirmasi terlambat.'],
+ ['Uji bersama warga','Catat berapa warga yang berhasil menemukan tagihan dan bukti lunas tanpa bantuan. Tinjau kasus yang masih memerlukan petugas sebelum peluncuran.']
+]
+const costs = cleo ? [
+ ['Rp8 juta','Kajian awal · 1 minggu','Observasi di gerai, tinjauan API kasir, dan rancangan alur penukaran.'],
+ ['Rp72 juta','Uji coba · 8–10 minggu','Aplikasi Android untuk satu gerai, kartu member, penukaran poin, riwayat, satu integrasi POS, pengujian, dan pelatihan kasir.'],
+ ['Rp4,5 juta','Dukungan opsional per bulan','Maksimal 12 jam pada hari kerja untuk pemantauan, penanganan kendala, dan laporan bulanan.']
+] : [
+ ['Rp18 juta','Kajian awal · 2 minggu','Pemetaan layanan PBB-P2, prototipe, dan spesifikasi integrasi untuk ditinjau Bapenda.'],
+ ['Rp165 juta','Uji coba · 12–16 minggu','Aplikasi Android, integrasi tagihan PBB-P2 dan satu kanal pembayaran, bukti lunas, uji penerimaan, dokumentasi, dan pelatihan.'],
+ ['Rp9 juta','Dukungan opsional per bulan','Maksimal 24 jam pada hari kerja untuk pemantauan, penanganan kendala, dan laporan bulanan.']
+]
+const wa = 'https://wa.me/'+contact.whatsappNumber+'?text='+encodeURIComponent('Halo Ryan, kami ingin membahas usulan '+product+'. Kapan kita bisa bertemu di Palu?')
+---
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<title>{product} untuk {client} | Banua Coder</title>
+<link rel="stylesheet" href="/proposal/deck.css?v=17"/>
+<link rel="icon" href="/favicon.svg"/>
+</head>
+<body class:list={[cleo?'cleo':'palu','presenting']}>
+<div id="presentation" data-total={totalSlides}>
+ <iframe src="./slides/" title={'Presentasi '+product} allowfullscreen></iframe>
+ <div class="toolbar">
+   <div><button id="prev" aria-label="Slide sebelumnya">←</button><span id="counter">1 / {totalSlides}</span><button id="forward" aria-label="Slide berikutnya">→</button></div>
+   <a href="#layar-0">Ringkasan</a>
+   <a href="#biaya">Biaya</a>
+   <a href="./proposal.pdf?v=162">PDF ↓</a>
+   <a id="full" href="./slides/">Layar penuh ↗</a>
+   {cleo && <a id="download" href="./demo.php">Unduh APK ↓</a>}
+ </div>
+ <div class="guide">
+  <p>Putar ponsel untuk memperbesar slide atau pilih bagian yang ingin dibaca.</p>
+  {guideItems.map(([n,label])=>
+    <button data-slide={n}><span>{String(n).padStart(2,'0')}</span>{label}</button>)}
+ </div>
+</div>
+<header><a href="#presentation" class="brand">↑ Presentasi</a><b>{client}</b>
+<nav><a href="#biaya">Biaya</a><a href="#kontak">Kontak</a></nav></header>
+<main>
+{pages.map(([label,heading,body,pic],i)=>(
+<section id={'layar-'+i} class:list={['story',{cover:i===0}]}>
+ <div>
+ <small>0{i+1} / 06 &nbsp; · &nbsp; {product} &nbsp; / &nbsp; {label}</small>
+ {i===0?<h1>{heading}</h1>:<h2>{heading}</h2>}
+ <p>{body}</p>
+ {i===0 && (cleo?<div id="demo">
+ <a class="action" id="apk" href="./demo.php">Unduh demo Android ↓</a>
+ <p class="note" id="window" aria-live="polite">APK · 51,4 MB · Perlu internet. Demo berlaku tujuh hari sejak terbit.</p>
+ </div>:<a class="action" href="#layar-1">Lihat alur pembayaran ↓</a>)}
+ {i===1 && <aside>{cleo?'1 poin = Rp100. Minimal penukaran 100 poin atau Rp10.000.':'Untuk tahap pertama, kami mengusulkan satu kanal pembayaran yang sudah digunakan Bapenda.'}</aside>}
+ {i===2 && <a class="inline" href="#uji">Lihat rencana uji coba ↓</a>}
+ </div>
+ <figure><img src={'./'+pic+'.webp'} alt={'Usulan tampilan '+label+' di '+product} loading={i===0?'eager':'lazy'}/><figcaption>{cleo?'Simulasi · Data contoh':'Konsep · Data simulasi · Bukan bukti resmi'}</figcaption></figure>
+</section>
+))}
+<section id="uji" class="plan">
+<small>04 / 06 &nbsp; · &nbsp; Rencana uji coba</small>
+<h2>{cleo?'Mulai dari satu gerai.':'Mulai dari PBB-P2.'}</h2>
+<div class="columns">{steps.map(([title,body],i)=><article><strong>0{i+1}</strong><h3>{title}</h3><p>{body}</p></article>)}</div>
+</section>
+<section id="biaya">
+<small>05 / 06 &nbsp; · &nbsp; Perkiraan biaya</small>
+<h2>{cleo?'Rp80 juta untuk satu gerai.':'Rp183 juta untuk tahap awal.'}</h2>
+<p>Angka ini mencakup kajian dan uji coba. {cleo?'Setelah kajian, Cleo Mart bisa memutuskan apakah ingin melanjutkan ke tahap uji coba.':'Bapenda dapat menggunakan hasil kajian untuk menyusun ruang lingkup pekerjaan sesuai proses pengadaan yang berlaku.'}</p>
+<div class="columns">{costs.map(([price,title,body])=><article><strong>{price}</strong><h3>{title}</h3><p>{body}</p></article>)}</div>
+<aside>Jadwal uji coba dihitung sejak akses API dan data uji tersedia. Estimasi belum termasuk pajak, hosting, biaya pihak ketiga, dan penggantian sistem lama. Kami akan mengonfirmasi harga setelah meninjau integrasi.</aside>
+</section>
+<section class="close" id="kontak">
+<small>06 / 06 &nbsp; · &nbsp; PT Banua Coder Indonesia &nbsp; / &nbsp; Palu</small>
+<h2>{cleo?'Boleh kami melihat cara kerja kasir Cleo Mart?':'Mari kita tinjau satu contoh tagihan.'}</h2>
+<p>{cleo?'Dalam 30 menit, kami ingin mencoba alur penukaran bersama kepala toko dan tim IT. Cukup siapkan contoh transaksi tanpa data pelanggan.':'Dalam pertemuan 30 menit, kami ingin meninjau alur pembayaran bersama petugas layanan dan tim IT Bapenda. Cukup gunakan data simulasi.'}</p>
+<a class="action" href={wa}>Atur pertemuan lewat WhatsApp ↗</a>
+<p class="note">Ryan · <a href={'tel:+'+contact.whatsappNumber}>+62 877-8480-8269</a> · <a href={'mailto:'+contact.email}>{contact.email}</a></p>
+<aside>{cleo?<><a href="/founder/">Ryan</a> pernah mengembangkan aplikasi di GoTo Financial dan Reku. Di Banua Coder, kami membangun <a href="/portfolio/archipelago/">Archipelago</a>, perangkat pengembangan aplikasi Flutter.</>:<>Bersama PT Brantas Inti Utama, kami mengembangkan <a href="/portfolio/patonro/">Patonro</a> untuk Kabupaten Gowa dan <a href="/portfolio/lontara/">Lontara</a> untuk layanan pajak dan retribusi di Sulawesi Selatan.</>}</aside>
+</section>
+</main>
+<footer><a href="#layar-0" aria-label="Kembali ke awal">↑</a><span id="pos">01 / 06</span><button aria-label="Sebelumnya">←</button><button aria-label="Berikutnya">→</button></footer>
+<script is:inline src="/proposal/deck.js?v=19" defer></script>
+</body></html>

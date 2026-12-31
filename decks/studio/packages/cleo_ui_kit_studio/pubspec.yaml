@@ -1,0 +1,25 @@
+name: cleo_ui_kit_studio
+description: Archipelago UI Studio adapter for the Cleo Membership UI kit.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+  cleo_ui_kit:
+    path: ../cleo_ui_kit
+  studio_core:
+    path: ../studio_core
+  studio_kit_api:
+    path: ../studio_kit_api
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

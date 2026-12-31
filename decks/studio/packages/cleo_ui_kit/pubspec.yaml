@@ -1,0 +1,33 @@
+name: cleo_ui_kit
+publish_to: none
+version: 1.1.0
+environment:
+  sdk: ^3.14.0
+dependencies:
+  material_ui: ^1.11.1
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.3.0
+  barcode_widget: ^2.0.4
+flutter:
+  assets:
+    - assets/icons/
+    - assets/mascot.png
+  fonts:
+    - family: Fraunces
+      fonts:
+        - asset: assets/fonts/Fraunces-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Fraunces-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Fraunces-Italic-Medium.ttf
+          weight: 500
+          style: italic
+    - family: Plus Jakarta Sans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700

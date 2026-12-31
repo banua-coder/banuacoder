@@ -6,6 +6,8 @@
  */
 import { getCollection } from 'astro:content'
 import Plate from '../layout/Plate.astro'
+import ProjectCarousel from '../interactive/ProjectCarousel.astro'
+import portrait from '../../assets/founder/ryan.png'
 import Hero from './Hero.astro'
 import TrustStrip from './TrustStrip.astro'
 import ClientLogoCycle from './ClientLogoCycle.astro'
@@ -102,9 +104,11 @@ const t = en
     secondaryHref={`${p}${hero.secondaryHref.replace(/^\/en/, '')}`}
     folio={t.cover}
     folioEnd={t.report}
-    numeral="19"
+
     stats={stats}
-  />
+  >
+    <ProjectCarousel slot="media" locale={locale} />
+  </Hero>
 )}
 
 <!-- 01 Clients -->
@@ -246,6 +250,7 @@ const t = en
       </div>
       <div class="lg:col-span-7">
         <FounderCard
+          photoSrc={portrait}
           name="Fajrian Aidil Pratama"
           role="Founder & Director"
           headline={founder.headline}
@@ -253,8 +258,8 @@ const t = en
           variant="compact"
           href={`${p}/founder/`}
           socials={{
-            linkedin: 'https://linkedin.com/in/fajrianaidilpratama',
-            github: 'https://github.com/fajrianaidilpratama',
+            linkedin: 'https://linkedin.com/in/ryanaidilp',
+            github: 'https://github.com/ryanaidilp',
           }}
         />
         <div class="mt-10 pt-8 border-t border-current/25" data-tell-founder-experience>

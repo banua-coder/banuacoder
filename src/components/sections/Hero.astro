@@ -64,12 +64,13 @@ const {
       </div>
     )}
 
-    <div class="flex flex-1 flex-col justify-center py-10 lg:py-12">
+    <div class="grid flex-1 items-center gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_32%]">
+    <div class="min-w-0">
       <h1
         data-split
         data-split-delay="0.1"
         class="display text-balance max-w-[14ch] lg:max-w-[16ch]"
-        style="font-size: clamp(2.75rem, 1.2rem + 5.2vw, 6.25rem)"
+        style="font-size: clamp(2.75rem, 1rem + 4.9vw, 5.5rem)"
       >
         {title}
       </h1>
@@ -94,6 +95,7 @@ const {
           )}
         </div>
       )}
+    </div>
       <slot name="media" />
     </div>
 

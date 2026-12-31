@@ -1,0 +1,4 @@
+# Local Slidev exports. The published PDFs live under public/proposal.
+/*.pdf
+/exports/
+**/.cache.json
