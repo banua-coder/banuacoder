@@ -2,6 +2,18 @@
 
 All notable releases of banuacoder.com are recorded here. Generated automatically by `release-finalize.yml`.
 
+## v1.16.3 — 2026-12-31
+
+### 🐛 Bug Fixes
+
+- fix(decks): rename mirrored founder portrait to ryan-v2.webp to bust cache (f4f5c77)
+
+### 🧹 Chore
+
+- chore: bump version to 1.16.3 (97e81cc)
+
+
+
 ## v1.16.2 — 2026-12-31
 
 ### ✨ Features
