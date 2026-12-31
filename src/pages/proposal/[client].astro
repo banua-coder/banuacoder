@@ -6,6 +6,10 @@ export function getStaticPaths() {
 const cleo = Astro.params.client === 'cleo'
 const client = cleo ? 'Cleo Mart' : 'Bapenda Kota Palu'
 const product = cleo ? 'Cleo Membership' : 'Sipabeta'
+const totalSlides = cleo ? 17 : 18
+const guideItems = cleo
+  ? [[1,'Pengantar'],[5,'Kartu member'],[6,'Alur utama'],[9,'Rencana uji coba'],[12,'Profil pendiri'],[16,'Perkiraan biaya'],[17,'Kontak']]
+  : [[1,'Pengantar'],[5,'Identitas Sipabeta'],[6,'Perbandingan layar'],[9,'Celah: Bukti lunas'],[10,'Rencana bertahap'],[13,'Profil pendiri'],[18,'Kontak']]
 const pages = cleo ? [
   ['Beranda','Poin saya cukup untuk apa?', 'Rani punya 1.240 poin, setara Rp124.000. Saat tiba di kasir, ia tinggal mengetuk Tampilkan kartu.', 'home'],
   ['Tukar poin','Pakai 100 poin, hemat Rp10.000.', 'Rani memasukkan jumlah poin yang ingin dipakai. Sebelum menekan Lanjut, ia bisa mengecek potongan belanja dan sisa saldonya.', 'reward'],
@@ -46,19 +50,19 @@ const wa = 'https://wa.me/'+contact.whatsappNumber+'?text='+encodeURIComponent('
 <link rel="icon" href="/favicon.svg"/>
 </head>
 <body class:list={[cleo?'cleo':'palu','presenting']}>
-<div id="presentation">
+<div id="presentation" data-total={totalSlides}>
  <iframe src="./slides/" title={'Presentasi '+product} allowfullscreen></iframe>
  <div class="toolbar">
-   <div><button id="prev" aria-label="Slide sebelumnya">←</button><span id="counter">1 / 17</span><button id="forward" aria-label="Slide berikutnya">→</button></div>
+   <div><button id="prev" aria-label="Slide sebelumnya">←</button><span id="counter">1 / {totalSlides}</span><button id="forward" aria-label="Slide berikutnya">→</button></div>
    <a href="#layar-0">Ringkasan</a>
    <a href="#biaya">Biaya</a>
-   <a href="./proposal.pdf">PDF ↓</a>
+   <a href="./proposal.pdf?v=162">PDF ↓</a>
    <a id="full" href="./slides/">Layar penuh ↗</a>
    {cleo && <a id="download" href="./demo.php">Unduh APK ↓</a>}
  </div>
  <div class="guide">
   <p>Putar ponsel untuk memperbesar slide atau pilih bagian yang ingin dibaca.</p>
-  {[[1,'Pengantar'],[5,cleo?'Kartu member':'Identitas Sipabeta'],[6,cleo?'Alur utama':'Perbandingan layar'],[9,'Rencana uji coba'],[12,'Profil pendiri'],[16,'Perkiraan biaya'],[17,'Kontak']].map(([n,label])=>
+  {guideItems.map(([n,label])=>
     <button data-slide={n}><span>{String(n).padStart(2,'0')}</span>{label}</button>)}
  </div>
 </div>
@@ -103,5 +107,5 @@ const wa = 'https://wa.me/'+contact.whatsappNumber+'?text='+encodeURIComponent('
 </section>
 </main>
 <footer><a href="#layar-0" aria-label="Kembali ke awal">↑</a><span id="pos">01 / 06</span><button aria-label="Sebelumnya">←</button><button aria-label="Berikutnya">→</button></footer>
-<script is:inline src="/proposal/deck.js?v=18" defer></script>
+<script is:inline src="/proposal/deck.js?v=19" defer></script>
 </body></html>
