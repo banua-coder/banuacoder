@@ -1,0 +1,240 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-latin-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-latin-700.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-latin-800.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bnc-plate: #0B1FD0;
+  --bnc-plate-lift: #1634F0;
+  --bnc-plate-line: rgba(255, 255, 255, 0.25);
+  --bnc-plate-mute: #D4DBFF;
+
+  --bnc-chalk: #F1F3F9;
+  --bnc-chalk-surface: #FFFFFF;
+  --bnc-chalk-line: rgba(6, 11, 46, 0.18);
+  --bnc-chalk-mute: #454D6E;
+  --bnc-chalk-num: #D9DEEE;
+
+  --bnc-ink: #060B2E;
+  --bnc-ink-lift: #141B47;
+  --bnc-ink-line: rgba(241, 243, 249, 0.22);
+  --bnc-ink-mute: #C1C8E8;
+
+  --bnc-cyan: #3DE0F2;
+  --bnc-cyan-ink: #0A5C8A;
+
+  --font-display: 'Geist', 'Inter Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html, body {
+  font-family: var(--font-body);
+  background: var(--bnc-ink);
+  color: var(--bnc-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+/* Strip Slidev theme-default padding & spacing so plates fill 100% of 980x551 */
+.slidev-layout {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  font-family: var(--font-body);
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+:where(.slidev-layout) h1,
+:where(.slidev-layout) h2,
+:where(.slidev-layout) h3,
+:where(.slidev-layout) h4,
+:where(.slidev-layout) p,
+:where(.slidev-layout) ul,
+:where(.slidev-layout) ol,
+:where(.slidev-layout) li,
+:where(.slidev-layout) figure,
+:where(.slidev-layout) table {
+  margin: 0;
+  padding: 0;
+}
+
+.slidev-layout ul,
+.slidev-layout ol {
+  list-style: none !important;
+}
+
+:where(.slidev-layout) p,
+:where(.slidev-layout) li {
+  line-height: 1.42;
+}
+
+.slidev-layout .p-2\.5 { padding: 0.625rem !important; }
+.slidev-layout .p-3 { padding: 0.75rem !important; }
+.slidev-layout .p-3\.5 { padding: 0.875rem !important; }
+.slidev-layout .p-4 { padding: 1rem !important; }
+
+/* Remove Slidev theme-default paragraph font-size override */
+.slidev-layout p {
+  font-size: unset;
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 1.42;
+}
+.slidev-layout li {
+  line-height: 1.42;
+  margin-left: 0;
+  padding-left: 0;
+}
+.slidev-layout p.text-\[9\.5px\], .slidev-layout div.text-\[9\.5px\], .slidev-layout li.text-\[9\.5px\] { font-size: 9.5px !important; }
+.slidev-layout p.text-\[10px\], .slidev-layout div.text-\[10px\], .slidev-layout li.text-\[10px\] { font-size: 10px !important; }
+.slidev-layout p.text-\[10\.5px\], .slidev-layout div.text-\[10\.5px\], .slidev-layout li.text-\[10\.5px\] { font-size: 10.5px !important; }
+.slidev-layout p.text-\[11px\], .slidev-layout div.text-\[11px\], .slidev-layout li.text-\[11px\] { font-size: 11px !important; }
+.slidev-layout p.text-\[11\.5px\], .slidev-layout div.text-\[11\.5px\], .slidev-layout li.text-\[11\.5px\] { font-size: 11.5px !important; }
+.slidev-layout p.text-\[12px\], .slidev-layout div.text-\[12px\], .slidev-layout li.text-\[12px\] { font-size: 12px !important; }
+.slidev-layout p.text-\[12\.5px\], .slidev-layout div.text-\[12\.5px\], .slidev-layout li.text-\[12\.5px\] { font-size: 12.5px !important; }
+.slidev-layout p.text-\[14px\], .slidev-layout div.text-\[14px\] { font-size: 14px !important; }
+.slidev-layout p.text-\[15px\], .slidev-layout div.text-\[15px\] { font-size: 15px !important; }
+
+.slidev-layout * {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Plate themes */
+.plate-blue {
+  background: var(--bnc-plate);
+  color: #FFFFFF;
+  --line-color: var(--bnc-plate-line);
+  --mute-color: var(--bnc-plate-mute);
+  --signal-color: var(--bnc-cyan);
+  --num-color: var(--bnc-plate-lift);
+  --surface-tint: rgba(255, 255, 255, 0.06);
+}
+
+.plate-chalk {
+  background: var(--bnc-chalk);
+  color: var(--bnc-ink);
+  --line-color: var(--bnc-chalk-line);
+  --mute-color: var(--bnc-chalk-mute);
+  --signal-color: var(--bnc-cyan-ink);
+  --num-color: var(--bnc-chalk-num);
+  --surface-tint: #FFFFFF;
+}
+
+.plate-ink {
+  background: var(--bnc-ink);
+  color: var(--bnc-chalk);
+  --line-color: var(--bnc-ink-line);
+  --mute-color: var(--bnc-ink-mute);
+  --signal-color: var(--bnc-cyan);
+  --num-color: var(--bnc-ink-lift);
+  --surface-tint: rgba(255, 255, 255, 0.04);
+}
+
+/* Typography utilities */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.folio {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.mono-figure {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mute {
+  color: var(--mute-color);
+}
+
+.signal {
+  color: var(--signal-color);
+}
+
+.surface-tint {
+  background: var(--surface-tint);
+}
+
+.hairline {
+  border-color: var(--line-color);
+}
+
+.hairline-all {
+  border: 1px solid var(--line-color);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--line-color);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--line-color);
+}
+
+.hairline-l {
+  border-left: 1px solid var(--line-color);
+}
+
+.hairline-r {
+  border-right: 1px solid var(--line-color);
+}
+
+.tonal-numeral {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.78;
+  color: var(--num-color);
+  user-select: none;
+  pointer-events: none;
+}
+
+.logo-tile {
+  background: #FFFFFF;
+  border: 1px solid rgba(6, 11, 46, 0.12);
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
