@@ -1,0 +1,619 @@
+{
+  "schema": "ui-studio/flow",
+  "version": 0,
+  "id": "flow_sipabeta_redesign",
+  "name": "Sipabeta Kota Palu Redesign",
+  "kit": {
+    "id": "lumbung_ui_kit",
+    "registryVersion": "0.1.0"
+  },
+  "entry": "s_home",
+  "variants": {
+    "devices": [
+      "android_compact",
+      "android_medium",
+      "ios_6_1"
+    ],
+    "locales": [
+      "id",
+      "en"
+    ],
+    "textScales": [
+      1.0,
+      1.3,
+      2.0
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "rtl": false
+  },
+  "checks": {},
+  "strings": {
+    "nav.home": { "id": "Beranda", "en": "Home" },
+    "nav.history": { "id": "Riwayat", "en": "History" },
+    "nav.tax": { "id": "Pajak", "en": "Tax" },
+    "nav.profile": { "id": "Profil", "en": "Profile" },
+
+    "home.title": { "id": "Sipabeta Kota Palu", "en": "Sipabeta Palu City" },
+    "home.heroLabel": { "id": "Total tagihan aktif 2026", "en": "Active 2026 tax due" },
+    "home.workspace": { "id": "Palu Timur · 2 Objek", "en": "East Palu · 2 Objects" },
+    "home.reminder": {
+      "id": "Jatuh tempo PBB-P2: 30 Sep 2026 · Pengingat H-7 aktif",
+      "en": "PBB-P2 due: Sep 30, 2026 · 7-day reminder active"
+    },
+    "home.cardName": { "id": "PBB-P2 · Palu Timur", "en": "PBB-P2 · East Palu" },
+    "home.cardType": { "id": "NOP 72.71.030.004.012-0048.0", "en": "NOP 72.71.030.004.012-0048.0" },
+    "home.cardAmountLabel": { "id": "Tagihan 2026", "en": "2026 Bill" },
+    "home.cardHolder": { "id": "Wajib Pajak · Simulasi", "en": "Taxpayer · Sample" },
+    "home.cardDue": { "id": "Bayar via QRIS / VA", "en": "Pay via QRIS / VA" },
+    "home.cardTag": { "id": "BELUM LUNAS", "en": "UNPAID" },
+    "home.cardColor": { "id": "#0B1FD0", "en": "#0B1FD0" },
+    "home.cardInst": { "id": "gov.palu", "en": "gov.palu" },
+    "home.servicesTitle": { "id": "Layanan Pajak Daerah", "en": "Regional Tax Services" },
+    "home.svc1.t": { "id": "PBB-P2", "en": "PBB-P2" },
+    "home.svc1.s": { "id": "Cek tagihan, riwayat & cetak SPPT", "en": "Check bill, history & print SPPT" },
+    "home.svc2.t": { "id": "BPHTB", "en": "BPHTB" },
+    "home.svc2.s": { "id": "Validasi & pembayaran hak atas tanah", "en": "Land transfer validation & payment" },
+    "home.svc3.t": { "id": "Pajak Usaha", "en": "Business Tax" },
+    "home.svc3.s": { "id": "Hotel, restoran, hiburan & parkir", "en": "Hotel, restaurant, entertainment & parking" },
+    "home.svc4.t": { "id": "Salinan SPPT", "en": "SPPT Copy" },
+    "home.svc4.s": { "id": "Unduh PDF resmi ber-QR verifikasi", "en": "Download official QR-verified PDF" },
+
+    "pay.title": { "id": "Bayar PBB-P2 2026", "en": "Pay PBB-P2 2026" },
+    "pay.headerSub": { "id": "NOP 72.71.030.004.012-0048.0 · Palu Timur", "en": "NOP 72.71.030.004.012-0048.0 · East Palu" },
+    "pay.r1.l": { "id": "Jenis Pajak", "en": "Tax Type" },
+    "pay.r1.v": { "id": "PBB-P2 Kota Palu", "en": "PBB-P2 Palu City" },
+    "pay.r2.l": { "id": "Tahun Pajak", "en": "Tax Year" },
+    "pay.r2.v": { "id": "2026", "en": "2026" },
+    "pay.r3.l": { "id": "Jatuh Tempo", "en": "Due Date" },
+    "pay.r3.v": { "id": "30 Sep 2026", "en": "Sep 30, 2026" },
+    "pay.r4.l": { "id": "Denda", "en": "Penalty" },
+    "pay.r4.v": { "id": "Rp0", "en": "Rp0" },
+    "pay.r5.l": { "id": "Instansi", "en": "Agency" },
+    "pay.r5.v": { "id": "Bapenda Kota Palu", "en": "Bapenda Palu City" },
+    "pay.methodTitle": { "id": "Metode Pembayaran", "en": "Payment Method" },
+    "pay.m1.t": { "id": "QRIS Nasional", "en": "National QRIS" },
+    "pay.m1.s": { "id": "Semua bank & e-wallet · Verifikasi instan", "en": "All banks & e-wallets · Instant verify" },
+    "pay.m2.t": { "id": "Virtual Account", "en": "Virtual Account" },
+    "pay.m2.s": { "id": "Bank Sulteng, BRI, BNI, Mandiri", "en": "Bank Sulteng, BRI, BNI, Mandiri" },
+    "pay.cta": { "id": "Bayar Rp485.000 via QRIS", "en": "Pay Rp485,000 via QRIS" },
+
+    "rec.title": { "id": "Bukti Lunas & SPPT", "en": "Paid Receipt & SPPT" },
+    "rec.note": {
+      "id": "Lunas terverifikasi Bapenda Kota Palu · NTPD tercatat",
+      "en": "Verified paid by Bapenda Palu City · NTPD recorded"
+    },
+    "rec.qrData": {
+      "id": "https://bapenda.palukota.go.id/verify/PLU-2026-08421",
+      "en": "https://bapenda.palukota.go.id/verify/PLU-2026-08421"
+    },
+    "rec.qrLabel": {
+      "id": "Pindai QR untuk verifikasi keaslian SPPT resmi",
+      "en": "Scan QR to verify official SPPT authenticity"
+    },
+    "rec.r1.l": { "id": "Status", "en": "Status" },
+    "rec.r1.v": { "id": "LUNAS · Terverifikasi", "en": "PAID · Verified" },
+    "rec.r2.l": { "id": "Nomor Transaksi", "en": "Transaction ID" },
+    "rec.r2.v": { "id": "PLU-2026-08421", "en": "PLU-2026-08421" },
+    "rec.r3.l": { "id": "Objek Pajak", "en": "Tax Object" },
+    "rec.r3.v": { "id": "PBB-P2 · Palu Timur", "en": "PBB-P2 · East Palu" },
+    "rec.r4.l": { "id": "Kantor Resmi", "en": "Official Office" },
+    "rec.r4.v": { "id": "Jl. Baruga No. 2, Palu 94111", "en": "Jl. Baruga No. 2, Palu 94111" },
+    "rec.cta": { "id": "Unduh SPPT & Bukti PDF", "en": "Download SPPT & PDF Receipt" }
+  },
+  "assets": {},
+  "state": {},
+  "screens": [
+    {
+      "id": "s_home",
+      "name": "Beranda Wajib Pajak",
+      "kind": "page",
+      "route": "/home",
+      "root": {
+        "id": "n_h_scaf",
+        "component": "KScaffoldTemplate",
+        "props": {},
+        "slots": {
+          "body": {
+            "id": "n_h_page",
+            "component": "KPageTemplate",
+            "props": {},
+            "slots": {
+              "header": {
+                "id": "n_h_bar",
+                "component": "KAppBar",
+                "props": {
+                  "title": { "str": "home.title" }
+                },
+                "slots": {
+                  "actions": [
+                    {
+                      "id": "n_h_act1",
+                      "component": "KIconButton",
+                      "props": {
+                        "icon": { "icon": "feedback.notificationBell" },
+                        "variant": { "enum": "KIconButtonVariant.standard" }
+                      },
+                      "slots": {}
+                    },
+                    {
+                      "id": "n_h_act2",
+                      "component": "KIconButton",
+                      "props": {
+                        "icon": { "icon": "actions.search" },
+                        "variant": { "enum": "KIconButtonVariant.standard" }
+                      },
+                      "slots": {}
+                    }
+                  ]
+                }
+              },
+              "body": {
+                "id": "n_h_col",
+                "component": "studio.column",
+                "props": {
+                  "gap": { "token": "spacing.sm" },
+                  "padding": { "token": "spacing.md" }
+                },
+                "slots": {
+                  "children": [
+                    {
+                      "id": "n_h_bal",
+                      "component": "HomeBalanceBlock",
+                      "props": {
+                        "label": { "str": "home.heroLabel" },
+                        "total": {
+                          "money": {
+                            "amount_minor": 48500000,
+                            "currency_code": "IDR",
+                            "scale": 2
+                          }
+                        },
+                        "workspace": { "str": "home.workspace" },
+                        "shared": { "lit": false }
+                      },
+                      "slots": {}
+                    },
+                    {
+                      "id": "n_h_note",
+                      "component": "KInlineNote",
+                      "props": {
+                        "message": { "str": "home.reminder" },
+                        "icon": { "icon": "feedback.notificationBell" },
+                        "tone": { "enum": "KInlineNoteTone.quiet" }
+                      },
+                      "slots": {}
+                    },
+                    {
+                      "id": "n_h_card",
+                      "component": "KWalletCard",
+                      "props": {
+                        "name": { "str": "home.cardName" },
+                        "typeLabel": { "str": "home.cardType" },
+                        "kind": { "enum": "KWalletKind.bank" },
+                        "color": { "str": "home.cardColor" },
+                        "amountLabel": { "str": "home.cardAmountLabel" },
+                        "amount": {
+                          "money": {
+                            "amount_minor": 48500000,
+                            "currency_code": "IDR",
+                            "scale": 2
+                          }
+                        },
+                        "holder": { "str": "home.cardHolder" },
+                        "dueLabel": { "str": "home.cardDue" },
+                        "tagLabel": { "str": "home.cardTag" },
+                        "institutionKey": { "str": "home.cardInst" },
+                        "hideNumber": { "lit": true },
+                        "open": { "lit": true }
+                      },
+                      "slots": {}
+                    },
+                    {
+                      "id": "n_h_sec",
+                      "component": "KListSectionHeader",
+                      "props": {
+                        "label": { "str": "home.servicesTitle" }
+                      },
+                      "slots": {}
+                    },
+                    {
+                      "id": "n_h_s1",
+                      "component": "KListRow",
+                      "props": {
+                        "title": { "str": "home.svc1.t" },
+                        "subtitle": { "str": "home.svc1.s" },
+                        "icon": { "icon": "categories.homeRent" },
+                        "iconChip": { "lit": true }
+                      },
+                      "slots": {}
+                    },
+                    {
+                      "id": "n_h_s2",
+                      "component": "KListRow",
+                      "props": {
+                        "title": { "str": "home.svc2.t" },
+                        "subtitle": { "str": "home.svc2.s" },
+                        "icon": { "icon": "files.fileCheck" },
+                        "iconChip": { "lit": true }
+                      },
+                      "slots": {}
+                    },
+                    {
+                      "id": "n_h_s3",
+                      "component": "KListRow",
+                      "props": {
+                        "title": { "str": "home.svc3.t" },
+                        "subtitle": { "str": "home.svc3.s" },
+                        "icon": { "icon": "work.office" },
+                        "iconChip": { "lit": true }
+                      },
+                      "slots": {}
+                    },
+                    {
+                      "id": "n_h_s4",
+                      "component": "KListRow",
+                      "props": {
+                        "title": { "str": "home.svc4.t" },
+                        "subtitle": { "str": "home.svc4.s" },
+                        "icon": { "icon": "actions.download" },
+                        "iconChip": { "lit": true }
+                      },
+                      "slots": {}
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "bottomNavigationBar": {
+            "id": "n_h_nav",
+            "component": "KNavBar",
+            "props": {
+              "activeTab": { "enum": "KNavTab.home" },
+              "homeLabel": { "str": "nav.home" },
+              "insightsLabel": { "str": "nav.history" },
+              "moneyLabel": { "str": "nav.tax" },
+              "moreLabel": { "str": "nav.profile" },
+              "readOnly": { "lit": true }
+            },
+            "slots": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "s_bill_detail",
+      "name": "Bayar PBB-P2 2026",
+      "kind": "page",
+      "route": "/pay",
+      "root": {
+        "id": "n_p_page",
+        "component": "KPageTemplate",
+        "props": {
+          "footerPinned": { "lit": true }
+        },
+        "slots": {
+          "header": {
+            "id": "n_p_bar",
+            "component": "KAppBar",
+            "props": {
+              "title": { "str": "pay.title" },
+              "showBackButton": { "lit": true }
+            },
+            "slots": {}
+          },
+          "body": {
+            "id": "n_p_col",
+            "component": "studio.column",
+            "props": {
+              "gap": { "token": "spacing.sm" },
+              "padding": { "token": "spacing.md" }
+            },
+            "slots": {
+              "children": [
+                {
+                  "id": "n_p_rec",
+                  "component": "ReceiptPaper",
+                  "props": {},
+                  "slots": {
+                    "header": {
+                      "id": "n_p_hdr",
+                      "component": "TxDetailHeader",
+                      "props": {
+                        "type": { "enum": "TxType.transfer" },
+                        "amount": {
+                          "money": {
+                            "amount_minor": 48500000,
+                            "currency_code": "IDR",
+                            "scale": 2
+                          }
+                        },
+                        "icon": { "icon": "categories.homeRent" },
+                        "subtitle": { "str": "pay.headerSub" }
+                      },
+                      "slots": {}
+                    },
+                    "details": {
+                      "id": "n_p_det",
+                      "component": "studio.column",
+                      "props": {
+                        "gap": { "token": "spacing.xs" }
+                      },
+                      "slots": {
+                        "children": [
+                          {
+                            "id": "n_p_r1",
+                            "component": "ReceiptFieldRow",
+                            "props": {
+                              "label": { "str": "pay.r1.l" },
+                              "value": { "str": "pay.r1.v" }
+                            },
+                            "slots": {}
+                          },
+                          {
+                            "id": "n_p_r2",
+                            "component": "ReceiptFieldRow",
+                            "props": {
+                              "label": { "str": "pay.r2.l" },
+                              "value": { "str": "pay.r2.v" }
+                            },
+                            "slots": {}
+                          },
+                          {
+                            "id": "n_p_r3",
+                            "component": "ReceiptFieldRow",
+                            "props": {
+                              "label": { "str": "pay.r3.l" },
+                              "value": { "str": "pay.r3.v" }
+                            },
+                            "slots": {}
+                          },
+                          {
+                            "id": "n_p_r4",
+                            "component": "ReceiptFieldRow",
+                            "props": {
+                              "label": { "str": "pay.r4.l" },
+                              "value": { "str": "pay.r4.v" }
+                            },
+                            "slots": {}
+                          },
+                          {
+                            "id": "n_p_r5",
+                            "component": "ReceiptFieldRow",
+                            "props": {
+                              "label": { "str": "pay.r5.l" },
+                              "value": { "str": "pay.r5.v" }
+                            },
+                            "slots": {}
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "n_p_msec",
+                  "component": "KListSectionHeader",
+                  "props": {
+                    "label": { "str": "pay.methodTitle" }
+                  },
+                  "slots": {}
+                },
+                {
+                  "id": "n_p_m1",
+                  "component": "KListRow",
+                  "props": {
+                    "title": { "str": "pay.m1.t" },
+                    "subtitle": { "str": "pay.m1.s" },
+                    "icon": { "icon": "actions.scanFrame" },
+                    "iconChip": { "lit": true }
+                  },
+                  "slots": {}
+                },
+                {
+                  "id": "n_p_m2",
+                  "component": "KListRow",
+                  "props": {
+                    "title": { "str": "pay.m2.t" },
+                    "subtitle": { "str": "pay.m2.s" },
+                    "icon": { "icon": "finance.bank" },
+                    "iconChip": { "lit": true }
+                  },
+                  "slots": {}
+                }
+              ]
+            }
+          },
+          "footer": {
+            "id": "n_p_cta",
+            "component": "KButton",
+            "props": {
+              "label": { "str": "pay.cta" },
+              "style": { "enum": "KButtonStyle.filled" },
+              "color": { "enum": "KButtonColor.primary" },
+              "isExpanded": { "lit": true }
+            },
+            "slots": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "s_receipt",
+      "name": "Bukti Lunas & SPPT",
+      "kind": "page",
+      "route": "/receipt",
+      "root": {
+        "id": "n_r_page",
+        "component": "KPageTemplate",
+        "props": {
+          "footerPinned": { "lit": true }
+        },
+        "slots": {
+          "header": {
+            "id": "n_r_bar",
+            "component": "KAppBar",
+            "props": {
+              "title": { "str": "rec.title" },
+              "showBackButton": { "lit": true }
+            },
+            "slots": {}
+          },
+          "body": {
+            "id": "n_r_col",
+            "component": "studio.column",
+            "props": {
+              "gap": { "token": "spacing.sm" },
+              "padding": { "token": "spacing.md" }
+            },
+            "slots": {
+              "children": [
+                {
+                  "id": "n_r_note",
+                  "component": "KInlineNote",
+                  "props": {
+                    "message": { "str": "rec.note" },
+                    "icon": { "icon": "essentials.checkVerified" },
+                    "tone": { "enum": "KInlineNoteTone.quiet" }
+                  },
+                  "slots": {}
+                },
+                {
+                  "id": "n_r_qrcard",
+                  "component": "KCard",
+                  "props": {
+                    "variant": { "enum": "KCardVariant.outlined" }
+                  },
+                  "slots": {
+                    "child": {
+                      "id": "n_r_qrrow",
+                      "component": "studio.row",
+                      "props": {
+                        "gap": { "token": "spacing.md" },
+                        "padding": { "token": "spacing.md" }
+                      },
+                      "slots": {
+                        "children": [
+                          {
+                            "id": "n_r_qr",
+                            "component": "KQrCode",
+                            "props": {
+                              "data": { "str": "rec.qrData" },
+                              "size": { "lit": 124.0 },
+                              "branded": { "lit": false }
+                            },
+                            "slots": {}
+                          },
+                          {
+                            "id": "n_r_qrcol",
+                            "component": "studio.column",
+                            "props": {
+                              "gap": { "token": "spacing.xs" }
+                            },
+                            "layout": {
+                              "flex": 1
+                            },
+                            "slots": {
+                              "children": [
+                                {
+                                  "id": "n_r_qrh",
+                                  "component": "AppSectionLabel",
+                                  "props": {
+                                    "text": { "str": "rec.r1.v" },
+                                    "kind": { "enum": "AppLabelKind.section" }
+                                  },
+                                  "slots": {}
+                                },
+                                {
+                                  "id": "n_r_qrl",
+                                  "component": "AppSectionLabel",
+                                  "props": {
+                                    "text": { "str": "rec.qrLabel" },
+                                    "kind": { "enum": "AppLabelKind.hint" }
+                                  },
+                                  "slots": {}
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "n_r_rec",
+                  "component": "ReceiptPaper",
+                  "props": {},
+                  "slots": {
+                    "details": {
+                      "id": "n_r_det",
+                      "component": "studio.column",
+                      "props": {
+                        "gap": { "token": "spacing.xs" }
+                      },
+                      "slots": {
+                        "children": [
+                          {
+                            "id": "n_r_r1",
+                            "component": "ReceiptFieldRow",
+                            "props": {
+                              "label": { "str": "rec.r1.l" },
+                              "value": { "str": "rec.r1.v" }
+                            },
+                            "slots": {}
+                          },
+                          {
+                            "id": "n_r_r2",
+                            "component": "ReceiptFieldRow",
+                            "props": {
+                              "label": { "str": "rec.r2.l" },
+                              "value": { "str": "rec.r2.v" }
+                            },
+                            "slots": {}
+                          },
+                          {
+                            "id": "n_r_r3",
+                            "component": "ReceiptFieldRow",
+                            "props": {
+                              "label": { "str": "rec.r3.l" },
+                              "value": { "str": "rec.r3.v" }
+                            },
+                            "slots": {}
+                          },
+                          {
+                            "id": "n_r_r4",
+                            "component": "ReceiptFieldRow",
+                            "props": {
+                              "label": { "str": "rec.r4.l" },
+                              "value": { "str": "rec.r4.v" }
+                            },
+                            "slots": {}
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "footer": {
+            "id": "n_r_cta",
+            "component": "KButton",
+            "props": {
+              "label": { "str": "rec.cta" },
+              "style": { "enum": "KButtonStyle.filled" },
+              "color": { "enum": "KButtonColor.primary" },
+              "isExpanded": { "lit": true }
+            },
+            "slots": {}
+          }
+        }
+      }
+    }
+  ]
+}

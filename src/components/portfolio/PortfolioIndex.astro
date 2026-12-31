@@ -16,6 +16,7 @@ import Container from '../layout/Container.astro'
 import CaseStudyCard from '../cards/CaseStudyCard.astro'
 import BucketFilter from '../interactive/BucketFilter.astro'
 import DeviceFrame from '../interactive/DeviceFrame.astro'
+import ProductTour from '../interactive/ProductTour.astro'
 import Mock from '../mocks/Mock.astro'
 import { hasMock } from '../mocks'
 
@@ -53,7 +54,7 @@ const t = en
         'Portofolio Banua Coder: aplikasi consumer-facing, sistem publik, dan sistem operasional digital yang telah kami bangun dan kembangkan.',
       itemList: 'Portofolio Banua Coder',
       skip: 'Lewati ke konten utama',
-      desc: 'Aplikasi consumer-facing, platform informasi publik, dan sistem operasional digital yang kami bangun bersama klien dari berbagai konteks.',
+      desc: 'Lihat cara warga mengakses layanan publik dan cara tim kami membantu bisnis mengelola pekerjaan sehari-hari.',
       filters: { all: 'Semua', consumer: 'Consumer', public: 'Sektor publik', operational: 'Operasional', openSource: 'Open source' },
       count: 'proyek',
       featured: 'Studi kasus unggulan',
@@ -193,6 +194,17 @@ const itemListSchema = {
       </section>
     )}
 
+    <section class="plate">
+      <Container class="grid items-center gap-8 py-12 lg:grid-cols-[1fr_35%]">
+        <div>
+          <p class="folio mb-5">PICO Sulteng</p>
+          <h2 class="display text-balance" style="font-size:var(--fs-48)">{en ? 'Explore the public information app' : 'Coba telusuri layar PICO Sulteng'}</h2>
+          <p class="my-6 max-w-prose">{en ? 'Browse the original app screens. The figures shown are historical.' : 'Pilih tampilan untuk melihat cara warga mencari layanan dan membaca berita. Angka dalam cuplikan ini merupakan data lama.'}</p>
+          <a class="underline" href={base+'/portfolio/pico-sulteng/'}>{t.read}</a>
+        </div>
+        <ProductTour locale={locale} />
+      </Container>
+    </section>
     <!-- Index of works -->
     <section aria-label={t.list} class="plate-chalk" style="padding-block: var(--spacing-section-y-sm)">
       <Container>

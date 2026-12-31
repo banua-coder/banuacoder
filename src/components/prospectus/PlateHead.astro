@@ -49,6 +49,8 @@ const plate = tone === 'plate'
       <span class={plate ? 'text-bnc-accent' : 'text-bnc-accent-ink dark:text-bnc-accent'}>{folio}</span>
       {folioRight && <span class:list={[plate ? 'mute' : 'text-bnc-stone-600 dark:text-bnc-stone-300', 'text-right']}>{folioRight}</span>}
     </div>
+    <div class:list={[Astro.slots.has('portrait') && 'grid lg:grid-cols-[minmax(0,1fr)_30%] gap-10 mt-8 items-center']}>
+    <div class="min-w-0">
     <h1
       id={titleId}
       data-split
@@ -62,5 +64,8 @@ const plate = tone === 'plate'
       >{lede}</p>
     )}
     <slot />
+    </div>
+    <slot name="portrait" />
+    </div>
   </div>
 </section>

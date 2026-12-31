@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" fill="none">
+  <!-- Geometric Daun Kelor (Moringa) Emblem forming the iconic "i" accent -->
+  <g transform="translate(8, 8)">
+    <!-- Soft civic emerald rounded tile -->
+    <rect x="0" y="0" width="84" height="84" rx="20" fill="#0B1B3B"/>
+    <!-- Subtle geometric shield rim -->
+    <path d="M42 12L66 22V44C66 57.5 55.5 68 42 73C28.5 68 18 57.5 18 44V22L42 12Z" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="2" fill="none"/>
+    <!-- Tapered Kelor stem -->
+    <path d="M42 64C42 49 42 36 42 23" stroke="#34D399" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Top leaflet -->
+    <ellipse cx="42" cy="21" rx="4.5" ry="6.5" fill="#34D399"/>
+    <!-- Upper pair -->
+    <ellipse cx="32.5" cy="30.5" rx="6.8" ry="4" transform="rotate(-32 32.5 30.5)" fill="#10B981"/>
+    <ellipse cx="51.5" cy="30.5" rx="6.8" ry="4" transform="rotate(32 51.5 30.5)" fill="#2DD4BF"/>
+    <!-- Middle pair -->
+    <ellipse cx="30.5" cy="42.5" rx="7.6" ry="4.4" transform="rotate(-24 30.5 42.5)" fill="#34D399"/>
+    <ellipse cx="53.5" cy="42.5" rx="7.6" ry="4.4" transform="rotate(24 53.5 42.5)" fill="#10B981"/>
+    <!-- Lower pair -->
+    <ellipse cx="33" cy="54" rx="6.2" ry="3.7" transform="rotate(-18 33 54)" fill="#10B981"/>
+    <ellipse cx="51" cy="54" rx="6.2" ry="3.7" transform="rotate(18 51 54)" fill="#34D399"/>
+    <!-- Small amber node symbolizing trust / digital precision -->
+    <circle cx="42" cy="67" r="2.6" fill="#F59E0B"/>
+  </g>
+  <!-- Wordmark: Sipabeta (high legibility civic sans) + KOTA PALU -->
+  <text x="108" y="55" font-family="Plus Jakarta Sans, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.6" fill="#0B1B3B">S<tspan fill="#0F766E">i</tspan>pabeta</text>
+  <rect x="109" y="65" width="22" height="2.4" rx="1.2" fill="#0F766E"/>
+  <text x="139" y="71.5" font-family="JetBrains Mono, Inter, monospace" font-size="12" font-weight="600" letter-spacing="3.6" fill="#0F766E">KOTA PALU</text>
+</svg>

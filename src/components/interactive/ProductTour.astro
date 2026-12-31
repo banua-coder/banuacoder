@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets'
+import home from '../../content/portfolio/pico-sulteng/screenshots/screenshot-1.webp'
+import services from '../../content/portfolio/pico-sulteng/screenshots/screenshot-2.webp'
+import news from '../../content/portfolio/pico-sulteng/screenshots/screenshot-6.webp'
+const en = Astro.props.locale === 'en'
+const labels = en ? ['Home','Services','News'] : ['Beranda','Layanan','Berita']
+---
+<product-tour class="block text-center">
+  <p class="folio mb-4">PICO Sulteng · {en ? 'App preview' : 'Cuplikan aplikasi'}</p>
+  {[home,services,news].map((src,i) => (
+    <figure hidden={i !== 0}>
+      <Image src={src} width={480} alt={'PICO Sulteng · '+labels[i]} class="mx-auto h-auto max-h-[45svh] max-w-full object-contain" loading={i===0?'eager':'lazy'} />
+    </figure>
+  ))}
+  <div class="mt-4 flex justify-center">
+    {labels.map((label,i) => <button class="px-3 min-h-11 text-sm cursor-pointer border-b border-white/40 aria-pressed:bg-white aria-pressed:text-bnc-ink" aria-pressed={i===0}>{label}</button>)}
+  </div>
+</product-tour>
+<script>
+  class ProductTour extends HTMLElement {
+    connectedCallback() {
+      const buttons = this.querySelectorAll('button')
+      buttons.forEach((button,index) => {
+        button.onclick = () => {
+          this.querySelectorAll('figure').forEach((screen,i) => screen.hidden = i !== index)
+          buttons.forEach((item,i) => item.setAttribute('aria-pressed',String(i === index)))
+        }
+      })
+    }
+  }
+  customElements.define('product-tour',ProductTour)
+</script>
