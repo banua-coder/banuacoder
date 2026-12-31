@@ -95,7 +95,7 @@ Untuk instansi pemerintah daerah, surat resmi yang dikirim ke loket persuratan *
 
 ```text
 Nomor    : [Nomor Surat]/BC-PLU/[Bulan]/2026
-Lampiran : 1 (satu) berkas Proposal Ringkas (17 halaman)
+Lampiran : 1 (satu) berkas Proposal Ringkas (18 halaman)
 Perihal  : Permohonan Audiensi dan Pemaparan Gagasan Modernisasi Aplikasi Pajak Daerah (Sipabeta)
 
 Palu, [Tanggal]

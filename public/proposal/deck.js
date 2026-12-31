@@ -1,15 +1,16 @@
 const viewer = document.querySelector('#presentation')
 const frame = viewer.querySelector('iframe')
+const totalSlides = Number(viewer.dataset.total) || 17
 let slide = 1
 function syncSlide() {
   slide = Number(frame.contentWindow.location.hash.match(/^#\/(\d+)/)?.[1]) || 1
-  document.querySelector('#counter').textContent = slide + ' / 17'
+  document.querySelector('#counter').textContent = slide + ' / ' + totalSlides
   document.querySelector('#full').href = './slides/#/' + slide
   document.querySelector('#prev').disabled = slide === 1
-  document.querySelector('#forward').disabled = slide === 17
+  document.querySelector('#forward').disabled = slide === totalSlides
 }
 function changeSlide(by) {
-  frame.contentWindow.location.hash = '/' + Math.min(17, Math.max(1, slide + by))
+  frame.contentWindow.location.hash = '/' + Math.min(totalSlides, Math.max(1, slide + by))
 }
 frame.onload = () => {
   frame.contentWindow.addEventListener('hashchange', syncSlide)

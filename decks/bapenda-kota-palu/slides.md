@@ -21,7 +21,7 @@ presenter: false
 selectable: true
 ---
 
-<SlideFrame plate="blue" folio="PROPOSAL KERJA SAMA · 2026" section-right="PALU, SULAWESI TENGAH" numeral="26" numeral-size="290px" page="01 / 17">
+<SlideFrame plate="blue" folio="PROPOSAL KERJA SAMA · 2026" section-right="PALU, SULAWESI TENGAH" numeral="26" numeral-size="290px" page="01 / 18">
   <div class="flex flex-col justify-between h-full py-2">
     <div class="flex items-center justify-between">
       <img src="/assets/brand/banuacoder-horizontal-dark.png" alt="Banua Coder" class="h-9 object-contain" />
@@ -55,7 +55,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="chalk" folio="№ 01 / KONTEKS STRATEGIS" numeral="01" numeral-size="220px" page="02 / 17">
+<SlideFrame plate="chalk" folio="№ 01 / KONTEKS STRATEGIS" numeral="01" numeral-size="220px" page="02 / 18">
   <div class="flex flex-col justify-between h-full py-1">
     <div class="grid grid-cols-12 gap-6 items-end">
       <div class="col-span-8">
@@ -108,7 +108,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="ink" folio="№ 02 / AUDIT VISUAL APLIKASI SAAT INI" numeral="02" numeral-size="220px" page="03 / 17">
+<SlideFrame plate="ink" folio="№ 02 / AUDIT VISUAL APLIKASI SAAT INI" numeral="02" numeral-size="220px" page="03 / 18">
   <div class="flex flex-col justify-between h-full py-1">
     <div class="flex items-end justify-between gap-6">
       <div>
@@ -191,7 +191,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="blue" folio="№ 03 / DAMPAK EKONOMI DAERAH" numeral="03" numeral-size="230px" page="04 / 17">
+<SlideFrame plate="blue" folio="№ 03 / DAMPAK EKONOMI DAERAH" numeral="03" numeral-size="230px" page="04 / 18">
   <div class="flex flex-col justify-between h-full py-1">
     <div>
       <h2 class="display text-white" style="font-size: 40px; line-height: 0.99;">
@@ -247,7 +247,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="chalk" folio="№ 04 / IDENTITAS SIPABETA &amp; UI KIT" numeral="04" numeral-size="210px" page="05 / 17">
+<SlideFrame plate="chalk" folio="№ 04 / IDENTITAS SIPABETA &amp; UI KIT" numeral="04" numeral-size="210px" page="05 / 18">
   <div class="flex flex-col justify-between h-full py-1">
     <div class="flex items-end justify-between gap-6">
       <div>
@@ -354,7 +354,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="ink" folio="№ 05 / BEDAH UI 01 · BERANDA" numeral="05" numeral-size="220px" page="06 / 17">
+<SlideFrame plate="ink" folio="№ 05 / BEDAH UI 01 · BERANDA" numeral="05" numeral-size="220px" page="06 / 18">
   <div class="flex flex-col justify-between h-full py-0.5">
     <div class="flex items-end justify-between gap-4">
       <div>
@@ -413,7 +413,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="chalk" folio="№ 06 / BEDAH UI 02 · CEK &amp; BAYAR PAJAK" numeral="06" numeral-size="220px" page="07 / 17">
+<SlideFrame plate="chalk" folio="№ 06 / BEDAH UI 02 · CEK &amp; BAYAR PAJAK" numeral="06" numeral-size="220px" page="07 / 18">
   <div class="flex flex-col justify-between h-full py-0.5">
     <div class="flex items-end justify-between gap-4">
       <div>
@@ -464,12 +464,12 @@ selectable: true
 
 ---
 
-<SlideFrame plate="ink" folio="№ 07 / BEDAH UI 03 · INFO KANTOR &amp; BUKTI" numeral="07" numeral-size="220px" page="08 / 17">
+<SlideFrame plate="ink" folio="№ 07 / BEDAH UI 03 · INFO KANTOR" numeral="07" numeral-size="220px" page="08 / 18">
   <div class="flex flex-col justify-between h-full py-0.5">
     <div class="flex items-end justify-between gap-4">
       <div>
         <h2 class="display text-[#F1F3F9]" style="font-size: 28px; line-height: 1.02;">
-          Info kantor &amp; bukti: akurat untuk Palu, sah dengan QR.
+          Info kantor: akurat untuk Kota Palu, lengkap kanal resminya.
         </h2>
       </div>
       <span class="folio signal shrink-0">03 / 03 · INTERAKTIF</span>
@@ -478,8 +478,6 @@ selectable: true
       plate="ink"
       before-src="/assets/sipabeta-current/play-kantor.webp"
       after-src="/assets/sipabeta-rebrand/mock-office.png"
-      bonus-src="/assets/sipabeta-rebrand/mock-receipt.png"
-      bonus-label="BUKTI LUNAS QR &amp; NTPD · VERIFIKASI INSTAN"
       before-label="PLAY STORE"
       after-label="SIPABETA BARU"
       :points="[
@@ -501,23 +499,87 @@ selectable: true
         },
         {
           id: '03',
-          title: 'Bukti Pembayaran & Identitas',
-          wrong: 'Belum ada kartu brand resmi maupun tanda terima digital terverifikasi ber-QR.',
-          improved: 'Header brand Sipabeta resmi plus bukti lunas ber-QR & kode NTPD (lihat bawah).',
+          title: 'Identitas Resmi & Navigasi',
+          wrong: 'Header polos tanpa lencana verifikasi resmi dan bilah navigasi masih bergaya lama.',
+          improved: 'Kartu brand Sipabeta Daun Kelor dengan lencana verifikasi resmi & navigasi bersih.',
           beforeBox: { top: '90.5%', left: '1%', width: '98%', height: '7%' },
           afterBox: { top: '11.4%', left: '6%', width: '88%', height: '9%' }
         }
       ]"
     />
     <div class="text-[8.8px] mute">
-      Kontrol kualitas lokal menghilangkan kesalahan template luar daerah seperti alamat Kotawaringin Barat (74111) dan memberi warga bukti resmi yang mudah diverifikasi.
+      Kontrol kualitas lokal menghilangkan kesalahan template luar daerah (Kotawaringin Barat 74111). Di slide berikutnya: celah layanan yang belum tersedia sama sekali hari ini →
     </div>
   </div>
 </SlideFrame>
 
 ---
 
-<SlideFrame plate="blue" folio="№ 08 / PENDEKATAN BERTAHAP" numeral="08" numeral-size="220px" page="09 / 17">
+<SlideFrame plate="chalk" folio="№ 08 / CELAH LAYANAN · BUKTI LUNAS &amp; SPPT" numeral="08" numeral-size="220px" page="09 / 18">
+  <div class="flex flex-col justify-between h-full py-0.5">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="display text-[#060B2E]" style="font-size: 28px; line-height: 1.02;">
+          Celah di aplikasi saat ini: bukti lunas &amp; verifikasi QR.
+        </h2>
+      </div>
+      <span class="folio signal shrink-0">FITUR BARU · PELENGKAP</span>
+    </div>
+    <div class="grid grid-cols-12 gap-6 items-center my-auto">
+      <div class="col-span-4 flex justify-center">
+        <img src="/assets/sipabeta-rebrand/mock-receipt.png" alt="Bukti Lunas &amp; SPPT ber-QR Sipabeta Baru" class="h-[340px] border-2 border-[#060B2E] bg-white object-contain" />
+      </div>
+      <div class="col-span-8 flex flex-col gap-2.5">
+        <div class="bg-[#060B2E] text-white px-3.5 py-2.5">
+          <div class="folio text-[#3DE0F2]">CELAH YANG BELUM TERSEDIA DI SIPABETA SAAT INI</div>
+          <p class="text-[11px] text-white/95 mt-1 leading-snug">
+            Di aplikasi Play Store hari ini, warga belum mendapatkan tanda terima lunas ber-QR, kode NTPD, maupun status transaksi tertunda secara mandiri—masih bergantung pada loket atau cetak manual.
+          </p>
+        </div>
+        <div class="border-t border-[#060B2E]/20">
+          <div class="grid grid-cols-12 gap-2.5 py-2.5 border-b border-[#060B2E]/16 items-start">
+            <span class="col-span-1 folio signal pt-0.5">01</span>
+            <div class="col-span-11">
+              <div class="text-[13px] font-bold text-[#060B2E]">Verifikasi QR &amp; NTPD otomatis</div>
+              <p class="text-[10.5px] mute mt-0.5 leading-snug">Setiap pelunasan menghasilkan QR &amp; kode NTPD yang dapat dipindai petugas lapangan untuk cek keaslian SPPT di portal Bapenda.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-12 gap-2.5 py-2.5 border-b border-[#060B2E]/16 items-start">
+            <span class="col-span-1 folio signal pt-0.5">02</span>
+            <div class="col-span-11">
+              <div class="text-[13px] font-bold text-[#060B2E]">Status transparan saat transaksi tertunda</div>
+              <p class="text-[10.5px] mute mt-0.5 leading-snug">Bila konfirmasi bank belum masuk, warga melihat status “Menunggu konfirmasi” + nomor referensi agar tidak terjadi bayar ganda.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-12 gap-2.5 py-2.5 border-b border-[#060B2E]/16 items-start">
+            <span class="col-span-1 folio signal pt-0.5">03</span>
+            <div class="col-span-11">
+              <div class="text-[13px] font-bold text-[#060B2E]">Unduh SPPT &amp; bukti PDF mandiri</div>
+              <p class="text-[10.5px] mute mt-0.5 leading-snug">Warga dapat menyimpan atau mencetak ulang bukti lunas kapan saja dari ponsel—mengurangi beban antrean loket Bapenda.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-12 gap-2.5 py-2.5 border-b border-[#060B2E]/16 items-start">
+            <span class="col-span-1 folio signal pt-0.5">04</span>
+            <div class="col-span-11">
+              <div class="text-[13px] font-bold text-[#060B2E]">Data resmi siap audit</div>
+              <p class="text-[10.5px] mute mt-0.5 leading-snug">Mencantumkan nominal, objek pajak, status lunas, dan kantor resmi Jl. Baruga No. 2, Palu 94111 secara akurat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-[9.5px] mute">Konsep layar Flutter nyata via Archipelago UI Studio · Data simulasi · Bukan bukti bayar resmi.</div>
+  </div>
+</SlideFrame>
+
+<!--
+Di tiga slide sebelumnya kami membandingkan layar yang sudah ada. Khusus layar Bukti Lunas & SPPT ber-QR ini, tampilannya belum tersedia sama sekali di aplikasi Play Store saat ini—sehingga kami tampilkan sebagai celah layanan nyata yang dapat kami lengkapi langsung pada Fase 1.
+Begitu wajib pajak melunasi tagihan, warga langsung menerima tanda terima ber-QR dan kode NTPD untuk verifikasi petugas, status "Menunggu konfirmasi" bila jaringan bank sedang lambat agar tidak terjadi bayar ganda, serta unduhan PDF mandiri untuk mengurangi antrean di loket.
+-->
+
+---
+
+<SlideFrame plate="blue" folio="№ 09 / PENDEKATAN BERTAHAP" numeral="09" numeral-size="220px" page="10 / 18">
   <div class="flex flex-col justify-between h-full py-1">
     <div>
       <h2 class="display text-white" style="font-size: 38px; line-height: 1.02;">
@@ -598,7 +660,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="chalk" folio="№ 09 / ARSITEKTUR &amp; KEAMANAN" numeral="09" numeral-size="220px" page="10 / 17">
+<SlideFrame plate="chalk" folio="№ 10 / ARSITEKTUR &amp; KEAMANAN" numeral="10" numeral-size="220px" page="11 / 18">
   <div class="flex flex-col justify-between h-full py-1">
     <div class="grid grid-cols-12 gap-6 items-end">
       <div class="col-span-8">
@@ -640,7 +702,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="blue" folio="№ 10 / TENTANG BANUA CODER" numeral="10" numeral-size="220px" page="11 / 17">
+<SlideFrame plate="blue" folio="№ 11 / TENTANG BANUA CODER" numeral="11" numeral-size="220px" page="12 / 18">
   <div class="flex flex-col justify-between h-full py-1">
     <div class="grid grid-cols-12 gap-6 items-end">
       <div class="col-span-7">
@@ -709,7 +771,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="chalk" folio="№ 11 / LATAR BELAKANG PENDIRI" numeral="11" numeral-size="220px" page="12 / 17">
+<SlideFrame plate="chalk" folio="№ 12 / LATAR BELAKANG PENDIRI" numeral="12" numeral-size="220px" page="13 / 18">
   <div class="grid grid-cols-12 gap-6 h-full items-stretch py-1">
     <div class="col-span-7 flex flex-col justify-between pr-2">
       <div>
@@ -773,7 +835,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="ink" folio="№ 12 / STUDI KASUS PAJAK DAERAH" numeral="12" numeral-size="220px" page="13 / 17">
+<SlideFrame plate="ink" folio="№ 13 / STUDI KASUS PAJAK DAERAH" numeral="13" numeral-size="220px" page="14 / 18">
   <div class="flex flex-col justify-between h-full py-1">
     <div>
       <h2 class="display text-[#F1F3F9]" style="font-size: 36px; line-height: 1.02;">
@@ -843,7 +905,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="chalk" folio="№ 13 / PORTFOLIO SEKTOR PUBLIK" numeral="13" numeral-size="220px" page="14 / 17">
+<SlideFrame plate="chalk" folio="№ 14 / PORTFOLIO SEKTOR PUBLIK" numeral="14" numeral-size="220px" page="15 / 18">
   <div class="flex flex-col justify-between h-full py-1">
     <div>
       <h2 class="display text-[#060B2E]" style="font-size: 36px; line-height: 1.02;">
@@ -912,7 +974,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="blue" folio="№ 14 / STANDAR KUALITAS &amp; PERFORMA" numeral="14" numeral-size="220px" page="15 / 17">
+<SlideFrame plate="blue" folio="№ 15 / STANDAR KUALITAS &amp; PERFORMA" numeral="15" numeral-size="220px" page="16 / 18">
   <div class="grid grid-cols-12 gap-6 h-full items-center py-1">
     <div class="col-span-6 flex flex-col justify-between h-full py-1">
       <div>
@@ -974,7 +1036,7 @@ selectable: true
 
 ---
 
-<SlideFrame plate="chalk" folio="№ 15 / USULAN LANGKAH AWAL" numeral="15" numeral-size="220px" page="16 / 17">
+<SlideFrame plate="chalk" folio="№ 16 / USULAN LANGKAH AWAL" numeral="16" numeral-size="220px" page="17 / 18">
   <div class="flex flex-col justify-between h-full py-1">
     <div>
       <h2 class="display text-[#060B2E]" style="font-size: 38px; line-height: 1.02;">
@@ -1036,7 +1098,7 @@ Belum termasuk pajak, hosting, biaya pihak ketiga, penggantian sistem lama, atau
 
 ---
 
-<SlideFrame plate="blue" folio="№ 16 / MARI BERDISKUSI" numeral="19" numeral-size="280px" page="17 / 17">
+<SlideFrame plate="blue" folio="№ 17 / MARI BERDISKUSI" numeral="19" numeral-size="280px" page="18 / 18">
   <div class="flex flex-col justify-between h-full py-2">
     <div class="my-auto max-w-[740px]">
       <div class="folio signal mb-3">PENUTUP · PT BANUA CODER INDONESIA</div>
