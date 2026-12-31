@@ -58,7 +58,7 @@ const wa = 'https://wa.me/'+contact.whatsappNumber+'?text='+encodeURIComponent('
  </div>
  <div class="guide">
   <p>Putar ponsel untuk memperbesar slide atau pilih bagian yang ingin dibaca.</p>
-  {[[1,'Pengantar'],[5,cleo?'Kartu member':'Identitas Sipabeta'],[6,'Perbandingan layar'],[9,'Rencana uji coba'],[12,'Profil pendiri'],[16,'Perkiraan biaya'],[17,'Kontak']].map(([n,label])=>
+  {[[1,'Pengantar'],[5,cleo?'Kartu member':'Identitas Sipabeta'],[6,cleo?'Alur utama':'Perbandingan layar'],[9,'Rencana uji coba'],[12,'Profil pendiri'],[16,'Perkiraan biaya'],[17,'Kontak']].map(([n,label])=>
     <button data-slide={n}><span>{String(n).padStart(2,'0')}</span>{label}</button>)}
  </div>
 </div>
