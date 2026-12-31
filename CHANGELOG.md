@@ -2,6 +2,25 @@
 
 All notable releases of banuacoder.com are recorded here. Generated automatically by `release-finalize.yml`.
 
+## v1.16.0 — 2026-12-31
+
+### 🐛 Bug Fixes
+
+- fix(founder): mirror founder portrait across site, decks, and PDFs (7cdfb5f)
+
+### 🧹 Chore
+
+- chore: bump version to 1.16.0 (5c5d0c9)
+
+### 📌 Other
+
+- Publish Indonesian Cleo and Sipabeta proposals with a seven-day Flutter demo (704dcce)
+- Restore Gemini Slidev layout, add matching Cleo presentation and publish founder portrait and product tour (35e3f68)
+- Feature CekTrans in both decks and show Ryan and four projects on the homepage (97b6ae3)
+- Reuse Cleo Membership UI in Studio and demo, apply Rp100 per point and 100-point minimum (cb0d337)
+
+
+
 ## v1.15.0 — 2026-12-03
 
 ### 📝 Docs
