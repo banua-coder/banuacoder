@@ -2,6 +2,18 @@
 
 All notable releases of banuacoder.com are recorded here. Generated automatically by `release-finalize.yml`.
 
+## v1.16.1 — 2026-12-31
+
+### 🐛 Bug Fixes
+
+- fix(proposals): remove Cleo before/after, add click-to-zoom UI comparison, fix deck lockfile (64ac94e)
+
+### 🧹 Chore
+
+- chore: bump version to 1.16.1 (abc86ce)
+
+
+
 ## v1.16.0 — 2026-12-31
 
 ### 🐛 Bug Fixes
