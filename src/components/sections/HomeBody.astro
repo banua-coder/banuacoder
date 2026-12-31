@@ -6,6 +6,7 @@
  */
 import { getCollection } from 'astro:content'
 import Plate from '../layout/Plate.astro'
+import ProductTour from '../interactive/ProductTour.astro'
 import Hero from './Hero.astro'
 import TrustStrip from './TrustStrip.astro'
 import ClientLogoCycle from './ClientLogoCycle.astro'
@@ -102,9 +103,11 @@ const t = en
     secondaryHref={`${p}${hero.secondaryHref.replace(/^\/en/, '')}`}
     folio={t.cover}
     folioEnd={t.report}
-    numeral="19"
+
     stats={stats}
-  />
+  >
+    <ProductTour slot="media" locale={locale} />
+  </Hero>
 )}
 
 <!-- 01 Clients -->

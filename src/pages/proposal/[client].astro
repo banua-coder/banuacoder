@@ -42,11 +42,27 @@ const wa = 'https://wa.me/'+contact.whatsappNumber+'?text='+encodeURIComponent('
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="robots" content="noindex,nofollow,noarchive"/>
 <title>{product} untuk {client} | Banua Coder</title>
-<link rel="stylesheet" href="/proposal/deck.css"/>
+<link rel="stylesheet" href="/proposal/deck.css?v=17"/>
 <link rel="icon" href="/favicon.svg"/>
 </head>
-<body class={cleo?'cleo':'palu'}>
-<header><a href="/" class="brand">banua coder<span>.</span></a><b>{client}</b>
+<body class:list={[cleo?'cleo':'palu','presenting']}>
+<div id="presentation">
+ <iframe src="./slides/" title={'Presentasi '+product} allowfullscreen></iframe>
+ <div class="toolbar">
+   <div><button id="prev" aria-label="Slide sebelumnya">←</button><span id="counter">1 / 17</span><button id="forward" aria-label="Slide berikutnya">→</button></div>
+   <a href="#layar-0">Ringkasan</a>
+   <a href="#biaya">Biaya</a>
+   <a href="./proposal.pdf">PDF ↓</a>
+   <a id="full" href="./slides/">Layar penuh ↗</a>
+   {cleo && <a id="download" href="./demo.php">Unduh APK ↓</a>}
+ </div>
+ <div class="guide">
+  <p>Putar ponsel untuk memperbesar slide atau pilih bagian yang ingin dibaca.</p>
+  {[[1,'Pengantar'],[5,cleo?'Kartu member':'Identitas Sipabeta'],[6,'Perbandingan layar'],[9,'Rencana uji coba'],[12,'Profil pendiri'],[16,'Perkiraan biaya'],[17,'Kontak']].map(([n,label])=>
+    <button data-slide={n}><span>{String(n).padStart(2,'0')}</span>{label}</button>)}
+ </div>
+</div>
+<header><a href="#presentation" class="brand">↑ Presentasi</a><b>{client}</b>
 <nav><a href="#biaya">Biaya</a><a href="#kontak">Kontak</a></nav></header>
 <main>
 {pages.map(([label,heading,body,pic],i)=>(
@@ -87,5 +103,5 @@ const wa = 'https://wa.me/'+contact.whatsappNumber+'?text='+encodeURIComponent('
 </section>
 </main>
 <footer><a href="#layar-0" aria-label="Kembali ke awal">↑</a><span id="pos">01 / 06</span><button aria-label="Sebelumnya">←</button><button aria-label="Berikutnya">→</button></footer>
-<script is:inline src="/proposal/deck.js" defer></script>
+<script is:inline src="/proposal/deck.js?v=17" defer></script>
 </body></html>
