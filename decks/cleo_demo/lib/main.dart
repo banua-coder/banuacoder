@@ -5,12 +5,12 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'member.dart';
+import 'package:cleo_ui_kit/cleo_ui_kit.dart';
 
 void main() => runApp(
   MaterialApp(
     debugShowCheckedModeBanner: false,
-    theme: memberTheme(),
+    theme: CleoTheme.light(),
     home: const Gate(check: remaining),
   ),
 );
@@ -96,7 +96,7 @@ class _GateState extends State<Gate> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    if (mode == Mode.open) return const Member();
+    if (mode == Mode.open) return const CleoMember();
     if (mode == Mode.checking) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }

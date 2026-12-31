@@ -73,7 +73,7 @@ async function checkDemo() {
       return
     }
     const date = new Date(data.expires*1000).toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short',timeZone:'Asia/Makassar'})
-    message.textContent = 'APK · 48 MB · Perlu internet. Demo tujuh hari ini berakhir pada '+date+' WITA. Gunakan data contoh. Voucher tidak berlaku di toko.'
+    message.textContent = 'APK · 51,4 MB · Perlu internet. Demo tujuh hari ini berakhir pada '+date+' WITA. Gunakan data contoh. Potongan tidak berlaku di toko.'
     setTimeout(checkDemo,(data.seconds+1)*1000)
   } catch {
     message.textContent = 'Masa berlaku belum bisa diperiksa. Muat ulang halaman atau hubungi Ryan.'

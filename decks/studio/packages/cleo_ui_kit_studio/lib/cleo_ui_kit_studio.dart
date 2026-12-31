@@ -1,25 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:studio_kit_api/studio_kit_api.dart';
 
-import 'member.dart';
+import 'package:cleo_ui_kit/cleo_ui_kit.dart';
 
 class CleoAdapter implements StudioKitAdapter, TokenCatalog, IconCatalog {
   @override
   String get kitId => 'cleo_membership';
   @override
   List<ComponentDescriptor> get components => [
-    for (final (index, name) in ['Kartu', 'Hadiah', 'Riwayat'].indexed)
+    for (final page in CleoPage.values)
       ComponentDescriptor(
-        name: 'Cleo$name',
+        name: 'Cleo${page.name[0].toUpperCase()}${page.name.substring(1)}',
         category: 'Cleo Membership',
-        build: (_) => Member(initial: index),
+        build: (_) => CleoMember(initial: page, key: ValueKey(page)),
         exportable: false,
       ),
   ];
   @override
   Widget scope(StudioVariant variant, Widget child) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    theme: memberTheme(),
+    theme: CleoTheme.light(),
     home: child,
   );
   @override
@@ -38,12 +38,20 @@ class CleoAdapter implements StudioKitAdapter, TokenCatalog, IconCatalog {
   List<String> paths(TokenKind kind) =>
       kind == TokenKind.color ? ['ink', 'honey', 'rust'] : [];
   @override
-  List<String> get keys => ['reward'];
+  List<String> get keys => ['gift', 'barcode', 'history'];
   @override
   Object? resolve(Object key, [String? path]) => path == null
-      ? Icons.redeem
-      : {'ink': ink, 'honey': honey, 'rust': rust}[path];
+      ? {
+          'gift': CleoIcons.gift,
+          'barcode': CleoIcons.barcode,
+          'history': CleoIcons.history,
+        }[key]
+      : {
+          'ink': CleoColors.ink800,
+          'honey': CleoColors.honey200,
+          'rust': rust,
+        }[path];
   @override
   Widget preview(String key, {required double size, required Color color}) =>
-      Icon(Icons.redeem, size: size, color: color);
+      CleoIcon(resolve(key) as CleoIconData, size: size, color: color);
 }

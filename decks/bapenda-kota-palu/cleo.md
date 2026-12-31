@@ -33,7 +33,7 @@ selectable: true
         Cleo Membership<br />di meja kasir.
       </h1>
       <p class="mt-5 text-[15px] leading-relaxed mute max-w-[580px]">
-        Saat antre, pelanggan bisa membuka kartu member, melihat hadiah yang tersedia, dan menukar poin dengan voucher belanja.
+        Saat antre, pelanggan bisa membuka kartu member, mengecek saldo, lalu memakai poin untuk mengurangi total belanja.
       </p>
     </div>
     <div class="grid grid-cols-3 pt-4 hairline-t max-w-[660px]">
@@ -58,8 +58,8 @@ selectable: true
 <SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="chalk" folio="№ 01 / DI GERAI" numeral="01" numeral-size="220px" page="02 / 17">
   <div class="flex flex-col justify-between h-full py-4">
     <div><h2 class="display text-[43px] leading-none">Poin saya cukup untuk apa?</h2><p class="mt-4 text-[15px] mute max-w-[660px]">Dalam simulasi ini Rani punya 1.240 poin. Saat sampai di kasir, ia ingin tahu apakah poin itu bisa langsung digunakan.</p></div>
-    <div class="grid grid-cols-3 hairline-t hairline-b py-3"><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">1.240</div><strong class="text-[16px]">Saldo awal</strong><p class="mute mt-2 text-[13px] leading-relaxed">Rani menunjukkan kartu member di ponsel. Kasir bisa memindai kartu tanpa mengetik nomor member.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">1.000</div><strong class="text-[16px]">Poin yang ditukar</strong><p class="mute mt-2 text-[13px] leading-relaxed">Rani memilih voucher senilai Rp10.000 dan memeriksa syarat penukaran.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">240</div><strong class="text-[16px]">Sisa poin</strong><p class="mute mt-2 text-[13px] leading-relaxed">Setelah konfirmasi, Rani bisa mencocokkan saldo akhir dengan riwayatnya.</p></div></div>
-    <div class="text-[12px] signal">Nilai tukar hanya contoh. Cleo Mart menentukan aturan poin dan voucher.</div>
+    <div class="grid grid-cols-3 hairline-t hairline-b py-3"><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">1.240</div><strong class="text-[16px]">Saldo awal</strong><p class="mute mt-2 text-[13px] leading-relaxed">Rani menunjukkan kartu member di ponsel. Kasir bisa memindai kartu tanpa mengetik nomor member.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">100</div><strong class="text-[16px]">Poin yang ditukar</strong><p class="mute mt-2 text-[13px] leading-relaxed">Rani memakai 100 poin untuk mendapat potongan Rp10.000.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">1.140</div><strong class="text-[16px]">Sisa poin</strong><p class="mute mt-2 text-[13px] leading-relaxed">Setelah konfirmasi, Rani bisa mencocokkan saldo akhir dengan riwayatnya.</p></div></div>
+    <div class="text-[12px] signal">1 poin = Rp100. Minimal penukaran 100 poin atau Rp10.000.</div>
   </div>
 </SlideFrame>
 
@@ -67,8 +67,8 @@ selectable: true
 
 <SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="ink" folio="№ 02 / PENGALAMAN PELANGGAN" numeral="02" numeral-size="220px" page="03 / 17">
   <div class="flex items-center justify-between gap-10">
-    <div class="flex-1"><div class="folio signal mb-4">CLEO MEMBERSHIP · DATA CONTOH</div><h2 class="display text-[40px] leading-none">Satu transaksi,<br />tiga layar.</h2><p class="mute text-[15px] mt-5 leading-relaxed">Lihat kartu member, pilih hadiah, lalu periksa riwayat. Tim toko bisa mencoba alur ini di demo Android.</p></div>
-    <div class="flex gap-3"><img src="/assets/cleo/card.webp" alt="Kartu member" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /><img src="/assets/cleo/reward.webp" alt="Voucher" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /><img src="/assets/cleo/history.webp" alt="Riwayat" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /></div>
+    <div class="flex-1"><div class="folio signal mb-4">CLEO MEMBERSHIP · DATA CONTOH</div><h2 class="display text-[40px] leading-none">Satu transaksi,<br />tiga layar.</h2><p class="mute text-[15px] mt-5 leading-relaxed">Lihat kartu member, tentukan jumlah poin, lalu periksa riwayat. Tim toko bisa mencoba alur ini di demo Android.</p></div>
+    <div class="flex gap-3"><img src="/assets/cleo/card.webp" alt="Kartu member" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /><img src="/assets/cleo/reward.webp" alt="Tukar poin" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /><img src="/assets/cleo/history.webp" alt="Riwayat" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /></div>
   </div>
 </SlideFrame>
 
@@ -77,7 +77,7 @@ selectable: true
 <SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="blue" folio="№ 03 / OPERASIONAL TOKO" numeral="03" numeral-size="220px" page="04 / 17">
   <div class="flex flex-col justify-between h-full py-4">
     <div><h2 class="display text-[43px] leading-none">Apa yang perlu disepakati<br />dengan kepala toko?</h2><p class="mt-4 text-[15px] mute max-w-[660px]">Aturan operasional menentukan apa yang perlu dilihat pelanggan di layar.</p></div>
-    <div class="grid grid-cols-3 hairline-t hairline-b py-3"><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">01</div><strong class="text-[16px]">Nilai tukar</strong><p class="mute mt-2 text-[13px] leading-relaxed">Berapa poin yang dibutuhkan untuk satu voucher? Apakah ada minimum belanja?</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">02</div><strong class="text-[16px]">Masa berlaku</strong><p class="mute mt-2 text-[13px] leading-relaxed">Kapan voucher bisa digunakan? Bagaimana jika pelanggan mengembalikan barang?</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">03</div><strong class="text-[16px]">Pembatalan</strong><p class="mute mt-2 text-[13px] leading-relaxed">Siapa yang boleh membatalkan transaksi dan mengembalikan poin?</p></div></div>
+    <div class="grid grid-cols-3 hairline-t hairline-b py-3"><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">01</div><strong class="text-[16px]">Batas pemakaian</strong><p class="mute mt-2 text-[13px] leading-relaxed">Bolehkah seluruh belanja dibayar dengan poin? Apakah ada minimum belanja?</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">02</div><strong class="text-[16px]">Masa berlaku</strong><p class="mute mt-2 text-[13px] leading-relaxed">Apakah poin bisa kedaluwarsa? Kapan pelanggan perlu diingatkan?</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">03</div><strong class="text-[16px]">Pembatalan</strong><p class="mute mt-2 text-[13px] leading-relaxed">Siapa yang boleh membatalkan transaksi dan mengembalikan poin?</p></div></div>
     <div class="text-[12px] signal">Keputusan ini menjadi dasar pengujian bersama kasir.</div>
   </div>
 </SlideFrame>
@@ -86,35 +86,35 @@ selectable: true
 
 <SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="chalk" folio="№ 04 / IDENTITAS MEMBER" numeral="04" numeral-size="220px" page="05 / 17">
   <div class="flex items-center justify-between gap-10">
-    <div class="flex-1"><div class="folio signal mb-4">CLEO MEMBERSHIP · DATA CONTOH</div><h2 class="display text-[40px] leading-none">Kartu yang mudah<br />ditemukan.</h2><p class="mute text-[15px] mt-5 leading-relaxed">Warna cokelat dan madu mengikuti karakter maskot Cleo. Angka saldo tampil besar. Kode kartu berada di bawahnya agar mudah diarahkan ke pemindai.</p></div>
-    <div class="flex gap-3"><img src="/assets/cleo/card.webp" alt="Kartu member" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /><img src="/assets/cleo/reward.webp" alt="Voucher" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /></div>
+    <div class="flex-1"><div class="folio signal mb-4">CLEO MEMBERSHIP · DATA CONTOH</div><h2 class="display text-[40px] leading-none">Kartu yang mudah<br />ditemukan.</h2><p class="mute text-[15px] mt-5 leading-relaxed">Cukup ketuk Tampilkan kartu di beranda. Kartu hitam dan emas khas Cleo tetap ada. Di tiga slide berikutnya, kami membandingkan tampilan aplikasi Cleo versi uji dengan usulan kami.</p></div>
+    <div class="flex gap-3"><img src="/assets/cleo/home.webp" alt="Beranda" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /><img src="/assets/cleo/card.webp" alt="Kartu member" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /></div>
   </div>
 </SlideFrame>
 
 ---
 
-<SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="ink" folio="№ 05 / ALUR MEMBER · SIMULASI" numeral="05" numeral-size="220px" page="06 / 17">
+<SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="ink" folio="№ 05 / APLIKASI CLEO · DATA UJI" numeral="05" numeral-size="220px" page="06 / 17">
   <div class="flex flex-col justify-between h-full py-1">
-    <h2 class="display text-[28px]">Dari kartu member ke pilihan hadiah.</h2>
-    <UiMorphComparison journey plate="ink" before-src="/assets/cleo/card.webp" after-src="/assets/cleo/reward.webp" before-label="Kartu member" after-label="Voucher" :points='[{"id": "01", "title": "Saldo", "wrong": "Rani melihat 1.240 poin di kartu.", "improved": "Saldo tetap terlihat saat memilih hadiah.", "beforeBox": {"top": "23%", "left": "7%", "width": "86%", "height": "8%"}, "afterBox": {"top": "18%", "left": "7%", "width": "86%", "height": "8%"}}, {"id": "02", "title": "Nilai tukar", "wrong": "Rani membuka daftar hadiah.", "improved": "Voucher Rp10.000 memerlukan 1.000 poin.", "beforeBox": {"top": "56%", "left": "7%", "width": "86%", "height": "8%"}, "afterBox": {"top": "36%", "left": "7%", "width": "86%", "height": "8%"}}, {"id": "03", "title": "Langkah berikutnya", "wrong": "Ketuk Tukar poin untuk melihat pilihan.", "improved": "Periksa nilai voucher sebelum mengonfirmasi.", "beforeBox": {"top": "57%", "left": "7%", "width": "86%", "height": "8%"}, "afterBox": {"top": "50%", "left": "7%", "width": "86%", "height": "8%"}}]' />
+    <h2 class="display text-[28px]">Dari beranda, langsung ke kartu member.</h2>
+    <UiMorphComparison journey plate="ink" before-src="/assets/cleo/before-home.webp" after-src="/assets/cleo/home.webp" before-label="Versi awal" after-label="Usulan" :points='[{"id": "01", "title": "Saldo", "wrong": "Saldo tampil dalam poin.", "improved": "Rani juga bisa melihat nilainya dalam rupiah.", "beforeBox": {"top": "9%", "left": "4%", "width": "92%", "height": "12%"}, "afterBox": {"top": "13%", "left": "4%", "width": "92%", "height": "12%"}}, {"id": "02", "title": "Kartu", "wrong": "Panel saldo menampilkan angka dan ikon.", "improved": "Tombol Tampilkan kartu ada tepat di bawah saldo.", "beforeBox": {"top": "9%", "left": "4%", "width": "92%", "height": "12%"}, "afterBox": {"top": "26%", "left": "4%", "width": "92%", "height": "6%"}}, {"id": "03", "title": "Tukar poin", "wrong": "Tukar Poin ada di menu Akses Cepat.", "improved": "Rani bisa langsung menukar poin dari panel saldo.", "beforeBox": {"top": "28%", "left": "4%", "width": "92%", "height": "9%"}, "afterBox": {"top": "32%", "left": "4%", "width": "92%", "height": "6%"}}, {"id": "04", "title": "Riwayat", "wrong": "Ada pintasan ke halaman Riwayat.", "improved": "Transaksi terakhir langsung terlihat di beranda.", "beforeBox": {"top": "28%", "left": "4%", "width": "92%", "height": "9%"}, "afterBox": {"top": "55%", "left": "4%", "width": "92%", "height": "14%"}}]' />
   </div>
 </SlideFrame>
 
 ---
 
-<SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="chalk" folio="№ 06 / ALUR MEMBER · SIMULASI" numeral="06" numeral-size="220px" page="07 / 17">
+<SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="chalk" folio="№ 06 / APLIKASI CLEO · DATA UJI" numeral="06" numeral-size="220px" page="07 / 17">
   <div class="flex flex-col justify-between h-full py-1">
-    <h2 class="display text-[28px]">Berapa poin yang tersisa?</h2>
-    <UiMorphComparison journey plate="chalk" before-src="/assets/cleo/reward.webp" after-src="/assets/cleo/history.webp" before-label="Voucher" after-label="Riwayat" :points='[{"id": "01", "title": "Saldo akhir", "wrong": "Rani punya 1.240 poin sebelum menukar.", "improved": "Riwayat mencatat sisa 240 poin.", "beforeBox": {"top": "17%", "left": "7%", "width": "86%", "height": "8%"}, "afterBox": {"top": "23%", "left": "7%", "width": "86%", "height": "8%"}}, {"id": "02", "title": "Transaksi", "wrong": "Voucher ini memerlukan 1.000 poin.", "improved": "Baris voucher menunjukkan pengurangan 1.000 poin.", "beforeBox": {"top": "36%", "left": "7%", "width": "86%", "height": "8%"}, "afterBox": {"top": "32%", "left": "7%", "width": "86%", "height": "8%"}}, {"id": "03", "title": "Pemeriksaan", "wrong": "Baca syarat sebelum menukar.", "improved": "Cocokkan saldo dengan poin dari belanja hari ini.", "beforeBox": {"top": "41%", "left": "7%", "width": "86%", "height": "8%"}, "afterBox": {"top": "41%", "left": "7%", "width": "86%", "height": "8%"}}]' />
+    <h2 class="display text-[28px]">Barcode atau QR? Pilih sebelum memindai.</h2>
+    <UiMorphComparison journey plate="chalk" before-src="/assets/cleo/before-membership_card.webp" after-src="/assets/cleo/card.webp" before-label="Versi awal" after-label="Usulan" :points='[{"id": "01", "title": "Kartu member", "wrong": "Kartu hitam dan emas memuat nama dan saldo.", "improved": "Warna dan posisi nama tetap sama agar mudah dikenali.", "beforeBox": {"top": "8%", "left": "4%", "width": "92%", "height": "27%"}, "afterBox": {"top": "12%", "left": "4%", "width": "92%", "height": "26%"}}, {"id": "02", "title": "Pilihan kode", "wrong": "Pilihan Barcode dan QR ada di bawah kode.", "improved": "Pilih format di atas kode agar tangan tidak menutupnya.", "beforeBox": {"top": "67%", "left": "4%", "width": "92%", "height": "5%"}, "afterBox": {"top": "40%", "left": "4%", "width": "92%", "height": "5%"}}, {"id": "03", "title": "Privasi", "wrong": "Nomor HP ikut tampil saat kartu dipindai.", "improved": "Cukup tunjukkan kode member di kasir.", "beforeBox": {"top": "53%", "left": "4%", "width": "92%", "height": "11%"}, "afterBox": {"top": "63%", "left": "4%", "width": "92%", "height": "9%"}}, {"id": "04", "title": "Tukar poin", "wrong": "Kartu menampilkan jumlah poin.", "improved": "Rani bisa langsung membuka menu Tukar poin.", "beforeBox": {"top": "26%", "left": "4%", "width": "92%", "height": "8%"}, "afterBox": {"top": "77%", "left": "4%", "width": "92%", "height": "7%"}}]' />
   </div>
 </SlideFrame>
 
 ---
 
-<SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="ink" folio="№ 07 / ALUR MEMBER · SIMULASI" numeral="07" numeral-size="220px" page="08 / 17">
+<SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="ink" folio="№ 07 / APLIKASI CLEO · DATA UJI" numeral="07" numeral-size="220px" page="08 / 17">
   <div class="flex flex-col justify-between h-full py-1">
-    <h2 class="display text-[28px]">Kalau saldo berbeda, mulai dari mana?</h2>
-    <UiMorphComparison journey plate="ink" before-src="/assets/cleo/card.webp" after-src="/assets/cleo/history.webp" before-label="Kartu member" after-label="Riwayat" :points='[{"id": "01", "title": "Identitas", "wrong": "Periksa nama dan nomor member.", "improved": "Pastikan riwayat yang dibuka milik member yang sama.", "beforeBox": {"top": "34%", "left": "7%", "width": "86%", "height": "8%"}, "afterBox": {"top": "13%", "left": "7%", "width": "86%", "height": "8%"}}, {"id": "02", "title": "Perubahan saldo", "wrong": "Saldo di awal simulasi sebesar 1.240 poin.", "improved": "Setelah penukaran, saldo menjadi 240 poin.", "beforeBox": {"top": "23%", "left": "7%", "width": "86%", "height": "8%"}, "afterBox": {"top": "23%", "left": "7%", "width": "86%", "height": "8%"}}, {"id": "03", "title": "Riwayat", "wrong": "Buka Riwayat dari menu bawah.", "improved": "Tunjukkan baris transaksi yang perlu dicek kasir.", "beforeBox": {"top": "90%", "left": "7%", "width": "86%", "height": "8%"}, "afterBox": {"top": "32%", "left": "7%", "width": "86%", "height": "8%"}}]' />
+    <h2 class="display text-[28px]">Berapa potongan belanja yang didapat?</h2>
+    <UiMorphComparison journey plate="ink" before-src="/assets/cleo/before-points.webp" after-src="/assets/cleo/reward.webp" before-label="Versi awal" after-label="Usulan" :points='[{"id": "01", "title": "Nilai poin", "wrong": "Katalog menampilkan harga voucher dalam poin.", "improved": "Saldo 1.240 poin setara dengan Rp124.000.", "beforeBox": {"top": "36%", "left": "4%", "width": "92%", "height": "10%"}, "afterBox": {"top": "13%", "left": "4%", "width": "92%", "height": "13%"}}, {"id": "02", "title": "Minimum", "wrong": "Voucher di contoh ini perlu 100 poin.", "improved": "Aturannya tertulis di atas kolom jumlah poin.", "beforeBox": {"top": "41%", "left": "4%", "width": "92%", "height": "5%"}, "afterBox": {"top": "28%", "left": "4%", "width": "92%", "height": "6%"}}, {"id": "03", "title": "Jumlah poin", "wrong": "Rani memilih voucher dari katalog.", "improved": "Rani bisa mengetik jumlah poin atau memilih Semua.", "beforeBox": {"top": "15%", "left": "4%", "width": "92%", "height": "31%"}, "afterBox": {"top": "35%", "left": "4%", "width": "92%", "height": "11%"}}, {"id": "04", "title": "Sisa saldo", "wrong": "Kartu voucher mencantumkan jumlah poin yang diperlukan.", "improved": "Tukar 100 poin, hemat Rp10.000. Sisa saldo 1.140 poin.", "beforeBox": {"top": "36%", "left": "4%", "width": "92%", "height": "10%"}, "afterBox": {"top": "48%", "left": "4%", "width": "92%", "height": "13%"}}]' />
   </div>
 </SlideFrame>
 
@@ -122,7 +122,7 @@ selectable: true
 
 <SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="blue" folio="№ 08 / UJI COBA" numeral="08" numeral-size="220px" page="09 / 17">
   <div class="flex flex-col justify-between h-full py-4">
-    <div><h2 class="display text-[43px] leading-none">Mulai dari satu gerai.</h2><p class="mt-4 text-[15px] mute max-w-[660px]">Gunakan satu jenis voucher agar kasir bisa mengenali masalah saat uji coba.</p></div>
+    <div><h2 class="display text-[43px] leading-none">Mulai dari satu gerai.</h2><p class="mt-4 text-[15px] mute max-w-[660px]">Mulai dengan penukaran 100 poin untuk potongan Rp10.000.</p></div>
     <div class="grid grid-cols-3 hairline-t hairline-b py-3"><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">01</div><strong class="text-[16px]">Amati</strong><p class="mute mt-2 text-[13px] leading-relaxed">Catat waktu layanan dan kendala saat pelanggan menunjukkan kartu member.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">02</div><strong class="text-[16px]">Uji</strong><p class="mute mt-2 text-[13px] leading-relaxed">Minta kasir mencoba penukaran, pembatalan, dan transaksi dengan koneksi terputus.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">03</div><strong class="text-[16px]">Evaluasi</strong><p class="mute mt-2 text-[13px] leading-relaxed">Bandingkan waktu layanan dan jumlah penukaran yang berhasil. Telusuri setiap selisih saldo.</p></div></div>
     <div class="text-[12px] signal">Tinjau hasilnya bersama kepala toko sebelum memperluas program.</div>
   </div>
@@ -133,7 +133,7 @@ selectable: true
 <SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="chalk" folio="№ 09 / INTEGRASI" numeral="09" numeral-size="220px" page="10 / 17">
   <div class="flex flex-col justify-between h-full py-4">
     <div><h2 class="display text-[43px] leading-none">Bagaimana jika koneksi kasir terputus?</h2><p class="mt-4 text-[15px] mute max-w-[660px]">Satu penukaran perlu satu nomor referensi. Gunakan nomor itu untuk memeriksa status sebelum mencoba lagi.</p></div>
-    <div class="grid grid-cols-3 hairline-t hairline-b py-3"><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">A</div><strong class="text-[16px]">Aplikasi member</strong><p class="mute mt-2 text-[13px] leading-relaxed">Saat menunggu konfirmasi, tampilkan status transaksi dan cegah penukaran ganda.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">B</div><strong class="text-[16px]">API membership</strong><p class="mute mt-2 text-[13px] leading-relaxed">Periksa nomor referensi dan saldo. Kembalikan hasil sebelumnya jika permintaan yang sama sudah diproses.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">C</div><strong class="text-[16px]">Sistem kasir</strong><p class="mute mt-2 text-[13px] leading-relaxed">Cocokkan pemakaian voucher dengan struk. Simpan catatan pembatalan agar tim toko bisa memeriksanya.</p></div></div>
+    <div class="grid grid-cols-3 hairline-t hairline-b py-3"><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">A</div><strong class="text-[16px]">Aplikasi member</strong><p class="mute mt-2 text-[13px] leading-relaxed">Saat menunggu konfirmasi, tampilkan status transaksi dan cegah penukaran ganda.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">B</div><strong class="text-[16px]">API membership</strong><p class="mute mt-2 text-[13px] leading-relaxed">Periksa nomor referensi dan saldo. Kembalikan hasil sebelumnya jika permintaan yang sama sudah diproses.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">C</div><strong class="text-[16px]">Sistem kasir</strong><p class="mute mt-2 text-[13px] leading-relaxed">Cocokkan potongan belanja dengan struk. Simpan catatan pembatalan agar tim toko bisa memeriksanya.</p></div></div>
     <div class="text-[12px] signal">Usulan integrasi ini perlu ditinjau bersama penyedia POS Cleo Mart.</div>
   </div>
 </SlideFrame>
@@ -275,8 +275,8 @@ selectable: true
 
 <SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="ink" folio="№ 12 / DEMO ANDROID" numeral="12" numeral-size="220px" page="13 / 17">
   <div class="flex items-center justify-between gap-10">
-    <div class="flex-1"><div class="folio signal mb-4">CLEO MEMBERSHIP · DATA CONTOH</div><h2 class="display text-[40px] leading-none">Coba tukar poin<br />di ponsel Anda.</h2><p class="mute text-[15px] mt-5 leading-relaxed">Buka Hadiah, pilih voucher, lalu cek sisa poin di Riwayat. Demo memakai data contoh dan memerlukan internet. Masa uji coba berlaku tujuh hari sejak terbit.<br /><br /><a href="https://banuacoder.com/proposal/cleo/#demo" target="_blank" class="signal">Buka halaman unduhan →</a></p></div>
-    <div class="flex gap-3"><img src="/assets/cleo/reward.webp" alt="Voucher" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /><img src="/assets/cleo/history.webp" alt="Riwayat" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /></div>
+    <div class="flex-1"><div class="folio signal mb-4">CLEO MEMBERSHIP · DATA CONTOH</div><h2 class="display text-[40px] leading-none">Coba tukar poin<br />di ponsel Anda.</h2><p class="mute text-[15px] mt-5 leading-relaxed">Ketuk Tukar poin, masukkan 100, lalu pilih Lanjut. Setelah konfirmasi, cek saldo di Riwayat. Demo memakai data contoh dan memerlukan internet. Masa uji coba berlaku tujuh hari sejak terbit.<br /><br /><a href="https://banuacoder.com/proposal/cleo/#demo" target="_blank" class="signal">Buka halaman unduhan →</a></p></div>
+    <div class="flex gap-3"><img src="/assets/cleo/confirm.webp" alt="Konfirmasi" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /><img src="/assets/cleo/history.webp" alt="Riwayat" class="h-[332px] rounded-[16px] border-3 border-black object-contain" /></div>
   </div>
 </SlideFrame>
 
@@ -285,8 +285,8 @@ selectable: true
 <SlideFrame section-right="CLEO MART · MEMBERSHIP" plate="chalk" folio="№ 13 / PENANGANAN KENDALA" numeral="13" numeral-size="220px" page="14 / 17">
   <div class="flex flex-col justify-between h-full py-4">
     <div><h2 class="display text-[43px] leading-none">Apa yang dilihat kasir saat ada masalah?</h2><p class="mt-4 text-[15px] mute max-w-[660px]">Tiga skenario yang kami usulkan untuk diuji sebelum menerima transaksi pelanggan.</p></div>
-    <div class="grid grid-cols-3 hairline-t hairline-b py-3"><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">01</div><strong class="text-[16px]">Saldo kurang</strong><p class="mute mt-2 text-[13px] leading-relaxed">Tampilkan jumlah poin yang masih dibutuhkan. Biarkan pelanggan memilih hadiah lain.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">02</div><strong class="text-[16px]">Voucher terpakai</strong><p class="mute mt-2 text-[13px] leading-relaxed">Tampilkan waktu penggunaan dan nomor struk agar kasir bisa menelusuri transaksi lama.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">03</div><strong class="text-[16px]">Barang dikembalikan</strong><p class="mute mt-2 text-[13px] leading-relaxed">Catat persetujuan kepala toko dan pastikan saldo akhir sesuai aturan retur.</p></div></div>
-    <div class="text-[12px] signal">Demo saat ini hanya menyimulasikan penukaran yang berhasil.</div>
+    <div class="grid grid-cols-3 hairline-t hairline-b py-3"><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">01</div><strong class="text-[16px]">Saldo kurang</strong><p class="mute mt-2 text-[13px] leading-relaxed">Tampilkan jumlah poin yang masih dibutuhkan. Beri pilihan untuk mengubah jumlah poin.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">02</div><strong class="text-[16px]">Poin sudah terpakai</strong><p class="mute mt-2 text-[13px] leading-relaxed">Tampilkan waktu penggunaan dan nomor struk agar kasir bisa menelusuri transaksi lama.</p></div><div class="p-4 hairline-l"><div class="display signal text-[29px] mb-3">03</div><strong class="text-[16px]">Barang dikembalikan</strong><p class="mute mt-2 text-[13px] leading-relaxed">Catat persetujuan kepala toko dan pastikan saldo akhir sesuai aturan retur.</p></div></div>
+    <div class="text-[12px] signal">Demo ini memakai data contoh dan belum terhubung ke sistem kasir.</div>
   </div>
 </SlideFrame>
 
@@ -371,7 +371,7 @@ selectable: true
           <div class="display mono-figure text-[#0B1FD0] mt-2" style="font-size: 40px;">Rp8 jt</div>
           <h3 class="display text-[19px] text-[#060B2E] mt-2 leading-tight">Kajian dan prototipe</h3>
           <p class="text-[11px] mute mt-1.5 leading-relaxed">
-            Amati alur di kasir, tinjau API sistem POS, lalu sepakati aturan penukaran dan pembatalan voucher.
+            Amati alur di kasir, tinjau API sistem POS, lalu sepakati aturan penukaran dan pembatalan transaksi.
           </p>
         </div>
         <div class="pt-2.5 mt-3 hairline-t font-mono text-[8px] uppercase tracking-[0.1em] text-[#060B2E]">
@@ -384,7 +384,7 @@ selectable: true
           <div class="display mono-figure text-[#0B1FD0] mt-2" style="font-size: 40px;">Rp72 jt</div>
           <h3 class="display text-[19px] text-[#060B2E] mt-2 leading-tight">Pengembangan Android</h3>
           <p class="text-[11px] mute mt-1.5 leading-relaxed">
-            Kartu member, voucher dan riwayat, integrasi dengan satu sistem kasir, pengujian, dan pelatihan kasir.
+            Kartu member, penukaran poin dan riwayat, integrasi dengan satu sistem kasir, pengujian, dan pelatihan kasir.
           </p>
         </div>
         <div class="pt-2.5 mt-3 hairline-t font-mono text-[8px] uppercase tracking-[0.1em] text-[#060B2E]">

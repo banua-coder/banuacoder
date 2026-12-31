@@ -7,16 +7,16 @@ const cleo = Astro.params.client === 'cleo'
 const client = cleo ? 'Cleo Mart' : 'Bapenda Kota Palu'
 const product = cleo ? 'Cleo Membership' : 'Sipabeta'
 const pages = cleo ? [
-  ['Kartu member','Poin saya cukup untuk apa?', 'Saat antre di kasir, Rani membuka kartu member. Saldo 1.240 poin langsung terlihat. Dari sini, ia bisa memilih hadiah.', 'card'],
-  ['Tukar poin','1.000 poin jadi voucher Rp10.000.', 'Sebelum menukar poin, Rani bisa melihat berapa poin yang akan terpakai dan berapa sisanya. Ia masih bisa membatalkan penukaran.', 'reward'],
-  ['Riwayat','Ke mana perginya 1.000 poin?', 'Rani bisa melihat kapan poinnya bertambah dan berapa yang ia tukar. Kalau ada selisih, ia bisa menunjukkan transaksi yang dimaksud kepada kasir.', 'history']
+  ['Beranda','Poin saya cukup untuk apa?', 'Rani punya 1.240 poin, setara Rp124.000. Saat tiba di kasir, ia tinggal mengetuk Tampilkan kartu.', 'home'],
+  ['Tukar poin','Pakai 100 poin, hemat Rp10.000.', 'Rani memasukkan jumlah poin yang ingin dipakai. Sebelum menekan Lanjut, ia bisa mengecek potongan belanja dan sisa saldonya.', 'reward'],
+  ['Riwayat','Sisa saldo Rani 1.140 poin.', 'Di Riwayat, Rani bisa melihat 100 poin yang baru dipakai dan mencocokkan potongan Rp10.000 dengan struk belanja.', 'history']
 ] : [
   ['Beranda','Berapa PBB yang harus saya bayar?', 'Warga bisa langsung melihat tagihan PBB-P2 beserta tanggal jatuh temponya saat membuka Sipabeta. Rincian objek pajak tersedia sebelum pembayaran.', 's_home'],
   ['Pembayaran','Periksa dulu objek pajaknya.', 'Warga mencocokkan NOP, wilayah, dan tahun pajak. Jika sudah sesuai, warga memilih cara bayar yang tersedia. Pilihan bank dan QRIS perlu dikonfirmasi bersama mitra pembayaran.', 's_pay'],
   ['Bukti pembayaran','Sudah bayar, tapi statusnya belum berubah?', 'Selama bank belum memberi konfirmasi, kami mengusulkan status “Menunggu konfirmasi” beserta nomor referensi. Setelah pembayaran terkonfirmasi, warga bisa membuka kembali bukti lunas.', 's_receipt']
 ]
 const steps = cleo ? [
- ['Di kasir','Amati cara kasir memindai kartu. Sepakati aturan penukaran dan pembatalan voucher dengan kepala toko.'],
+ ['Di kasir','Amati cara kasir memindai kartu. Sepakati aturan penukaran dan pembatalan transaksi dengan kepala toko.'],
  ['Di sistem kasir','Hubungkan aplikasi Android ke satu sistem kasir (POS). Uji transaksi yang terputus agar poin tidak terpotong dua kali.'],
  ['Di satu gerai','Bandingkan waktu layanan dan jumlah penukaran yang berhasil sebelum dan selama uji coba. Periksa setiap selisih saldo bersama tim toko.']
 ] : [
@@ -26,7 +26,7 @@ const steps = cleo ? [
 ]
 const costs = cleo ? [
  ['Rp8 juta','Kajian awal · 1 minggu','Observasi di gerai, tinjauan API kasir, dan rancangan alur penukaran.'],
- ['Rp72 juta','Uji coba · 8–10 minggu','Aplikasi Android untuk satu gerai, kartu member, voucher, riwayat, satu integrasi POS, pengujian, dan pelatihan kasir.'],
+ ['Rp72 juta','Uji coba · 8–10 minggu','Aplikasi Android untuk satu gerai, kartu member, penukaran poin, riwayat, satu integrasi POS, pengujian, dan pelatihan kasir.'],
  ['Rp4,5 juta','Dukungan opsional per bulan','Maksimal 12 jam pada hari kerja untuk pemantauan, penanganan kendala, dan laporan bulanan.']
 ] : [
  ['Rp18 juta','Kajian awal · 2 minggu','Pemetaan layanan PBB-P2, prototipe, dan spesifikasi integrasi untuk ditinjau Bapenda.'],
@@ -73,9 +73,9 @@ const wa = 'https://wa.me/'+contact.whatsappNumber+'?text='+encodeURIComponent('
  <p>{body}</p>
  {i===0 && (cleo?<div id="demo">
  <a class="action" id="apk" href="./demo.php">Unduh demo Android ↓</a>
- <p class="note" id="window" aria-live="polite">APK · 48 MB · Perlu internet. Demo berlaku tujuh hari sejak terbit.</p>
+ <p class="note" id="window" aria-live="polite">APK · 51,4 MB · Perlu internet. Demo berlaku tujuh hari sejak terbit.</p>
  </div>:<a class="action" href="#layar-1">Lihat alur pembayaran ↓</a>)}
- {i===1 && <aside>{cleo?'Nilai voucher ini hanya contoh. Tim Cleo Mart menentukan nilai tukar poin dan masa berlaku voucher.':'Untuk tahap pertama, kami mengusulkan satu kanal pembayaran yang sudah digunakan Bapenda.'}</aside>}
+ {i===1 && <aside>{cleo?'1 poin = Rp100. Minimal penukaran 100 poin atau Rp10.000.':'Untuk tahap pertama, kami mengusulkan satu kanal pembayaran yang sudah digunakan Bapenda.'}</aside>}
  {i===2 && <a class="inline" href="#uji">Lihat rencana uji coba ↓</a>}
  </div>
  <figure><img src={'./'+pic+'.webp'} alt={'Usulan tampilan '+label+' di '+product} loading={i===0?'eager':'lazy'}/><figcaption>{cleo?'Simulasi · Data contoh':'Konsep · Data simulasi · Bukan bukti resmi'}</figcaption></figure>
@@ -103,5 +103,5 @@ const wa = 'https://wa.me/'+contact.whatsappNumber+'?text='+encodeURIComponent('
 </section>
 </main>
 <footer><a href="#layar-0" aria-label="Kembali ke awal">↑</a><span id="pos">01 / 06</span><button aria-label="Sebelumnya">←</button><button aria-label="Berikutnya">→</button></footer>
-<script is:inline src="/proposal/deck.js?v=17" defer></script>
+<script is:inline src="/proposal/deck.js?v=18" defer></script>
 </body></html>
